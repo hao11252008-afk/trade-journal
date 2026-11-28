@@ -15,6 +15,7 @@
   --bg:#0b0d10;--card:#13161b;--card2:#191d23;--line:#252a32;--text:#e6e8eb;--muted:#8a919c;
   --green:#3ddc97;--green-bg:rgba(61,220,151,.10);--red:#ef5a5a;--red-bg:rgba(239,90,90,.10);
   --be:#a3abb6;--be-bg:rgba(163,171,182,.08);--gold:#f5c451;--accent:#3ddc97;
+  --inset:#0f1216;--hover:#171b21;--side:#0e1114;--topbg:rgba(11,13,16,.92);--navon:#1b2028;--segon:#2a3039;--track:#1a1e24;--chip:#222730;--modal:#13161b;--tp-acc:#3ddc97;
   --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
 }
 *{box-sizing:border-box}
@@ -22,15 +23,15 @@ body{margin:0;background:var(--bg);color:var(--text);font:14px/1.45 -apple-syste
 button,input,select,textarea{font:inherit;color:inherit}
 .mono{font-family:var(--mono)}
 .pos{color:var(--green)}.neg{color:var(--red)}.zero{color:var(--be)}.muted{color:var(--muted)}
-.top{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:12px;padding:12px 24px;background:rgba(11,13,16,.92);backdrop-filter:blur(6px);border-bottom:1px solid var(--line);flex-wrap:wrap}
+.top{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:12px;padding:12px 24px;background:var(--topbg);backdrop-filter:blur(6px);border-bottom:1px solid var(--line);flex-wrap:wrap}
 .layout{display:flex;min-height:100vh}
-.side{width:224px;flex:none;position:sticky;top:0;height:100vh;background:#0e1114;border-right:1px solid var(--line);padding:18px 12px;display:flex;flex-direction:column;gap:4px}
+.side{width:224px;flex:none;position:sticky;top:0;height:100vh;background:var(--side);border-right:1px solid var(--line);padding:18px 12px;display:flex;flex-direction:column;gap:4px}
 .content{flex:1;min-width:0}
 .brand{font-weight:700;letter-spacing:.08em;font-size:15px;padding:4px 10px 18px;margin-bottom:6px;border-bottom:1px solid var(--line)}
 .nav{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:8px;color:var(--muted);cursor:pointer}
 .nav svg{width:18px;height:18px;flex:none}
-.nav:hover{background:#151920;color:var(--text)}
-.nav.on{background:#1b2028;color:var(--text);box-shadow:inset 3px 0 0 var(--accent)}
+.nav:hover{background:var(--hover);color:var(--text)}
+.nav.on{background:var(--navon);color:var(--text);box-shadow:inset 3px 0 0 var(--accent)}
 .beta{font-size:9px;letter-spacing:.1em;font-weight:700;color:var(--gold);border:1px solid rgba(245,196,81,.5);border-radius:4px;padding:1px 5px;margin-left:auto}
 .page-title .beta{margin-left:6px;vertical-align:middle}
 .page-title{font-size:16px;font-weight:700;margin-right:auto;display:flex;align-items:center}
@@ -39,7 +40,7 @@ button,input,select,textarea{font:inherit;color:inherit}
 .fsum{margin-left:auto;display:flex;gap:18px;font-size:12px;color:var(--muted)}
 .fsum b{font-family:var(--mono);font-size:14px;color:var(--text)}
 .fsum b.pos{color:var(--green)}.fsum b.neg{color:var(--red)}
-tr.trow{cursor:pointer}tr.trow:hover td{background:#171b21}
+tr.trow{cursor:pointer}tr.trow:hover td{background:var(--hover)}
 .nowrap{white-space:nowrap}
 .tscroll{overflow-x:auto}
 tr.zero-n td{opacity:.45}
@@ -56,7 +57,7 @@ tr.zero-n td{opacity:.45}
 tr.zero-n td:last-child{opacity:1}
 .lown{font-family:inherit;font-size:10px;color:var(--gold);border:1px solid rgba(245,196,81,.4);border-radius:4px;padding:0 5px;margin-left:4px;vertical-align:middle}
 .rm-an{color:var(--muted)}.rm-an:hover{color:var(--red)}
-.rbar{height:8px;background:#1a1e24;border-radius:4px;overflow:hidden}
+.rbar{height:8px;background:var(--track);border-radius:4px;overflow:hidden}
 .rbar div{height:100%;border-radius:4px}.rbar .p{background:var(--green)}.rbar .n{background:var(--red)}
 .brand small{display:block;font-weight:400;letter-spacing:0;color:var(--muted);font-size:12px}
 main{max-width:1400px;margin:0 auto;padding:20px 24px 60px;display:grid;gap:16px}
@@ -70,7 +71,7 @@ main{max-width:1400px;margin:0 auto;padding:20px 24px 60px;display:grid;gap:16px
 select.btn{padding-right:28px}
 .seg{display:inline-flex;background:var(--card2);border:1px solid var(--line);border-radius:8px;padding:2px}
 .seg button{background:none;border:0;padding:5px 12px;border-radius:6px;cursor:pointer;color:var(--muted)}
-.seg button.on{background:#2a3039;color:var(--text);font-weight:600}
+.seg button.on{background:var(--segon);color:var(--text);font-weight:600}
 .bar{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
 .bar .label{min-width:170px;text-align:center;font-weight:600}
 .banner{background:rgba(245,196,81,.08);border:1px solid rgba(245,196,81,.3);color:var(--gold);border-radius:10px;padding:10px 14px;display:flex;gap:12px;align-items:center}
@@ -84,7 +85,7 @@ select.btn{padding-right:28px}
 /* calendar */
 .cal{display:grid;grid-template-columns:repeat(7,1fr) 110px;gap:6px}
 .cal .hd{font-size:11px;letter-spacing:.1em;color:var(--muted);text-align:center;padding:6px 0;font-weight:700}
-.cal .cell{min-height:84px;background:#0f1216;border:1px solid var(--line);border-radius:8px;padding:6px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:2px}
+.cal .cell{min-height:84px;background:var(--inset);border:1px solid var(--line);border-radius:8px;padding:6px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:2px}
 .cal .cell.empty{background:transparent;border-color:transparent}
 .cal .cell.has{cursor:pointer}
 .cal .cell.has:hover{filter:brightness(1.25)}
@@ -102,14 +103,14 @@ table{width:100%;border-collapse:collapse}
 th{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);text-align:left;padding:10px;border-bottom:1px solid var(--line);font-weight:700}
 td{padding:10px;border-bottom:1px solid var(--line);vertical-align:middle}
 tr.day{cursor:pointer}
-tr.day:hover td{background:#171b21}
-tr.sub td{background:#0f1216;font-size:13px;cursor:pointer}
-tr.sub:hover td{background:#141820}
+tr.day:hover td{background:var(--hover)}
+tr.sub td{background:var(--inset);font-size:13px;cursor:pointer}
+tr.sub:hover td{background:var(--hover)}
 .badge{display:inline-block;padding:2px 8px;border-radius:6px;font-family:var(--mono);font-size:12px;border:1px solid}
 .badge.w{color:var(--green);border-color:rgba(61,220,151,.45);background:var(--green-bg)}
 .badge.l{color:var(--red);border-color:rgba(239,90,90,.45);background:var(--red-bg)}
 .badge.b{color:var(--be);border-color:rgba(163,171,182,.35);background:var(--be-bg)}
-.sym{display:inline-block;background:#222730;border:1px solid #2f3540;border-radius:5px;padding:1px 7px;font-family:var(--mono);font-size:12px;margin-right:4px}
+.sym{display:inline-block;background:var(--chip);border:1px solid #2f3540;border-radius:5px;padding:1px 7px;font-family:var(--mono);font-size:12px;margin-right:4px}
 .chip{display:inline-block;padding:3px 10px;border-radius:999px;border:1px solid var(--line);background:var(--card2);font-size:12px;margin:2px 4px 2px 0;cursor:pointer;user-select:none}
 .chip.on{background:rgba(61,220,151,.14);border-color:rgba(61,220,151,.6);color:var(--green)}
 .chip.static{cursor:default}
@@ -125,43 +126,43 @@ tr.sub:hover td{background:#141820}
 .stars.input{cursor:pointer}
 /* modal */
 .overlay{position:fixed;inset:0;background:rgba(0,0,0,.66);z-index:20;display:flex;align-items:flex-start;justify-content:center;padding:40px 16px;overflow:auto}
-.modal{background:var(--card);border:1px solid var(--line);border-radius:14px;width:100%;max-width:860px;padding:20px 22px}
+.modal{background:var(--modal);border:1px solid var(--line);border-radius:14px;width:100%;max-width:860px;padding:20px 22px}
 .modal.wide{max-width:980px}
 .modal h2{margin:0 0 16px;font-size:18px;display:flex;align-items:center;gap:10px}
 .modal h2 .x{margin-left:auto}
 .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
 .grid .span2{grid-column:span 2}.grid .span4{grid-column:span 4}
 .f label{display:block;font-size:12px;color:var(--muted);margin-bottom:4px}
-.f input,.f select,.f textarea{width:100%;background:#0f1216;border:1px solid var(--line);border-radius:8px;padding:8px 10px;outline:none}
+.f input,.f select,.f textarea{width:100%;background:var(--inset);border:1px solid var(--line);border-radius:8px;padding:8px 10px;outline:none}
 .f input:focus,.f select:focus,.f textarea:focus{border-color:#4a5260}
 .f textarea{min-height:120px;resize:vertical}
 .f input[type=date]{color-scheme:dark}
 .f input[type=date]::-webkit-calendar-picker-indicator{cursor:pointer;opacity:.8}
 .qd{display:inline-block;margin-left:8px;padding:0 8px;border:1px solid var(--line);border-radius:999px;font-size:11px;cursor:pointer;color:var(--text)}
 .qd:hover{border-color:var(--accent);color:var(--accent)}
-.tbox{display:flex;align-items:center;background:#0f1216;border:1px solid var(--line);border-radius:8px;padding:0 10px;cursor:text}
+.tbox{display:flex;align-items:center;background:var(--inset);border:1px solid var(--line);border-radius:8px;padding:0 10px;cursor:text}
 .tbox:focus-within{border-color:#4a5260}
 .f .tbox input{width:2.4ch;border:0;background:none;padding:8px 0;text-align:center;border-radius:0}
 .tbox span{color:var(--muted);padding:0 2px}
-.preview{display:flex;gap:22px;flex-wrap:wrap;background:#0f1216;border:1px solid var(--line);border-radius:10px;padding:12px 14px}
+.preview{display:flex;gap:22px;flex-wrap:wrap;background:var(--inset);border:1px solid var(--line);border-radius:10px;padding:12px 14px}
 .preview div span{display:block;font-size:11px;color:var(--muted);letter-spacing:.06em}
 .preview div b{font-family:var(--mono);font-size:16px}
 .drop{border:1.5px dashed #343b46;border-radius:10px;padding:16px;text-align:center;color:var(--muted);cursor:pointer}
 .drop.hover{border-color:var(--accent);color:var(--accent)}
 .thumbs{display:flex;flex-wrap:wrap;gap:10px;margin-top:10px}
-.thumb{position:relative;width:150px;height:96px;border-radius:8px;overflow:hidden;border:1px solid var(--line);background:#0f1216}
+.thumb{position:relative;width:150px;height:96px;border-radius:8px;overflow:hidden;border:1px solid var(--line);background:var(--inset)}
 .thumb img{width:100%;height:100%;object-fit:cover;cursor:zoom-in}
 .thumb .rm{position:absolute;top:4px;right:4px;background:rgba(0,0,0,.7);border:0;border-radius:6px;color:#fff;cursor:pointer;padding:0 7px}
 .gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:10px}
 .gallery img{width:100%;border-radius:8px;border:1px solid var(--line);cursor:zoom-in;display:block}
-.notes{white-space:pre-wrap;background:#0f1216;border:1px solid var(--line);border-radius:10px;padding:12px 14px;min-height:40px}
+.notes{white-space:pre-wrap;background:var(--inset);border:1px solid var(--line);border-radius:10px;padding:12px 14px;min-height:40px}
 .kv{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:14px}
-.kv div{background:#0f1216;border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+.kv div{background:var(--inset);border:1px solid var(--line);border-radius:10px;padding:10px 12px}
 .kv span{display:block;font-size:11px;color:var(--muted)}
 .kv b{font-family:var(--mono)}
-.tcard{display:flex;gap:14px;align-items:center;background:#0f1216;border:1px solid var(--line);border-radius:10px;padding:10px;margin-bottom:8px;cursor:pointer}
+.tcard{display:flex;gap:14px;align-items:center;background:var(--inset);border:1px solid var(--line);border-radius:10px;padding:10px;margin-bottom:8px;cursor:pointer}
 .tcard:hover{border-color:#3a414c}
-.tcard .tb{width:120px;height:72px;border-radius:6px;object-fit:cover;background:#1a1e24;flex:none}
+.tcard .tb{width:120px;height:72px;border-radius:6px;object-fit:cover;background:var(--track);flex:none}
 .tcard .mid{flex:1;min-width:0}
 .lightbox{position:fixed;inset:0;background:rgba(0,0,0,.92);z-index:40;display:flex;align-items:center;justify-content:center;cursor:zoom-out}
 .lightbox img{max-width:96vw;max-height:94vh}
@@ -189,8 +190,8 @@ tr.sub:hover td{background:#141820}
 .pcard .pm{font-weight:700;margin-bottom:6px}.pcard .pv{font-family:var(--mono);font-size:20px;font-weight:700}
 .ppct{font-family:var(--mono);font-size:13px;margin-top:2px}.pmeta{font-size:12px;color:var(--muted);margin-top:6px}.pempty{color:var(--muted);font-size:13px;margin-top:14px}
 .ytab th,.ytab td{text-align:center;padding:8px 6px;font-size:12px}.ytab th:first-child,.ytab td:first-child{text-align:left}
-.ycell{cursor:pointer}.ycell:hover{background:#171b21}.ypct{font-size:10px;opacity:.75}
-.ytab tr.ysel td{background:#151a21}.ytab a{color:inherit}
+.ycell{cursor:pointer}.ycell:hover{background:var(--hover)}.ypct{font-size:10px;opacity:.75}
+.ytab tr.ysel td{background:var(--hover)}.ytab a{color:inherit}
 @keyframes fadeIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
 #app.fade{animation:fadeIn .38s ease-out}
 .cal.anim .cell{opacity:0;animation:fadeIn .42s ease-out forwards}
@@ -207,9 +208,37 @@ svg text{fill:var(--muted);font-size:11px;font-family:var(--mono)}
   .qgrid{grid-template-columns:1fr}
   .pgrid{grid-template-columns:repeat(2,1fr)}
 }
+
+/* ---------- themes ---------- */
+#bgLayer{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+#bgLayer>svg{position:absolute;inset:0;width:100%;height:100%}
+.layout{position:relative;z-index:1}
+.snow i{position:absolute;top:-10px;border-radius:50%;background:#fff;animation-name:snowfall,snowsway;animation-timing-function:linear,ease-in-out;animation-iteration-count:infinite,infinite;animation-direction:normal,alternate}
+@keyframes snowfall{to{transform:translateY(105vh)}}
+@keyframes snowsway{from{margin-left:-14px}to{margin-left:14px}}
+html[data-theme=xmas]{--bg:#03060f;--card:rgba(10,17,36,.68);--card2:rgba(18,28,54,.7);--line:rgba(160,190,240,.16);--inset:rgba(6,12,28,.62);--hover:rgba(40,60,110,.35);--side:rgba(6,12,28,.62);--topbg:rgba(6,12,28,.55);--navon:rgba(242,193,78,.14);--segon:rgba(60,80,130,.55);--track:rgba(255,255,255,.08);--chip:rgba(40,56,96,.6);--modal:rgba(12,20,40,.9);--accent:#f2c14e;--muted:#9aa8c4}
+html[data-theme=sunset]{--bg:#0f0820;--card:rgba(30,12,30,.55);--card2:rgba(46,18,42,.6);--line:rgba(255,170,130,.16);--inset:rgba(20,8,22,.55);--hover:rgba(120,40,70,.3);--side:rgba(18,8,24,.6);--topbg:rgba(18,8,24,.5);--navon:rgba(255,154,77,.16);--segon:rgba(120,50,80,.5);--track:rgba(255,255,255,.08);--chip:rgba(90,36,66,.55);--modal:rgba(30,12,30,.9);--accent:#ff9a4d;--muted:#c4a2ae}
+html:not([data-theme=classic]) .card,html:not([data-theme=classic]) .stat,html:not([data-theme=classic]) .pcard,html:not([data-theme=classic]) .side,html:not([data-theme=classic]) .top,html:not([data-theme=classic]) .modal{backdrop-filter:blur(14px) saturate(1.15);-webkit-backdrop-filter:blur(14px) saturate(1.15)}
+html:not([data-theme=classic]) .top{border-bottom-color:var(--line)}
+html:not([data-theme=classic]) .side{border-right-color:var(--line)}
+html:not([data-theme=classic]) .nav.on{box-shadow:inset 3px 0 0 var(--accent)}
+.tgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px}
+.tcardx{border:1px solid var(--line);border-radius:14px;padding:10px;cursor:pointer;background:var(--card2);transition:transform .15s,border-color .15s}
+.tcardx:hover{transform:translateY(-2px)}
+.tcardx.on{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent)}
+.tprev{position:relative;height:150px;border-radius:10px;overflow:hidden;background:#0b0d10}
+.tprev>svg{position:absolute;inset:0;width:100%;height:100%}
+.tp-classic{--tp-acc:#3ddc97}.tp-xmas{--tp-acc:#f2c14e}.tp-sunset{--tp-acc:#ff9a4d}
+.tmini{position:absolute;left:14px;right:14px;bottom:14px;display:grid;grid-template-columns:1fr 2fr;gap:8px}
+.tmini>div{height:46px;border-radius:7px;background:rgba(19,22,27,.9);border:1px solid rgba(255,255,255,.08)}
+.tp-xmas .tmini>div{background:rgba(12,20,40,.55);backdrop-filter:blur(6px)}.tp-sunset .tmini>div{background:rgba(30,12,30,.5);backdrop-filter:blur(6px)}
+.tm1{position:relative}.tm1:after{content:"";position:absolute;left:10px;top:12px;width:55%;height:8px;border-radius:4px;background:var(--tp-acc);opacity:.9}
+.tm2 svg{width:100%;height:100%}
+.tname{font-weight:700;margin:10px 4px 2px}.tdesc{font-size:12px;color:var(--muted);margin:0 4px 4px}
 </style>
 </head>
 <body>
+<div id="bgLayer"></div>
 <div class="layout"><aside class="side" id="side"></aside><div class="content"><header class="top" id="top"></header>
 <main id="app"></main></div></div>
 <div id="modal-root"></div>
@@ -221,7 +250,7 @@ svg text{fill:var(--muted);font-size:11px;font-family:var(--mono)}
 const SYMBOLS={MNQ:2,NQ:20,MES:5,ES:50,MYM:0.5,YM:5,M2K:5,RTY:50,MGC:10,GC:100,MCL:100,CL:1000};
 const BUILTIN_TAGS=[['on_plan','按计划','On plan'],['off_plan','偏离计划','Off plan'],['focused','专注','Focused'],['calm','冷静','Calm'],['confident','自信','Confident'],['fomo','FOMO','FOMO'],['greedy','贪婪','Greedy'],['revenge','报复','Revenge']];
 const I18N={
-zh:{appSub:'交易日志',setupQ:'单子品质',execQ:'执行品质',quality:'品质',avgQuality:'平均品质',unrated:'未评分',qualTitle:'品质分析',qualMatrix:'单子 × 执行',goodSetup:'好单子（≥4★）',weakSetup:'普通单子（<4★）',goodExec:'执行好（≥4★）',weakExec:'执行差（<4★）',qualHint:'按评分分组看胜率和期望值。好单子、好执行但亏损，是正常的成本；执行差的单子，才是要改进的地方。',newVersion:'新版本已就绪',clickUpdate:'点击更新',version:'版本',perf:'月度绩效',months:['1月','2月','3月','4月','5月','6月','7月','8月','9月','10月','11月','12月'],yearNet:'全年净盈亏',profitMonths:'盈利月份',bestMonth:'最好的月份',worstMonth:'最差的月份',noTradesMonth:'没有交易',future:'还没到',multiYear:'多年对照',fullYear:'全年',tradesUnit:'笔',addAnTag:'+ 添加标签',today:'今天',yesterday:'昨天',onlyStars:'只看',atLeast:'至少',lowN:'样本少',tagPerf:'标签表现',expectancy:'期望值（R / 笔）',noAnTags:'还没选标签。点右上角「+ 添加标签」，例如 V1.0、V2.0、V3.0、FOMO、报复。',anHint:'期望值 = 平均每笔赚几 R，正数代表长期赚钱，负数代表长期亏钱。一笔交易有多个标签时会同时算进每个标签，所以各行加起来不等于总数。标「样本少」的标签少于 20 笔：数据还不够，先别下结论。',streaks:'最长连胜 / 最长连亏',curStreak:'目前',winStreak:'连胜',lossStreak:'连亏',overview:'总览',historyNav:'交易历史',analysis:'分析',recent:'最近 15 笔',viewAll:'查看全部 →',maxWin:'最大单笔盈利',maxLoss:'最大单笔亏损',any:'全部',price:'价格',reset:'清除筛选',model:'模型',avgR:'平均 R',totalR:'总 R',modelTitle:'模型表现',noModel:'未标模型',
+zh:{appSub:'交易日志',customize:'自定义面板',themeStyle:'主题风格',theme_classic:'经典暗色',theme_xmas:'圣诞夜',theme_sunset:'日落',themeDesc_classic:'干净的深色界面，专注看数据',themeDesc_xmas:'雪夜、圣诞树和雪人，还会下雪',themeDesc_sunset:'橘色夕阳落进海面，温暖的晚霞',setupQ:'单子品质',execQ:'执行品质',quality:'品质',avgQuality:'平均品质',unrated:'未评分',qualTitle:'品质分析',qualMatrix:'单子 × 执行',goodSetup:'好单子（≥4★）',weakSetup:'普通单子（<4★）',goodExec:'执行好（≥4★）',weakExec:'执行差（<4★）',qualHint:'按评分分组看胜率和期望值。好单子、好执行但亏损，是正常的成本；执行差的单子，才是要改进的地方。',newVersion:'新版本已就绪',clickUpdate:'点击更新',version:'版本',perf:'月度绩效',months:['1月','2月','3月','4月','5月','6月','7月','8月','9月','10月','11月','12月'],yearNet:'全年净盈亏',profitMonths:'盈利月份',bestMonth:'最好的月份',worstMonth:'最差的月份',noTradesMonth:'没有交易',future:'还没到',multiYear:'多年对照',fullYear:'全年',tradesUnit:'笔',addAnTag:'+ 添加标签',today:'今天',yesterday:'昨天',onlyStars:'只看',atLeast:'至少',lowN:'样本少',tagPerf:'标签表现',expectancy:'期望值（R / 笔）',noAnTags:'还没选标签。点右上角「+ 添加标签」，例如 V1.0、V2.0、V3.0、FOMO、报复。',anHint:'期望值 = 平均每笔赚几 R，正数代表长期赚钱，负数代表长期亏钱。一笔交易有多个标签时会同时算进每个标签，所以各行加起来不等于总数。标「样本少」的标签少于 20 笔：数据还不够，先别下结论。',streaks:'最长连胜 / 最长连亏',curStreak:'目前',winStreak:'连胜',lossStreak:'连亏',overview:'总览',historyNav:'交易历史',analysis:'分析',recent:'最近 15 笔',viewAll:'查看全部 →',maxWin:'最大单笔盈利',maxLoss:'最大单笔亏损',any:'全部',price:'价格',reset:'清除筛选',model:'模型',avgR:'平均 R',totalR:'总 R',modelTitle:'模型表现',noModel:'未标模型',
 modelHint:'统计名称以 V 开头的标签（例如 V1.0、V2.0、V3.0），跟着上面选的时间范围和账户。少于 20 笔的分组以淡色显示：样本还不够，先别下结论。',noModelTags:'还没有 V 开头的标签。在交易里加上 V1.0、V2.0、V3.0 标签，这里就会出现统计。',newTrade:'+ 新交易',allAccounts:'全部账户',settings:'设置',all:'全部',year:'年',month:'月',week:'周',day:'日',
 netPnl:'净盈亏',winRate:'胜率',exclBE:'不含保本',inclBE:'含保本',trades:'交易数',wbl:'盈利 / 保本 / 亏损',avgWin:'平均盈利',avgLoss:'平均亏损',pf:'盈亏因子',avgDur:'平均持仓',avgRating:'平均评分',
 equity:'成长曲线',calendar:'交易日历',history:'交易历史',weekTotal:'周合计',date:'日期',symbol:'品种',count:'笔数',duration:'持仓时间',win:'胜率',noTrades:'这段时间没有交易',
@@ -234,7 +263,7 @@ importConfirm:'导入会覆盖现在所有数据，确定吗？',backupWarn:'数
 welcome:'欢迎！先建立你的第一个账户。',editAccount:'编辑账户',deleteAcc:'删除这个账户和它的所有交易？',errPrice:'请填写进场价、出场价和手数',errTime:'请填写日期、进场时间和出场时间（例如 22:46:00）',tradeDate:'日期（本地）',errAcc:'请填写账户名称、起始资金和 1R 金额',
 cumPnl:'累计盈亏',newTradeTitle:'新交易',editTradeTitle:'编辑交易',tradeDetail:'交易详情',dayTrades:'当日交易',noNotes:'没有写复盘',contracts:'手',importOk:'导入完成',exported:'已导出',
 weekdays:['周日','周一','周二','周三','周四','周五','周六'],monthFmt:(y,m)=>`${y}年${m}月`,startPoint:'起点'},
-en:{appSub:'Trade Journal',setupQ:'Setup quality',execQ:'Execution',quality:'Quality',avgQuality:'Avg quality',unrated:'Unrated',qualTitle:'Quality analysis',qualMatrix:'Setup × Execution',goodSetup:'Good setup (≥4★)',weakSetup:'Weaker setup (<4★)',goodExec:'Good execution (≥4★)',weakExec:'Weak execution (<4★)',qualHint:'Win rate and expectancy by rating. A good setup executed well that lost is a normal cost; weak execution is where to improve.',newVersion:'New version ready',clickUpdate:'Click to update',version:'Version',perf:'Monthly',months:['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'],yearNet:'Year net P&L',profitMonths:'Profitable months',bestMonth:'Best month',worstMonth:'Worst month',noTradesMonth:'No trades',future:'Upcoming',multiYear:'Year by year',fullYear:'Year',tradesUnit:'trades',addAnTag:'+ Add tag',today:'Today',yesterday:'Yesterday',onlyStars:'Exactly',atLeast:'At least',lowN:'low n',tagPerf:'Tag performance',expectancy:'Expectancy (R / trade)',noAnTags:'No tags selected. Use “+ Add tag”, e.g. V1.0, V2.0, V3.0, FOMO, Revenge.',anHint:'Expectancy = average R per trade: positive means it makes money long-term, negative means it loses. A trade with several tags counts in each, so rows do not add up to the total. “Low n” marks tags with fewer than 20 trades: not enough data yet.',streaks:'Max win / loss streak',curStreak:'Current',winStreak:'win streak',lossStreak:'loss streak',overview:'Overview',historyNav:'Trade History',analysis:'Analysis',recent:'Last 15 trades',viewAll:'View all →',maxWin:'Largest win',maxLoss:'Largest loss',any:'All',price:'Price',reset:'Clear filters',model:'Model',avgR:'Avg R',totalR:'Total R',modelTitle:'Model performance',noModel:'No model tag',
+en:{appSub:'Trade Journal',customize:'Customize',themeStyle:'Theme',theme_classic:'Classic Dark',theme_xmas:'Christmas Night',theme_sunset:'Sunset',themeDesc_classic:'Clean dark interface, focused on data',themeDesc_xmas:'Snowy night, a Christmas tree and a snowman, with falling snow',themeDesc_sunset:'An orange sun setting into the sea, warm evening glow',setupQ:'Setup quality',execQ:'Execution',quality:'Quality',avgQuality:'Avg quality',unrated:'Unrated',qualTitle:'Quality analysis',qualMatrix:'Setup × Execution',goodSetup:'Good setup (≥4★)',weakSetup:'Weaker setup (<4★)',goodExec:'Good execution (≥4★)',weakExec:'Weak execution (<4★)',qualHint:'Win rate and expectancy by rating. A good setup executed well that lost is a normal cost; weak execution is where to improve.',newVersion:'New version ready',clickUpdate:'Click to update',version:'Version',perf:'Monthly',months:['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'],yearNet:'Year net P&L',profitMonths:'Profitable months',bestMonth:'Best month',worstMonth:'Worst month',noTradesMonth:'No trades',future:'Upcoming',multiYear:'Year by year',fullYear:'Year',tradesUnit:'trades',addAnTag:'+ Add tag',today:'Today',yesterday:'Yesterday',onlyStars:'Exactly',atLeast:'At least',lowN:'low n',tagPerf:'Tag performance',expectancy:'Expectancy (R / trade)',noAnTags:'No tags selected. Use “+ Add tag”, e.g. V1.0, V2.0, V3.0, FOMO, Revenge.',anHint:'Expectancy = average R per trade: positive means it makes money long-term, negative means it loses. A trade with several tags counts in each, so rows do not add up to the total. “Low n” marks tags with fewer than 20 trades: not enough data yet.',streaks:'Max win / loss streak',curStreak:'Current',winStreak:'win streak',lossStreak:'loss streak',overview:'Overview',historyNav:'Trade History',analysis:'Analysis',recent:'Last 15 trades',viewAll:'View all →',maxWin:'Largest win',maxLoss:'Largest loss',any:'All',price:'Price',reset:'Clear filters',model:'Model',avgR:'Avg R',totalR:'Total R',modelTitle:'Model performance',noModel:'No model tag',
 modelHint:'Groups trades by tags starting with V (e.g. V1.0, V2.0, V3.0), using the period and account above. Groups with fewer than 20 trades are dimmed: not enough data to draw conclusions yet.',noModelTags:'No tags starting with V yet. Add V1.0, V2.0, V3.0 tags to your trades and stats will appear here.',newTrade:'+ New Trade',allAccounts:'All accounts',settings:'Settings',all:'All',year:'Year',month:'Month',week:'Week',day:'Day',
 netPnl:'Net P&L',winRate:'Win rate',exclBE:'excl. BE',inclBE:'incl. BE',trades:'Trades',wbl:'Win / BE / Loss',avgWin:'Avg win',avgLoss:'Avg loss',pf:'Profit factor',avgDur:'Avg duration',avgRating:'Avg rating',
 equity:'Equity curve',calendar:'Trading calendar',history:'Trading history',weekTotal:'Week',date:'Date',symbol:'Symbol',count:'Trades',duration:'Duration',win:'Win %',noTrades:'No trades in this period',
@@ -360,7 +389,7 @@ function streaks(list){
   return{mw,ml,cur:cw?{t:'W',n:cw}:cl?{t:'L',n:cl}:null};
 }
 /* ---------- animation ---------- */
-const APP_VERSION='1.3.4';
+const APP_VERSION='1.4.0';
 const reduceMotion=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
 const NUMF={money:v=>money(v),R:v=>rStr(v),pct:v=>(v*100).toFixed(1)+'%',int:v=>String(Math.round(v))};
 function num(v,f){return `<span class="cnt" data-v="${v}" data-f="${f}">${NUMF[f](v)}</span>`}
@@ -415,7 +444,7 @@ function qualHTML(tr){return `<div class="qrow"><span>${t('setupQ')}</span>${sta
 function renderTop(){
   const opts=[`<option value="all">${t('allAccounts')}</option>`].concat(S.accounts.map(a=>`<option value="${a.id}" ${S.settings.account===a.id?'selected':''}>${esc(a.name)}</option>`)).join('');
   document.getElementById('top').innerHTML=`
-   <div class="page-title">${t({history:'historyNav',perf:'perf'}[UI.page]||UI.page)}</div>
+   <div class="page-title">${t({history:'historyNav',perf:'perf',custom:'customize'}[UI.page]||UI.page)}</div>
    <select class="btn" id="acctSel">${opts}</select>
    <div class="seg" id="unitSeg"><button data-u="$" class="${S.settings.unit==='$'?'on':''}">$</button><button data-u="R" class="${S.settings.unit==='R'?'on':''}">R</button></div>
    <div class="seg" id="langSeg"><button data-l="zh" class="${S.settings.lang==='zh'?'on':''}">中</button><button data-l="en" class="${S.settings.lang==='en'?'on':''}">EN</button></div>
@@ -427,6 +456,7 @@ function renderTop(){
   document.getElementById('newBtn').onclick=()=>S.accounts.length?openTradeForm():openAccountForm();
 }
 const ICONS={
+ custom:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3a9 9 0 1 0 0 18c1.1 0 1.6-.9 1.2-1.8-.5-1.1.2-2.2 1.4-2.2H17a4 4 0 0 0 4-4c0-5-4-10-9-10z"/><circle cx="7.5" cy="11" r="1.2"/><circle cx="10.5" cy="7" r="1.2"/><circle cx="15.5" cy="7.5" r="1.2"/></svg>',
  perf:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M3 9h18M8 2v4M16 2v4M7 13h2M11 13h2M15 13h2M7 17h2M11 17h2"/></svg>',
  overview:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg>',
  history:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M8 6h13M8 12h13M8 18h13"/><circle cx="4" cy="6" r="1"/><circle cx="4" cy="12" r="1"/><circle cx="4" cy="18" r="1"/></svg>',
@@ -442,6 +472,7 @@ function renderSide(){
    ${nav('overview',t('overview'))}${nav('history',t('historyNav'))}${nav('perf',t('perf'))}${nav('analysis',t('analysis'))}
    <div style="flex:1"></div>
    ${UI.newVer?`<div class="upd" id="sideUpd">🔄 ${t('newVersion')}<small>${t('clickUpdate')} · v${esc(UI.newVer)}</small></div>`:''}
+   ${nav('custom',t('customize'))}
    <div class="nav" id="sideSet">${ICONS.settings}<span>${t('settings')}</span></div>
    <div class="nav" id="sideBk">${ICONS.backup}<span>${t('exportB')}<small class="muted" style="display:block;font-size:11px">${t('lastBackup')}: ${lb?new Date(lb).toLocaleDateString():t('never')}</small></span></div>
    <div class="ver">${t('version')} ${APP_VERSION}</div>`;
@@ -468,6 +499,7 @@ function render(opts={}){
   const head=`${warn?`<div class="banner">⚠ ${t('backupWarn')}<button class="btn sm" id="bkNow" style="margin-left:auto">${t('exportB')}</button></div>`:''}`;
   if(UI.page==='history')app.innerHTML=head+historyPage(list);
   else if(UI.page==='perf')app.innerHTML=head+perfPage(all,A);
+  else if(UI.page==='custom')app.innerHTML=head+customPage();
   else if(UI.page==='analysis')app.innerHTML=head+analysisPage(list);
   else app.innerHTML=head+acctBar+overviewPage(all,list,A||(!reduceMotion&&!!opts.cal));
   if(A){app.classList.remove('fade');void app.offsetWidth;app.classList.add('fade')}
@@ -486,6 +518,7 @@ function render(opts={}){
   on('yPrev',()=>{UI.perfYear--;render({anim:true})});on('yNext',()=>{UI.perfYear++;render({anim:true})});
   app.querySelectorAll('[data-year]').forEach(l=>l.onclick=e=>{e.preventDefault();UI.perfYear=+l.dataset.year;render({anim:true})});
   if(UI.page==='perf'){app.querySelectorAll('[data-month]').forEach(c=>c.onclick=()=>{const k=c.dataset.month;UI.page='overview';UI.period='month';UI.anchor=k+'-01';UI.calMonth=k;window.scrollTo(0,0);render({anim:true})});if(A)countUp(app)}
+  app.querySelectorAll('[data-theme-pick]').forEach(c=>c.onclick=()=>{S.settings.theme=c.dataset.themePick;save();applyTheme();render()});
   on('fReset',()=>{UI.f={res:'all',dir:'all',tag:'all',sq:'0',eq:'0'};render()});
   if(UI.page==='overview'){drawEquity(list,A);if(A)countUp(app)}
 }
@@ -900,11 +933,97 @@ async function importBackup(file){
     if(!confirm(t('importConfirm')))return;
     await DB.clear('images');for(const[k,v]of Object.entries(data.images||{}))await DB.put('images',k,v);
     for(const k in imgCache)delete imgCache[k];
-    S=data.state;ensureTags();migrate();await save();alert(t('importOk'));refreshSettings();render();
+    S=data.state;ensureTags();migrate();applyTheme();await save();alert(t('importOk'));refreshSettings();render();
   }catch(e){alert('Import failed: '+e.message)}
 }
 function migrate(){S.trades.forEach(tr=>{if(tr.setupQ===undefined){tr.setupQ=tr.rating||0;tr.execQ=tr.execQ||0;delete tr.rating}})}
 function ensureTags(){BUILTIN_TAGS.forEach(([k,zh])=>{if(!S.tags.some(x=>x.builtin===k))S.tags.push({id:'b_'+k,name:zh,builtin:k})})}
+/* ---------- themes ---------- */
+function rng(seed){return()=>{seed|=0;seed=seed+0x6D2B79F5|0;let t=Math.imul(seed^seed>>>15,1|seed);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+function xmasSVG(){
+  const r=rng(25);let stars='';
+  for(let i=0;i<170;i++){const x=r()*1600,y=r()*560,s=r()<.1?1.8:r()*1.1+.3;stars+=`<circle cx="${x|0}" cy="${y|0}" r="${s.toFixed(1)}" fill="#fff" opacity="${(r()*.6+.3).toFixed(2)}"/>`}
+  let pines='';for(let i=0;i<34;i++){const x=i*50+r()*30-20,h=70+r()*90,b=745-r()*25;pines+=`<path d="M${x} ${b} L${x+h*.32} ${b} L${x+h*.16} ${b-h} Z" fill="#0e1c38"/>`}
+  const tree=(cx,base,w,h)=>{let g='';const tiers=4;for(let i=0;i<tiers;i++){const tw=w*(1-i*.2),ty=base-i*h*.2,th=h*.36;
+      g+=`<path d="M${cx-tw/2} ${ty} Q${cx} ${ty+14} ${cx+tw/2} ${ty} L${cx} ${ty-th} Z" fill="${i%2?'#1b5e3b':'#174f33'}"/><path d="M${cx-tw/2} ${ty} Q${cx} ${ty+14} ${cx+tw/2} ${ty} Q${cx} ${ty-2} ${cx-tw/2} ${ty} Z" fill="#e9f1ff" opacity=".85"/>`}
+    let lights='';const cols=['#ff5a5f','#ffd36b','#7ab8ff','#7dffb0','#ff9ad5'];
+    for(let i=0;i<42;i++){const k=r(),yy=base-k*h*.82,half=w*(1-k*.86)/2*.82,xx=cx+(r()*2-1)*half,c=cols[i%cols.length];
+      lights+=`<circle cx="${xx.toFixed(1)}" cy="${yy.toFixed(1)}" r="9" fill="${c}" opacity=".22"/><circle cx="${xx.toFixed(1)}" cy="${yy.toFixed(1)}" r="3.6" fill="${c}"/>`}
+    const sy=base-h*.6-h*.36+6;
+    const star=Array.from({length:10},(_,i)=>{const a=-Math.PI/2+i*Math.PI/5,rr=i%2?11:26;return `${(cx+Math.cos(a)*rr).toFixed(1)},${(sy+Math.sin(a)*rr).toFixed(1)}`}).join(' ');
+    return `<ellipse cx="${cx}" cy="${base+10}" rx="${w*.9}" ry="60" fill="url(#xglow)"/><rect x="${cx-14}" y="${base-6}" width="28" height="40" fill="#4a2b1a"/>${g}${lights}<circle cx="${cx}" cy="${sy}" r="60" fill="url(#xstarglow)"/><polygon points="${star}" fill="#ffd36b"/>`};
+  const gift=(x,y,w,h,c,rb)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="3" fill="${c}"/><rect x="${x+w/2-5}" y="${y}" width="10" height="${h}" fill="${rb}"/><rect x="${x}" y="${y+h*.35}" width="${w}" height="8" fill="${rb}"/><path d="M${x+w/2} ${y} q-18 -20 -22 -4 q8 8 22 4 q18 -20 22 -4 q-8 8 -22 4" fill="${rb}"/>`;
+  const sx=360,snowman=`<ellipse cx="${sx}" cy="900" rx="150" ry="22" fill="#9fb3d9" opacity=".35"/>
+    <circle cx="${sx}" cy="820" r="98" fill="url(#xsm)"/><circle cx="${sx}" cy="700" r="70" fill="url(#xsm)"/><circle cx="${sx}" cy="603" r="50" fill="url(#xsm)"/>
+    <path d="M${sx-62} 690 L${sx-150} 640 M${sx-120} 657 L${sx-138} 628" stroke="#5a3a24" stroke-width="7" stroke-linecap="round" fill="none"/>
+    <path d="M${sx+62} 690 L${sx+150} 625 M${sx+122} 645 L${sx+146} 650" stroke="#5a3a24" stroke-width="7" stroke-linecap="round" fill="none"/>
+    <path d="M${sx-52} 640 Q${sx} 668 ${sx+52} 640 L${sx+50} 656 Q${sx} 684 ${sx-50} 656 Z" fill="#d8394a"/><path d="M${sx+22} 660 l16 58 l22 -6 l-12 -56 Z" fill="#c22e3f"/>
+    <rect x="${sx-46}" y="548" width="92" height="12" rx="4" fill="#15151c"/><rect x="${sx-32}" y="488" width="64" height="64" rx="5" fill="#1d1d26"/><rect x="${sx-32}" y="532" width="64" height="12" fill="#d8394a"/>
+    <circle cx="${sx-17}" cy="595" r="6" fill="#1a1a22"/><circle cx="${sx+17}" cy="595" r="6" fill="#1a1a22"/><path d="M${sx} 606 l46 10 l-46 6 Z" fill="#ff8a2a"/>
+    ${[-20,-10,0,10,20].map((d,i)=>`<circle cx="${sx+d}" cy="${624+Math.abs(d)*-.25+ (i%4?2:0)}" r="3.2" fill="#1a1a22"/>`).join('')}
+    <circle cx="${sx}" cy="690" r="7" fill="#1a1a22"/><circle cx="${sx}" cy="722" r="7" fill="#1a1a22"/><circle cx="${sx}" cy="780" r="7" fill="#1a1a22"/>`;
+  const house=(x,y,s)=>`<g transform="translate(${x} ${y}) scale(${s})"><rect x="0" y="0" width="90" height="60" fill="#16264a"/><path d="M-10 2 L45 -38 L100 2 Z" fill="#dfe8fb"/><rect x="14" y="16" width="18" height="18" fill="#ffcf6b"/><rect x="58" y="16" width="18" height="18" fill="#ffcf6b"/><rect x="38" y="30" width="16" height="30" fill="#0b1630"/><circle cx="23" cy="25" r="22" fill="#ffcf6b" opacity=".12"/><circle cx="67" cy="25" r="22" fill="#ffcf6b" opacity=".12"/></g>`;
+  return `<svg viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMax slice" xmlns="http://www.w3.org/2000/svg">
+  <defs><linearGradient id="xsky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#03060f"/><stop offset=".55" stop-color="#0b1733"/><stop offset="1" stop-color="#1a2c55"/></linearGradient>
+  <radialGradient id="xmoonglow"><stop offset="0" stop-color="#f6efcf" stop-opacity=".35"/><stop offset="1" stop-color="#f6efcf" stop-opacity="0"/></radialGradient>
+  <radialGradient id="xglow"><stop offset="0" stop-color="#ffcf7a" stop-opacity=".45"/><stop offset="1" stop-color="#ffcf7a" stop-opacity="0"/></radialGradient>
+  <radialGradient id="xstarglow"><stop offset="0" stop-color="#ffe7a0" stop-opacity=".6"/><stop offset="1" stop-color="#ffe7a0" stop-opacity="0"/></radialGradient>
+  <radialGradient id="xsm" cx=".38" cy=".35"><stop offset="0" stop-color="#eef3ff"/><stop offset=".75" stop-color="#c6d3ee"/><stop offset="1" stop-color="#8fa1c9"/></radialGradient>
+  <linearGradient id="xground" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8fa3cc"/><stop offset=".35" stop-color="#5a6f9e"/><stop offset="1" stop-color="#2a3a64"/></linearGradient></defs>
+  <rect width="1600" height="1000" fill="url(#xsky)"/>${stars}
+  <circle cx="1320" cy="150" r="190" fill="url(#xmoonglow)"/><circle cx="1320" cy="150" r="52" fill="#f6efcf"/><circle cx="1342" cy="138" r="46" fill="#0b1733" opacity=".0"/>
+  <path d="M0 720 Q300 640 640 700 T1300 680 T1600 700 L1600 1000 L0 1000 Z" fill="#132447"/>${pines}
+  ${house(980,668,.8)}${house(140,690,.6)}
+  <path d="M0 800 Q400 740 820 790 T1600 770 L1600 1000 L0 1000 Z" fill="url(#xground)"/>
+  ${tree(1200,880,330,560)}${gift(1040,850,70,56,'#d8394a','#ffd36b')}${gift(1300,858,60,48,'#2f6fd6','#e9f1ff')}${gift(1110,868,46,40,'#2f9a5e','#ff9ad5')}
+  ${snowman}
+  <rect width="1600" height="1000" fill="#000" opacity=".22"/></svg>`;
+}
+function sunsetSVG(){
+  const r=rng(7);
+  let rays='';for(let i=0;i<14;i++){const a=Math.PI+(i+.5)*Math.PI/14,len=1300;rays+=`<path d="M800 640 L${(800+Math.cos(a-.03)*len).toFixed(0)} ${(640+Math.sin(a-.03)*len).toFixed(0)} L${(800+Math.cos(a+.03)*len).toFixed(0)} ${(640+Math.sin(a+.03)*len).toFixed(0)} Z" fill="#ffd28a" opacity=".05"/>`}
+  let clouds='';[[260,300,300,'#ff8a5c'],[1250,250,360,'#ff9a66'],[620,420,420,'#e0607a'],[1380,470,300,'#d4506e'],[150,520,260,'#c9486a']].forEach(([x,y,w,c])=>{
+    clouds+=`<g opacity=".55"><ellipse cx="${x}" cy="${y}" rx="${w}" ry="14" fill="${c}"/><ellipse cx="${x+w*.25}" cy="${y-10}" rx="${w*.55}" ry="12" fill="${c}"/><ellipse cx="${x-w*.3}" cy="${y+8}" rx="${w*.45}" ry="9" fill="${c}"/></g>`});
+  let refl='';for(let i=0;i<16;i++){const y=770+i*14,w=(260-i*13)*(0.8+r()*.4);refl+=`<rect x="${(800-w/2).toFixed(0)}" y="${y}" width="${w.toFixed(0)}" height="5" rx="2.5" fill="#ffc46b" opacity="${(.55-i*.03).toFixed(2)}"/>`}
+  let birds='';[[560,250,1],[600,232,.8],[640,262,.9],[1040,190,.7],[1075,205,.6]].forEach(([x,y,s])=>{birds+=`<path d="M${x-14*s} ${y} q${7*s} ${-8*s} ${14*s} 0 q${7*s} ${-8*s} ${14*s} 0" stroke="#2a1026" stroke-width="${3*s}" fill="none" stroke-linecap="round"/>`});
+  return `<svg viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMax slice" xmlns="http://www.w3.org/2000/svg">
+  <defs><linearGradient id="ssky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0f0820"/><stop offset=".3" stop-color="#2e1240"/><stop offset=".52" stop-color="#7a2648"/><stop offset=".66" stop-color="#d4553c"/><stop offset=".74" stop-color="#ff9446"/><stop offset=".76" stop-color="#ffc56a"/></linearGradient>
+  <radialGradient id="sglow"><stop offset="0" stop-color="#ffb45a" stop-opacity=".75"/><stop offset=".4" stop-color="#ff8a45" stop-opacity=".3"/><stop offset="1" stop-color="#ff6a3d" stop-opacity="0"/></radialGradient>
+  <linearGradient id="ssun" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff3c4"/><stop offset="1" stop-color="#ffa84a"/></linearGradient>
+  <linearGradient id="ssea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5a2040"/><stop offset=".4" stop-color="#2a1030"/><stop offset="1" stop-color="#0c0614"/></linearGradient></defs>
+  <rect width="1600" height="1000" fill="url(#ssky)"/>${rays}
+  <circle cx="800" cy="640" r="520" fill="url(#sglow)"/>${clouds}
+  <circle cx="800" cy="680" r="130" fill="url(#ssun)"/>
+  <path d="M0 700 L120 640 L230 680 L360 600 L470 665 L560 640 L650 700 Z M950 700 L1060 650 L1150 672 L1270 590 L1390 660 L1500 620 L1600 660 L1600 700 Z" fill="#4a1a40"/>
+  <path d="M0 740 L0 700 L1600 700 L1600 740 Z" fill="#3a1436"/>
+  <rect y="740" width="1600" height="260" fill="url(#ssea)"/>${refl}${birds}
+  <path d="M0 1000 L0 760 Q90 730 170 770 Q240 800 300 840 Q380 900 420 1000 Z" fill="#12060f"/>
+  <path d="M150 768 C 160 700 150 640 170 590" stroke="#12060f" stroke-width="10" fill="none" stroke-linecap="round"/>
+  <path d="M170 592 q-70 -10 -110 30 q60 -15 108 -18 q-40 30 -50 80 q30 -50 60 -70 q20 40 15 90 q20 -60 0 -100 q60 0 100 40 q-30 -55 -110 -52 q50 -30 110 -20 q-55 -28 -113 18 Z" fill="#12060f"/>
+  <rect width="1600" height="1000" fill="#000" opacity=".12"/></svg>`;
+}
+const THEMES=[
+  {id:'classic',art:null},
+  {id:'xmas',art:xmasSVG,snow:true},
+  {id:'sunset',art:sunsetSVG},
+];
+const artCache={};
+function themeArt(id){const th=THEMES.find(x=>x.id===id);if(!th||!th.art)return '';return artCache[id]||(artCache[id]=th.art())}
+function applyTheme(){
+  const id=THEMES.some(x=>x.id===S.settings.theme)?S.settings.theme:'classic';
+  document.documentElement.dataset.theme=id;
+  const layer=document.getElementById('bgLayer');if(layer.dataset.id===id)return;layer.dataset.id=id;
+  const th=THEMES.find(x=>x.id===id);let snow='';
+  if(th.snow&&!reduceMotion){const r=rng(3);for(let i=0;i<60;i++){const s=(r()*3+2).toFixed(1);snow+=`<i style="left:${(r()*100).toFixed(2)}%;width:${s}px;height:${s}px;opacity:${(r()*.5+.4).toFixed(2)};animation-duration:${(r()*10+9).toFixed(1)}s,${(r()*3+3).toFixed(1)}s;animation-delay:-${(r()*19).toFixed(1)}s,-${(r()*3).toFixed(1)}s"></i>`}}
+  layer.innerHTML=themeArt(id)+(snow?`<div class="snow">${snow}</div>`:'');
+}
+function customPage(){
+  const cur=S.settings.theme||'classic';
+  return `<div class="card"><h3>${t('themeStyle')}</h3><div class="tgrid">${THEMES.map(th=>`
+    <div class="tcardx ${cur===th.id?'on':''}" data-theme-pick="${th.id}">
+      <div class="tprev tp-${th.id}">${th.art?themeArt(th.id):''}<div class="tmini"><div class="tm1"></div><div class="tm2"><svg viewBox="0 0 100 30" preserveAspectRatio="none"><path d="M0 26 L20 20 L35 23 L55 12 L75 15 L100 4" fill="none" stroke="var(--tp-acc)" stroke-width="2.5"/></svg></div></div></div>
+      <div class="tname">${cur===th.id?'✓ ':''}${t('theme_'+th.id)}</div><div class="tdesc">${t('themeDesc_'+th.id)}</div></div>`).join('')}</div></div>`;
+}
 /* ---------- update check ---------- */
 const verNum=v=>String(v).split('.').map(n=>+n||0).reduce((a,n)=>a*1000+n,0);
 async function checkUpdate(){
@@ -919,6 +1038,7 @@ if('serviceWorker' in navigator&&location.protocol.startsWith('http'))navigator.
   catch(e){alert('Storage unavailable: '+e.message)}
   ensureTags();
   migrate();
+  applyTheme();
   UI.anchor=nyDate(Date.now());UI.calMonth=UI.anchor.slice(0,7);UI.perfYear=+UI.anchor.slice(0,4);
   document.documentElement.lang=S.settings.lang==='zh'?'zh':'en';
   render({anim:true});
