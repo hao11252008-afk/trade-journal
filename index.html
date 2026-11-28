@@ -53,7 +53,8 @@ tr.zero-n td{opacity:.45}
 .qe{font-size:18px;font-weight:700}
 .upd{margin:6px 4px 8px;padding:10px 12px;border-radius:10px;background:rgba(61,220,151,.12);border:1px solid rgba(61,220,151,.5);color:var(--green);cursor:pointer;font-size:13px;animation:fadeIn .4s ease-out}
 .upd small{display:block;color:var(--muted);font-size:11px}
-.ver{color:#4a5260;font-size:11px;padding:4px 12px}
+.ver{color:#4a5260;font-size:11px;padding:4px 12px;cursor:pointer}.ver:hover{color:var(--muted)}
+.toast{position:fixed;left:240px;bottom:24px;z-index:50;background:var(--modal);border:1px solid var(--line);color:var(--text);padding:10px 16px;border-radius:10px;font-size:13px;box-shadow:0 8px 24px rgba(0,0,0,.4);animation:fadeIn .25s ease-out;backdrop-filter:blur(10px)}
 tr.zero-n td:last-child{opacity:1}
 .lown{font-family:inherit;font-size:10px;color:var(--gold);border:1px solid rgba(245,196,81,.4);border-radius:4px;padding:0 5px;margin-left:4px;vertical-align:middle}
 .rm-an{color:var(--muted)}.rm-an:hover{color:var(--red)}
@@ -255,7 +256,7 @@ html:not([data-theme=classic]) .nav.on{box-shadow:inset 3px 0 0 var(--accent)}
 const SYMBOLS={MNQ:2,NQ:20,MES:5,ES:50,MYM:0.5,YM:5,M2K:5,RTY:50,MGC:10,GC:100,MCL:100,CL:1000};
 const BUILTIN_TAGS=[['on_plan','按计划','On plan'],['off_plan','偏离计划','Off plan'],['focused','专注','Focused'],['calm','冷静','Calm'],['confident','自信','Confident'],['fomo','FOMO','FOMO'],['greedy','贪婪','Greedy'],['revenge','报复','Revenge']];
 const I18N={
-zh:{appSub:'交易日志',customize:'自定义面板',themeStyle:'主题风格',theme_classic:'经典暗色',theme_xmas:'圣诞夜',theme_sunset:'日落',themeDesc_classic:'干净的深色界面，专注看数据',themeDesc_xmas:'雪夜、圣诞树和雪人，还会下雪',themeDesc_sunset:'橘色夕阳落进海面，温暖的晚霞',theme_rain:'雨天',themeDesc_rain:'下雨的城市夜晚，路灯下撑着红伞的人',setupQ:'单子品质',execQ:'执行品质',quality:'品质',avgQuality:'平均品质',unrated:'未评分',qualTitle:'品质分析',qualMatrix:'单子 × 执行',goodSetup:'好单子（≥4★）',weakSetup:'普通单子（<4★）',goodExec:'执行好（≥4★）',weakExec:'执行差（<4★）',qualHint:'按评分分组看胜率和期望值。好单子、好执行但亏损，是正常的成本；执行差的单子，才是要改进的地方。',newVersion:'新版本已就绪',clickUpdate:'点击更新',version:'版本',perf:'月度绩效',months:['1月','2月','3月','4月','5月','6月','7月','8月','9月','10月','11月','12月'],yearNet:'全年净盈亏',profitMonths:'盈利月份',bestMonth:'最好的月份',worstMonth:'最差的月份',noTradesMonth:'没有交易',future:'还没到',multiYear:'多年对照',fullYear:'全年',tradesUnit:'笔',addAnTag:'+ 添加标签',today:'今天',yesterday:'昨天',onlyStars:'只看',atLeast:'至少',lowN:'样本少',tagPerf:'标签表现',expectancy:'期望值（R / 笔）',noAnTags:'还没选标签。点右上角「+ 添加标签」，例如 V1.0、V2.0、V3.0、FOMO、报复。',anHint:'期望值 = 平均每笔赚几 R，正数代表长期赚钱，负数代表长期亏钱。一笔交易有多个标签时会同时算进每个标签，所以各行加起来不等于总数。标「样本少」的标签少于 20 笔：数据还不够，先别下结论。',streaks:'最长连胜 / 最长连亏',curStreak:'目前',winStreak:'连胜',lossStreak:'连亏',overview:'总览',historyNav:'交易历史',analysis:'分析',recent:'最近 15 笔',viewAll:'查看全部 →',maxWin:'最大单笔盈利',maxLoss:'最大单笔亏损',any:'全部',price:'价格',reset:'清除筛选',model:'模型',avgR:'平均 R',totalR:'总 R',modelTitle:'模型表现',noModel:'未标模型',
+zh:{appSub:'交易日志',checkUpd:'检查更新',checking:'正在检查更新…',upToDate:'已是最新版本',checkFail:'检查失败，请确认网络',customize:'自定义面板',themeStyle:'主题风格',theme_classic:'经典暗色',theme_xmas:'圣诞夜',theme_sunset:'日落',themeDesc_classic:'干净的深色界面，专注看数据',themeDesc_xmas:'雪夜、圣诞树和雪人，还会下雪',themeDesc_sunset:'橘色夕阳落进海面，温暖的晚霞',theme_rain:'雨天',themeDesc_rain:'下雨的城市夜晚，路灯下撑着红伞的人',setupQ:'单子品质',execQ:'执行品质',quality:'品质',avgQuality:'平均品质',unrated:'未评分',qualTitle:'品质分析',qualMatrix:'单子 × 执行',goodSetup:'好单子（≥4★）',weakSetup:'普通单子（<4★）',goodExec:'执行好（≥4★）',weakExec:'执行差（<4★）',qualHint:'按评分分组看胜率和期望值。好单子、好执行但亏损，是正常的成本；执行差的单子，才是要改进的地方。',newVersion:'新版本已就绪',clickUpdate:'点击更新',version:'版本',perf:'月度绩效',months:['1月','2月','3月','4月','5月','6月','7月','8月','9月','10月','11月','12月'],yearNet:'全年净盈亏',profitMonths:'盈利月份',bestMonth:'最好的月份',worstMonth:'最差的月份',noTradesMonth:'没有交易',future:'还没到',multiYear:'多年对照',fullYear:'全年',tradesUnit:'笔',addAnTag:'+ 添加标签',today:'今天',yesterday:'昨天',onlyStars:'只看',atLeast:'至少',lowN:'样本少',tagPerf:'标签表现',expectancy:'期望值（R / 笔）',noAnTags:'还没选标签。点右上角「+ 添加标签」，例如 V1.0、V2.0、V3.0、FOMO、报复。',anHint:'期望值 = 平均每笔赚几 R，正数代表长期赚钱，负数代表长期亏钱。一笔交易有多个标签时会同时算进每个标签，所以各行加起来不等于总数。标「样本少」的标签少于 20 笔：数据还不够，先别下结论。',streaks:'最长连胜 / 最长连亏',curStreak:'目前',winStreak:'连胜',lossStreak:'连亏',overview:'总览',historyNav:'交易历史',analysis:'分析',recent:'最近 15 笔',viewAll:'查看全部 →',maxWin:'最大单笔盈利',maxLoss:'最大单笔亏损',any:'全部',price:'价格',reset:'清除筛选',model:'模型',avgR:'平均 R',totalR:'总 R',modelTitle:'模型表现',noModel:'未标模型',
 modelHint:'统计名称以 V 开头的标签（例如 V1.0、V2.0、V3.0），跟着上面选的时间范围和账户。少于 20 笔的分组以淡色显示：样本还不够，先别下结论。',noModelTags:'还没有 V 开头的标签。在交易里加上 V1.0、V2.0、V3.0 标签，这里就会出现统计。',newTrade:'+ 新交易',allAccounts:'全部账户',settings:'设置',all:'全部',year:'年',month:'月',week:'周',day:'日',
 netPnl:'净盈亏',winRate:'胜率',exclBE:'不含保本',inclBE:'含保本',trades:'交易数',wbl:'盈利 / 保本 / 亏损',avgWin:'平均盈利',avgLoss:'平均亏损',pf:'盈亏因子',avgDur:'平均持仓',avgRating:'平均评分',
 equity:'成长曲线',calendar:'交易日历',history:'交易历史',weekTotal:'周合计',date:'日期',symbol:'品种',count:'笔数',duration:'持仓时间',win:'胜率',noTrades:'这段时间没有交易',
@@ -268,7 +269,7 @@ importConfirm:'导入会覆盖现在所有数据，确定吗？',backupWarn:'数
 welcome:'欢迎！先建立你的第一个账户。',editAccount:'编辑账户',deleteAcc:'删除这个账户和它的所有交易？',errPrice:'请填写进场价、出场价和手数',errTime:'请填写日期、进场时间和出场时间（例如 22:46:00）',tradeDate:'日期（本地）',errAcc:'请填写账户名称、起始资金和 1R 金额',
 cumPnl:'累计盈亏',newTradeTitle:'新交易',editTradeTitle:'编辑交易',tradeDetail:'交易详情',dayTrades:'当日交易',noNotes:'没有写复盘',contracts:'手',importOk:'导入完成',exported:'已导出',
 weekdays:['周日','周一','周二','周三','周四','周五','周六'],monthFmt:(y,m)=>`${y}年${m}月`,startPoint:'起点'},
-en:{appSub:'Trade Journal',customize:'Customize',themeStyle:'Theme',theme_classic:'Classic Dark',theme_xmas:'Christmas Night',theme_sunset:'Sunset',themeDesc_classic:'Clean dark interface, focused on data',themeDesc_xmas:'Snowy night, a Christmas tree and a snowman, with falling snow',themeDesc_sunset:'An orange sun setting into the sea, warm evening glow',theme_rain:'Rainy Night',themeDesc_rain:'A rainy city night, a streetlamp and someone with a red umbrella',setupQ:'Setup quality',execQ:'Execution',quality:'Quality',avgQuality:'Avg quality',unrated:'Unrated',qualTitle:'Quality analysis',qualMatrix:'Setup × Execution',goodSetup:'Good setup (≥4★)',weakSetup:'Weaker setup (<4★)',goodExec:'Good execution (≥4★)',weakExec:'Weak execution (<4★)',qualHint:'Win rate and expectancy by rating. A good setup executed well that lost is a normal cost; weak execution is where to improve.',newVersion:'New version ready',clickUpdate:'Click to update',version:'Version',perf:'Monthly',months:['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'],yearNet:'Year net P&L',profitMonths:'Profitable months',bestMonth:'Best month',worstMonth:'Worst month',noTradesMonth:'No trades',future:'Upcoming',multiYear:'Year by year',fullYear:'Year',tradesUnit:'trades',addAnTag:'+ Add tag',today:'Today',yesterday:'Yesterday',onlyStars:'Exactly',atLeast:'At least',lowN:'low n',tagPerf:'Tag performance',expectancy:'Expectancy (R / trade)',noAnTags:'No tags selected. Use “+ Add tag”, e.g. V1.0, V2.0, V3.0, FOMO, Revenge.',anHint:'Expectancy = average R per trade: positive means it makes money long-term, negative means it loses. A trade with several tags counts in each, so rows do not add up to the total. “Low n” marks tags with fewer than 20 trades: not enough data yet.',streaks:'Max win / loss streak',curStreak:'Current',winStreak:'win streak',lossStreak:'loss streak',overview:'Overview',historyNav:'Trade History',analysis:'Analysis',recent:'Last 15 trades',viewAll:'View all →',maxWin:'Largest win',maxLoss:'Largest loss',any:'All',price:'Price',reset:'Clear filters',model:'Model',avgR:'Avg R',totalR:'Total R',modelTitle:'Model performance',noModel:'No model tag',
+en:{appSub:'Trade Journal',checkUpd:'Check for updates',checking:'Checking for updates…',upToDate:'You are up to date',checkFail:'Check failed, check your connection',customize:'Customize',themeStyle:'Theme',theme_classic:'Classic Dark',theme_xmas:'Christmas Night',theme_sunset:'Sunset',themeDesc_classic:'Clean dark interface, focused on data',themeDesc_xmas:'Snowy night, a Christmas tree and a snowman, with falling snow',themeDesc_sunset:'An orange sun setting into the sea, warm evening glow',theme_rain:'Rainy Night',themeDesc_rain:'A rainy city night, a streetlamp and someone with a red umbrella',setupQ:'Setup quality',execQ:'Execution',quality:'Quality',avgQuality:'Avg quality',unrated:'Unrated',qualTitle:'Quality analysis',qualMatrix:'Setup × Execution',goodSetup:'Good setup (≥4★)',weakSetup:'Weaker setup (<4★)',goodExec:'Good execution (≥4★)',weakExec:'Weak execution (<4★)',qualHint:'Win rate and expectancy by rating. A good setup executed well that lost is a normal cost; weak execution is where to improve.',newVersion:'New version ready',clickUpdate:'Click to update',version:'Version',perf:'Monthly',months:['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'],yearNet:'Year net P&L',profitMonths:'Profitable months',bestMonth:'Best month',worstMonth:'Worst month',noTradesMonth:'No trades',future:'Upcoming',multiYear:'Year by year',fullYear:'Year',tradesUnit:'trades',addAnTag:'+ Add tag',today:'Today',yesterday:'Yesterday',onlyStars:'Exactly',atLeast:'At least',lowN:'low n',tagPerf:'Tag performance',expectancy:'Expectancy (R / trade)',noAnTags:'No tags selected. Use “+ Add tag”, e.g. V1.0, V2.0, V3.0, FOMO, Revenge.',anHint:'Expectancy = average R per trade: positive means it makes money long-term, negative means it loses. A trade with several tags counts in each, so rows do not add up to the total. “Low n” marks tags with fewer than 20 trades: not enough data yet.',streaks:'Max win / loss streak',curStreak:'Current',winStreak:'win streak',lossStreak:'loss streak',overview:'Overview',historyNav:'Trade History',analysis:'Analysis',recent:'Last 15 trades',viewAll:'View all →',maxWin:'Largest win',maxLoss:'Largest loss',any:'All',price:'Price',reset:'Clear filters',model:'Model',avgR:'Avg R',totalR:'Total R',modelTitle:'Model performance',noModel:'No model tag',
 modelHint:'Groups trades by tags starting with V (e.g. V1.0, V2.0, V3.0), using the period and account above. Groups with fewer than 20 trades are dimmed: not enough data to draw conclusions yet.',noModelTags:'No tags starting with V yet. Add V1.0, V2.0, V3.0 tags to your trades and stats will appear here.',newTrade:'+ New Trade',allAccounts:'All accounts',settings:'Settings',all:'All',year:'Year',month:'Month',week:'Week',day:'Day',
 netPnl:'Net P&L',winRate:'Win rate',exclBE:'excl. BE',inclBE:'incl. BE',trades:'Trades',wbl:'Win / BE / Loss',avgWin:'Avg win',avgLoss:'Avg loss',pf:'Profit factor',avgDur:'Avg duration',avgRating:'Avg rating',
 equity:'Equity curve',calendar:'Trading calendar',history:'Trading history',weekTotal:'Week',date:'Date',symbol:'Symbol',count:'Trades',duration:'Duration',win:'Win %',noTrades:'No trades in this period',
@@ -394,7 +395,7 @@ function streaks(list){
   return{mw,ml,cur:cw?{t:'W',n:cw}:cl?{t:'L',n:cl}:null};
 }
 /* ---------- animation ---------- */
-const APP_VERSION='1.4.1';
+const APP_VERSION='1.4.2';
 const reduceMotion=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
 const NUMF={money:v=>money(v),R:v=>rStr(v),pct:v=>(v*100).toFixed(1)+'%',int:v=>String(Math.round(v))};
 function num(v,f){return `<span class="cnt" data-v="${v}" data-f="${f}">${NUMF[f](v)}</span>`}
@@ -480,10 +481,11 @@ function renderSide(){
    ${nav('custom',t('customize'))}
    <div class="nav" id="sideSet">${ICONS.settings}<span>${t('settings')}</span></div>
    <div class="nav" id="sideBk">${ICONS.backup}<span>${t('exportB')}<small class="muted" style="display:block;font-size:11px">${t('lastBackup')}: ${lb?new Date(lb).toLocaleDateString():t('never')}</small></span></div>
-   <div class="ver">${t('version')} ${APP_VERSION}</div>`;
+   <div class="ver" id="sideVer" title="${t('checkUpd')}">${t('version')} ${APP_VERSION} · ${t('checkUpd')}</div>`;
   document.querySelectorAll('#side [data-page]').forEach(n=>n.onclick=()=>{UI.page=n.dataset.page;window.scrollTo(0,0);render({anim:true})});
   document.getElementById('sideSet').onclick=openSettings;
   const su=document.getElementById('sideUpd');if(su)su.onclick=()=>location.reload();
+  document.getElementById('sideVer').onclick=()=>checkUpdate(true);
   document.getElementById('sideBk').onclick=exportBackup;
 }
 function periodBar(){
@@ -1073,10 +1075,13 @@ function customPage(){
 }
 /* ---------- update check ---------- */
 const verNum=v=>String(v).split('.').map(n=>+n||0).reduce((a,n)=>a*1000+n,0);
-async function checkUpdate(){
-  if(!location.protocol.startsWith('http'))return;
-  try{const r=await fetch('version.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;const{version}=await r.json();
-    if(version&&verNum(version)>verNum(APP_VERSION)&&UI.newVer!==version){UI.newVer=version;renderSide()}}catch(e){}
+function toast(msg){const d=document.createElement('div');d.className='toast';d.textContent=msg;document.body.appendChild(d);setTimeout(()=>d.remove(),2600)}
+async function checkUpdate(manual=false){
+  if(manual)toast(t('checking'));
+  try{const r=await fetch('version.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)throw 0;const{version}=await r.json();
+    if(version&&verNum(version)>verNum(APP_VERSION)){if(UI.newVer!==version){UI.newVer=version;renderSide()}if(manual)toast(t('newVersion')+' · v'+version)}
+    else if(manual)toast(t('upToDate')+' · v'+APP_VERSION)}
+  catch(e){if(manual)toast(t('checkFail'))}
 }
 /* ---------- boot ---------- */
 if('serviceWorker' in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('sw.js').catch(()=>{});
