@@ -240,7 +240,6 @@ svg text{fill:var(--muted);font-size:11px;font-family:var(--mono)}
 @keyframes rainfall{from{transform:translate(0,0) rotate(12deg)}to{transform:translate(-26vh,125vh) rotate(12deg)}}
 .rain b{position:absolute;width:34px;height:8px;margin-left:-17px;border:1.5px solid rgba(190,220,255,.55);border-radius:50%;animation:ripple ease-out infinite;opacity:0}
 @keyframes ripple{0%{transform:scale(.1);opacity:.8}70%{opacity:.25}100%{transform:scale(1.4);opacity:0}}
-html[data-theme=raincity]{--bg:#05080e;--card:rgba(14,20,30,.66);--card2:rgba(22,30,44,.68);--line:rgba(150,185,230,.16);--inset:rgba(8,12,20,.6);--hover:rgba(60,90,130,.3);--side:rgba(8,12,20,.62);--topbg:rgba(8,12,20,.55);--navon:rgba(108,184,255,.15);--segon:rgba(60,85,120,.55);--track:rgba(255,255,255,.08);--chip:rgba(40,56,80,.6);--modal:rgba(14,20,30,.92);--accent:#6cb8ff;--muted:#93a3b8}
 html[data-theme=rain]{--bg:#0a1214;--card:rgba(12,22,24,.66);--card2:rgba(20,32,34,.68);--line:rgba(150,200,200,.15);--inset:rgba(6,14,15,.6);--hover:rgba(60,100,100,.28);--side:rgba(6,14,15,.62);--topbg:rgba(6,14,15,.55);--navon:rgba(86,194,214,.15);--segon:rgba(50,80,82,.55);--track:rgba(255,255,255,.08);--chip:rgba(36,58,60,.6);--modal:rgba(12,22,24,.92);--accent:#56c2d6;--muted:#93aaa9}
 html[data-theme=xmas]{--bg:#03060f;--card:rgba(10,17,36,.68);--card2:rgba(18,28,54,.7);--line:rgba(160,190,240,.16);--inset:rgba(6,12,28,.62);--hover:rgba(40,60,110,.35);--side:rgba(6,12,28,.62);--topbg:rgba(6,12,28,.55);--navon:rgba(242,193,78,.14);--segon:rgba(60,80,130,.55);--track:rgba(255,255,255,.08);--chip:rgba(40,56,96,.6);--modal:rgba(12,20,40,.9);--accent:#f2c14e;--muted:#9aa8c4}
 html[data-theme=sunset]{--bg:#0f0820;--card:rgba(30,12,30,.55);--card2:rgba(46,18,42,.6);--line:rgba(255,170,130,.16);--inset:rgba(20,8,22,.55);--hover:rgba(120,40,70,.3);--side:rgba(18,8,24,.6);--topbg:rgba(18,8,24,.5);--navon:rgba(255,154,77,.16);--segon:rgba(120,50,80,.5);--track:rgba(255,255,255,.08);--chip:rgba(90,36,66,.55);--modal:rgba(30,12,30,.9);--accent:#ff9a4d;--muted:#c4a2ae}
@@ -255,7 +254,7 @@ html:not([data-theme=classic]) .nav.on{box-shadow:inset 3px 0 0 var(--accent)}
 .tprev{position:relative;height:150px;border-radius:10px;overflow:hidden;background:#0b0d10}
 .tp-classic{background:radial-gradient(120% 90% at 85% 110%,rgba(61,220,151,.22),transparent 60%),linear-gradient(160deg,#13161b,#0b0d10)!important}
 .tprev>svg{position:absolute;inset:0;width:100%;height:100%}
-.tp-classic{--tp-acc:#3ddc97}.tp-raincity{--tp-acc:#6cb8ff}.tp-rain{--tp-acc:#6cb8ff}.tp-xmas{--tp-acc:#f2c14e}.tp-sunset{--tp-acc:#ff9a4d}
+.tp-classic{--tp-acc:#3ddc97}.tp-rain{--tp-acc:#6cb8ff}.tp-xmas{--tp-acc:#f2c14e}.tp-sunset{--tp-acc:#ff9a4d}
 .tmini{position:absolute;left:14px;right:14px;bottom:14px;display:grid;grid-template-columns:1fr 2fr;gap:8px}
 .tmini>div{height:46px;border-radius:7px;background:rgba(19,22,27,.9);border:1px solid rgba(255,255,255,.08)}
 .tp-xmas .tmini>div{background:rgba(12,20,40,.55);backdrop-filter:blur(6px)}.tp-rain .tmini>div{background:rgba(14,20,30,.55);backdrop-filter:blur(6px)}.tp-sunset .tmini>div{background:rgba(30,12,30,.5);backdrop-filter:blur(6px)}
@@ -277,7 +276,7 @@ html:not([data-theme=classic]) .nav.on{box-shadow:inset 3px 0 0 var(--accent)}
 const SYMBOLS={MNQ:2,NQ:20,MES:5,ES:50,MYM:0.5,YM:5,M2K:5,RTY:50,MGC:10,GC:100,MCL:100,CL:1000};
 const BUILTIN_TAGS=[['on_plan','按计划','On plan'],['off_plan','偏离计划','Off plan'],['focused','专注','Focused'],['calm','冷静','Calm'],['confident','自信','Confident'],['fomo','FOMO','FOMO'],['greedy','贪婪','Greedy'],['revenge','报复','Revenge']];
 const I18N={
-zh:{appSub:'交易日志',checkUpd:'检查更新',checking:'正在检查更新…',upToDate:'已是最新版本',checkFail:'检查失败，请确认网络',customize:'自定义面板',themeStyle:'主题风格',theme_classic:'经典暗色',theme_xmas:'圣诞夜',theme_sunset:'日落',themeDesc_classic:'干净的深色界面，专注看数据',themeDesc_xmas:'雪夜、圣诞树和雪人，还会下雪',themeDesc_sunset:'夕阳落进波光粼粼的海面，飞鸟和金色光点',theme_rain:'山林雨天',themeDesc_rain:'雾气飘过山林，雨落在湖面，湖边亮着灯的小木屋',theme_raincity:'雨夜城市',themeDesc_raincity:'下雨的城市夜晚，路灯下撑着红伞的人',setupQ:'单子品质',execQ:'执行品质',quality:'品质',avgQuality:'平均品质',unrated:'未评分',qualTitle:'品质分析',qualMatrix:'单子 × 执行',goodSetup:'好单子（≥4★）',weakSetup:'普通单子（<4★）',goodExec:'执行好（≥4★）',weakExec:'执行差（<4★）',qualHint:'按评分分组看胜率和期望值。好单子、好执行但亏损，是正常的成本；执行差的单子，才是要改进的地方。',newVersion:'新版本已就绪',clickUpdate:'点击更新',version:'版本',perf:'月度绩效',months:['1月','2月','3月','4月','5月','6月','7月','8月','9月','10月','11月','12月'],yearNet:'全年净盈亏',profitMonths:'盈利月份',bestMonth:'最好的月份',worstMonth:'最差的月份',noTradesMonth:'没有交易',future:'还没到',multiYear:'多年对照',fullYear:'全年',tradesUnit:'笔',addAnTag:'+ 添加标签',today:'今天',yesterday:'昨天',onlyStars:'只看',atLeast:'至少',lowN:'样本少',tagPerf:'标签表现',expectancy:'期望值（R / 笔）',noAnTags:'还没选标签。点右上角「+ 添加标签」，例如 V1.0、V2.0、V3.0、FOMO、报复。',anHint:'期望值 = 平均每笔赚几 R，正数代表长期赚钱，负数代表长期亏钱。一笔交易有多个标签时会同时算进每个标签，所以各行加起来不等于总数。标「样本少」的标签少于 20 笔：数据还不够，先别下结论。',streaks:'最长连胜 / 最长连亏',curStreak:'目前',winStreak:'连胜',lossStreak:'连亏',overview:'总览',historyNav:'交易历史',analysis:'分析',recent:'最近 15 笔',viewAll:'查看全部 →',maxWin:'最大单笔盈利',maxLoss:'最大单笔亏损',any:'全部',price:'价格',reset:'清除筛选',model:'模型',avgR:'平均 R',totalR:'总 R',modelTitle:'模型表现',noModel:'未标模型',
+zh:{appSub:'交易日志',checkUpd:'检查更新',checking:'正在检查更新…',upToDate:'已是最新版本',checkFail:'检查失败，请确认网络',customize:'自定义面板',themeStyle:'主题风格',theme_classic:'经典暗色',theme_xmas:'圣诞夜',theme_sunset:'日落',themeDesc_classic:'干净的深色界面，专注看数据',themeDesc_xmas:'雪夜、圣诞树和雪人，还会下雪',themeDesc_sunset:'夕阳落进波光粼粼的海面，飞鸟和金色光点',theme_rain:'山林雨天',themeDesc_rain:'雾气飘过山林，雨落在湖面，湖边亮着灯的小木屋',setupQ:'单子品质',execQ:'执行品质',quality:'品质',avgQuality:'平均品质',unrated:'未评分',qualTitle:'品质分析',qualMatrix:'单子 × 执行',goodSetup:'好单子（≥4★）',weakSetup:'普通单子（<4★）',goodExec:'执行好（≥4★）',weakExec:'执行差（<4★）',qualHint:'按评分分组看胜率和期望值。好单子、好执行但亏损，是正常的成本；执行差的单子，才是要改进的地方。',newVersion:'新版本已就绪',clickUpdate:'点击更新',version:'版本',perf:'月度绩效',months:['1月','2月','3月','4月','5月','6月','7月','8月','9月','10月','11月','12月'],yearNet:'全年净盈亏',profitMonths:'盈利月份',bestMonth:'最好的月份',worstMonth:'最差的月份',noTradesMonth:'没有交易',future:'还没到',multiYear:'多年对照',fullYear:'全年',tradesUnit:'笔',addAnTag:'+ 添加标签',today:'今天',yesterday:'昨天',onlyStars:'只看',atLeast:'至少',lowN:'样本少',tagPerf:'标签表现',expectancy:'期望值（R / 笔）',noAnTags:'还没选标签。点右上角「+ 添加标签」，例如 V1.0、V2.0、V3.0、FOMO、报复。',anHint:'期望值 = 平均每笔赚几 R，正数代表长期赚钱，负数代表长期亏钱。一笔交易有多个标签时会同时算进每个标签，所以各行加起来不等于总数。标「样本少」的标签少于 20 笔：数据还不够，先别下结论。',streaks:'最长连胜 / 最长连亏',curStreak:'目前',winStreak:'连胜',lossStreak:'连亏',overview:'总览',historyNav:'交易历史',analysis:'分析',recent:'最近 15 笔',viewAll:'查看全部 →',maxWin:'最大单笔盈利',maxLoss:'最大单笔亏损',any:'全部',price:'价格',reset:'清除筛选',model:'模型',avgR:'平均 R',totalR:'总 R',modelTitle:'模型表现',noModel:'未标模型',
 modelHint:'统计名称以 V 开头的标签（例如 V1.0、V2.0、V3.0），跟着上面选的时间范围和账户。少于 20 笔的分组以淡色显示：样本还不够，先别下结论。',noModelTags:'还没有 V 开头的标签。在交易里加上 V1.0、V2.0、V3.0 标签，这里就会出现统计。',newTrade:'+ 新交易',allAccounts:'全部账户',settings:'设置',all:'全部',year:'年',month:'月',week:'周',day:'日',
 netPnl:'净盈亏',winRate:'胜率',exclBE:'不含保本',inclBE:'含保本',trades:'交易数',wbl:'盈利 / 保本 / 亏损',avgWin:'平均盈利',avgLoss:'平均亏损',pf:'盈亏因子',avgDur:'平均持仓',avgRating:'平均评分',
 equity:'成长曲线',calendar:'交易日历',history:'交易历史',weekTotal:'周合计',date:'日期',symbol:'品种',count:'笔数',duration:'持仓时间',win:'胜率',noTrades:'这段时间没有交易',
@@ -290,7 +289,7 @@ importConfirm:'导入会覆盖现在所有数据，确定吗？',backupWarn:'数
 welcome:'欢迎！先建立你的第一个账户。',editAccount:'编辑账户',deleteAcc:'删除这个账户和它的所有交易？',errPrice:'请填写进场价、出场价和手数',errTime:'请填写日期、进场时间和出场时间（例如 22:46:00）',tradeDate:'日期（本地）',errAcc:'请填写账户名称、起始资金和 1R 金额',
 cumPnl:'累计盈亏',newTradeTitle:'新交易',editTradeTitle:'编辑交易',tradeDetail:'交易详情',dayTrades:'当日交易',noNotes:'没有写复盘',contracts:'手',importOk:'导入完成',exported:'已导出',
 weekdays:['周日','周一','周二','周三','周四','周五','周六'],monthFmt:(y,m)=>`${y}年${m}月`,startPoint:'起点'},
-en:{appSub:'Trade Journal',checkUpd:'Check for updates',checking:'Checking for updates…',upToDate:'You are up to date',checkFail:'Check failed, check your connection',customize:'Customize',themeStyle:'Theme',theme_classic:'Classic Dark',theme_xmas:'Christmas Night',theme_sunset:'Sunset',themeDesc_classic:'Clean dark interface, focused on data',themeDesc_xmas:'Snowy night, a Christmas tree and a snowman, with falling snow',themeDesc_sunset:'The sun sets into a shimmering sea, with birds and drifting golden light',theme_rain:'Forest Rain',themeDesc_rain:'Mist over the forest, rain on the lake, a lit cabin by the shore',theme_raincity:'Rainy City',themeDesc_raincity:'A rainy city night, a streetlamp and someone with a red umbrella',setupQ:'Setup quality',execQ:'Execution',quality:'Quality',avgQuality:'Avg quality',unrated:'Unrated',qualTitle:'Quality analysis',qualMatrix:'Setup × Execution',goodSetup:'Good setup (≥4★)',weakSetup:'Weaker setup (<4★)',goodExec:'Good execution (≥4★)',weakExec:'Weak execution (<4★)',qualHint:'Win rate and expectancy by rating. A good setup executed well that lost is a normal cost; weak execution is where to improve.',newVersion:'New version ready',clickUpdate:'Click to update',version:'Version',perf:'Monthly',months:['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'],yearNet:'Year net P&L',profitMonths:'Profitable months',bestMonth:'Best month',worstMonth:'Worst month',noTradesMonth:'No trades',future:'Upcoming',multiYear:'Year by year',fullYear:'Year',tradesUnit:'trades',addAnTag:'+ Add tag',today:'Today',yesterday:'Yesterday',onlyStars:'Exactly',atLeast:'At least',lowN:'low n',tagPerf:'Tag performance',expectancy:'Expectancy (R / trade)',noAnTags:'No tags selected. Use “+ Add tag”, e.g. V1.0, V2.0, V3.0, FOMO, Revenge.',anHint:'Expectancy = average R per trade: positive means it makes money long-term, negative means it loses. A trade with several tags counts in each, so rows do not add up to the total. “Low n” marks tags with fewer than 20 trades: not enough data yet.',streaks:'Max win / loss streak',curStreak:'Current',winStreak:'win streak',lossStreak:'loss streak',overview:'Overview',historyNav:'Trade History',analysis:'Analysis',recent:'Last 15 trades',viewAll:'View all →',maxWin:'Largest win',maxLoss:'Largest loss',any:'All',price:'Price',reset:'Clear filters',model:'Model',avgR:'Avg R',totalR:'Total R',modelTitle:'Model performance',noModel:'No model tag',
+en:{appSub:'Trade Journal',checkUpd:'Check for updates',checking:'Checking for updates…',upToDate:'You are up to date',checkFail:'Check failed, check your connection',customize:'Customize',themeStyle:'Theme',theme_classic:'Classic Dark',theme_xmas:'Christmas Night',theme_sunset:'Sunset',themeDesc_classic:'Clean dark interface, focused on data',themeDesc_xmas:'Snowy night, a Christmas tree and a snowman, with falling snow',themeDesc_sunset:'The sun sets into a shimmering sea, with birds and drifting golden light',theme_rain:'Forest Rain',themeDesc_rain:'Mist over the forest, rain on the lake, a lit cabin by the shore',setupQ:'Setup quality',execQ:'Execution',quality:'Quality',avgQuality:'Avg quality',unrated:'Unrated',qualTitle:'Quality analysis',qualMatrix:'Setup × Execution',goodSetup:'Good setup (≥4★)',weakSetup:'Weaker setup (<4★)',goodExec:'Good execution (≥4★)',weakExec:'Weak execution (<4★)',qualHint:'Win rate and expectancy by rating. A good setup executed well that lost is a normal cost; weak execution is where to improve.',newVersion:'New version ready',clickUpdate:'Click to update',version:'Version',perf:'Monthly',months:['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'],yearNet:'Year net P&L',profitMonths:'Profitable months',bestMonth:'Best month',worstMonth:'Worst month',noTradesMonth:'No trades',future:'Upcoming',multiYear:'Year by year',fullYear:'Year',tradesUnit:'trades',addAnTag:'+ Add tag',today:'Today',yesterday:'Yesterday',onlyStars:'Exactly',atLeast:'At least',lowN:'low n',tagPerf:'Tag performance',expectancy:'Expectancy (R / trade)',noAnTags:'No tags selected. Use “+ Add tag”, e.g. V1.0, V2.0, V3.0, FOMO, Revenge.',anHint:'Expectancy = average R per trade: positive means it makes money long-term, negative means it loses. A trade with several tags counts in each, so rows do not add up to the total. “Low n” marks tags with fewer than 20 trades: not enough data yet.',streaks:'Max win / loss streak',curStreak:'Current',winStreak:'win streak',lossStreak:'loss streak',overview:'Overview',historyNav:'Trade History',analysis:'Analysis',recent:'Last 15 trades',viewAll:'View all →',maxWin:'Largest win',maxLoss:'Largest loss',any:'All',price:'Price',reset:'Clear filters',model:'Model',avgR:'Avg R',totalR:'Total R',modelTitle:'Model performance',noModel:'No model tag',
 modelHint:'Groups trades by tags starting with V (e.g. V1.0, V2.0, V3.0), using the period and account above. Groups with fewer than 20 trades are dimmed: not enough data to draw conclusions yet.',noModelTags:'No tags starting with V yet. Add V1.0, V2.0, V3.0 tags to your trades and stats will appear here.',newTrade:'+ New Trade',allAccounts:'All accounts',settings:'Settings',all:'All',year:'Year',month:'Month',week:'Week',day:'Day',
 netPnl:'Net P&L',winRate:'Win rate',exclBE:'excl. BE',inclBE:'incl. BE',trades:'Trades',wbl:'Win / BE / Loss',avgWin:'Avg win',avgLoss:'Avg loss',pf:'Profit factor',avgDur:'Avg duration',avgRating:'Avg rating',
 equity:'Equity curve',calendar:'Trading calendar',history:'Trading history',weekTotal:'Week',date:'Date',symbol:'Symbol',count:'Trades',duration:'Duration',win:'Win %',noTrades:'No trades in this period',
@@ -416,7 +415,7 @@ function streaks(list){
   return{mw,ml,cur:cw?{t:'W',n:cw}:cl?{t:'L',n:cl}:null};
 }
 /* ---------- animation ---------- */
-const APP_VERSION='1.5.0';
+const APP_VERSION='1.5.1';
 const reduceMotion=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
 const NUMF={money:v=>money(v),R:v=>rStr(v),pct:v=>(v*100).toFixed(1)+'%',int:v=>String(Math.round(v))};
 function num(v,f){return `<span class="cnt" data-v="${v}" data-f="${f}">${NUMF[f](v)}</span>`}
@@ -1032,44 +1031,6 @@ function sunsetSVG(){
   <path d="M170 592 q-70 -10 -110 30 q60 -15 108 -18 q-40 30 -50 80 q30 -50 60 -70 q20 40 15 90 q20 -60 0 -100 q60 0 100 40 q-30 -55 -110 -52 q50 -30 110 -20 q-55 -28 -113 18 Z" fill="#12060f"/>
   <rect width="1600" height="1000" fill="#000" opacity=".12"/></svg>`;
 }
-function rainSVG(){
-  const r=rng(11);
-  const sky=(base,col,n,minH,maxH,win,seed)=>{const q=rng(seed);let g='',x=-20;while(x<1620){const w=40+q()*90,h=minH+q()*(maxH-minH);g+=`<rect x="${x.toFixed(0)}" y="${(base-h).toFixed(0)}" width="${w.toFixed(0)}" height="${h.toFixed(0)}" fill="${col}"/>`;
-      for(let wy=base-h+12;wy<base-10;wy+=16)for(let wx=x+8;wx<x+w-8;wx+=14)if(q()<win){const c=q()<.75?'#ffcf7a':'#9fd0ff';g+=`<rect x="${wx.toFixed(0)}" y="${wy.toFixed(0)}" width="6" height="8" fill="${c}" opacity="${(q()*.5+.35).toFixed(2)}"/>`}
-      x+=w+q()*6}return g};
-  let refl='';for(let i=0;i<70;i++){const x=r()*1600,w=4+r()*10,h=40+r()*120,c=r()<.75?'#ffcf7a':'#9fd0ff';refl+=`<rect x="${x.toFixed(0)}" y="${(830+r()*30).toFixed(0)}" width="${w.toFixed(0)}" height="${h.toFixed(0)}" fill="url(#rrefl${c==='#ffcf7a'?'w':'c'})" opacity="${(r()*.35+.15).toFixed(2)}"/>`}
-  let clouds='';for(let i=0;i<18;i++){const x=r()*1700-50,y=r()*220+20,rx=180+r()*260,ry=50+r()*50;clouds+=`<ellipse cx="${x.toFixed(0)}" cy="${y.toFixed(0)}" rx="${rx.toFixed(0)}" ry="${ry.toFixed(0)}" fill="${r()<.5?'#1b2432':'#242f3f'}" opacity="${(r()*.4+.5).toFixed(2)}"/>`}
-  const lx=1230;
-  return `<svg viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMax slice" xmlns="http://www.w3.org/2000/svg">
-  <defs><linearGradient id="rsky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#05080e"/><stop offset=".55" stop-color="#111a26"/><stop offset="1" stop-color="#1d2938"/></linearGradient>
-  <linearGradient id="rfog" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a4a60" stop-opacity="0"/><stop offset=".6" stop-color="#3a4a60" stop-opacity=".35"/><stop offset="1" stop-color="#3a4a60" stop-opacity="0"/></linearGradient>
-  <linearGradient id="rstreet" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#121a26"/><stop offset="1" stop-color="#05070b"/></linearGradient>
-  <linearGradient id="rreflw" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffcf7a"/><stop offset="1" stop-color="#ffcf7a" stop-opacity="0"/></linearGradient>
-  <linearGradient id="rreflc" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9fd0ff"/><stop offset="1" stop-color="#9fd0ff" stop-opacity="0"/></linearGradient>
-  <linearGradient id="rcone" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffdca8" stop-opacity=".38"/><stop offset="1" stop-color="#ffdca8" stop-opacity="0"/></linearGradient>
-  <radialGradient id="rpool"><stop offset="0" stop-color="#ffd59a" stop-opacity=".45"/><stop offset="1" stop-color="#ffd59a" stop-opacity="0"/></radialGradient>
-  <radialGradient id="rbulb"><stop offset="0" stop-color="#fff1d2" stop-opacity=".9"/><stop offset="1" stop-color="#ffdca8" stop-opacity="0"/></radialGradient></defs>
-  <rect width="1600" height="1000" fill="url(#rsky)"/>${clouds}
-  <g opacity=".55">${sky(700,'#162130',0,180,380,.18,4)}</g>
-  <rect y="560" width="1600" height="200" fill="url(#rfog)"/>
-  ${sky(830,'#0b111a',0,120,300,.22,9)}
-  <rect y="830" width="1600" height="170" fill="url(#rstreet)"/>${refl}
-  <rect y="828" width="1600" height="3" fill="#2a3a52" opacity=".7"/>
-  <ellipse cx="${lx-60}" cy="905" rx="260" ry="46" fill="url(#rpool)"/>
-  <rect x="${lx-5}" y="380" width="10" height="520" fill="#0a0e15"/><rect x="${lx-14}" y="890" width="28" height="12" fill="#0a0e15"/>
-  <path d="M${lx} 384 q0 -40 -60 -40" stroke="#0a0e15" stroke-width="8" fill="none"/>
-  <path d="M${lx-90} 350 L${lx-30} 350 L${lx-38} 372 L${lx-82} 372 Z" fill="#0a0e15"/>
-  <circle cx="${lx-60}" cy="376" r="60" fill="url(#rbulb)"/><ellipse cx="${lx-60}" cy="374" rx="18" ry="5" fill="#fff4dc"/>
-  <polygon points="${lx-78},374 ${lx-42},374 ${lx+110},900 ${lx-230},900" fill="url(#rcone)"/>
-  <g transform="translate(${lx-150} 790)">
-    <path d="M-48 0 Q0 -58 48 0 Q36 -8 24 0 Q12 -8 0 0 Q-12 -8 -24 0 Q-36 -8 -48 0 Z" fill="#c8323f"/>
-    <path d="M0 -36 L0 6" stroke="#2a0d12" stroke-width="3"/>
-    <rect x="-11" y="6" width="22" height="58" rx="9" fill="#06080c"/><circle cx="0" cy="2" r="10" fill="#06080c"/>
-    <rect x="-9" y="60" width="7" height="40" fill="#06080c"/><rect x="2" y="60" width="7" height="40" fill="#06080c"/>
-    <ellipse cx="0" cy="106" rx="70" ry="9" fill="#c8323f" opacity=".18"/>
-  </g>
-  <rect width="1600" height="1000" fill="#000" opacity=".15"/></svg>`;
-}
 function natureRainSVG(){
   const r=rng(21);
   const ridge=(y,amp,seed,step,col,op=1)=>{const q=rng(seed);let d=`M0 1000 L0 ${y}`,prev=y;for(let x=0;x<=1600+step;x+=step){const ny=y-q()*amp;d+=` Q${x-step/2} ${((prev+ny)/2-q()*amp*.25).toFixed(0)} ${x} ${ny.toFixed(0)}`;prev=ny}return `<path d="${d} L1600 1000 Z" fill="${col}" opacity="${op}"/>`};
@@ -1111,11 +1072,11 @@ const THEMES=[
   {id:'xmas',art:xmasSVG,snow:true},
   {id:'sunset',art:sunsetSVG,motes:true},
   {id:'rain',art:natureRainSVG,rain:true,rip:[78,19]},
-  {id:'raincity',art:rainSVG,rain:true,rip:[84,14]},
 ];
 const artCache={};
 function themeArt(id){const th=THEMES.find(x=>x.id===id);if(!th||!th.art)return '';return artCache[id]||(artCache[id]=th.art())}
 function applyTheme(){
+  if(S.settings.theme==='raincity')S.settings.theme='rain';
   const id=THEMES.some(x=>x.id===S.settings.theme)?S.settings.theme:'classic';
   document.documentElement.dataset.theme=id;
   const layer=document.getElementById('bgLayer');if(layer.dataset.id===id)return;layer.dataset.id=id;
