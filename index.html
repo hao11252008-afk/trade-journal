@@ -196,7 +196,7 @@ tr.sub:hover td{background:var(--hover)}
 @keyframes fadeIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
 #app.fade{animation:fadeIn .38s ease-out}
 .cal.anim .cell{opacity:0;animation:fadeIn .42s ease-out forwards}
-@media (prefers-reduced-motion:reduce){.rain,.motes{display:none}.s-glow,.s-cloud,.s-refl,.s-wave,.s-flock,.s-bird,.n-fog,.n-reed,.px-cloud,.px-smoke,.px-fly{animation:none!important}#app.fade,.cal.anim .cell,.pcard.pin,.pfill.grow{animation:none;opacity:1}}
+@media (prefers-reduced-motion:reduce){.rain,.motes{display:none}.s-glow,.s-cloud,.s-refl,.s-wave,.s-flock,.s-bird,.n-fog,.n-reed,.px-cloud,.px-smoke,.px-fly,.px-leaf{animation:none!important}#app.fade,.cal.anim .cell,.pcard.pin,.pfill.grow{animation:none;opacity:1}}
 svg text{fill:var(--muted);font-size:11px;font-family:var(--mono)}
 @media (max-width:760px){
   .top,main{padding-left:16px;padding-right:16px}
@@ -220,9 +220,11 @@ svg text{fill:var(--muted);font-size:11px;font-family:var(--mono)}
 .px-cloud{animation:pxCloud steps(24) infinite alternate}
 @keyframes pxCloud{from{transform:translateX(-120px)}to{transform:translateX(120px)}}
 .px-smoke{animation:pxSmoke 4.5s steps(9) infinite}
-@keyframes pxSmoke{0%{transform:translate(0,0);opacity:.85}100%{transform:translate(40px,-110px);opacity:0}}
+@keyframes pxSmoke{0%{transform:translate(0,0);opacity:.85}100%{transform:translate(45px,-120px);opacity:0}}
 .px-fly{animation:pxFly steps(1) infinite}
 @keyframes pxFly{0%,100%{opacity:.15}50%{opacity:1}}
+.px-leaf{animation:pxLeaf steps(14) infinite}
+@keyframes pxLeaf{0%{transform:translate(0,0);opacity:0}10%{opacity:1}100%{transform:translate(60px,140px);opacity:0}}
 html[data-theme=pixel]{--bg:#1b1030;--card:rgba(36,20,30,.74);--card2:rgba(52,28,38,.76);--line:rgba(255,190,130,.2);--inset:rgba(24,12,20,.66);--hover:rgba(140,70,60,.3);--side:rgba(24,12,22,.7);--topbg:rgba(24,12,22,.62);--navon:rgba(255,179,71,.16);--segon:rgba(120,60,60,.55);--track:rgba(255,255,255,.08);--chip:rgba(90,46,50,.6);--modal:rgba(36,20,30,.94);--accent:#ffb347;--muted:#c8a896}
 html[data-theme=pixel] .card,html[data-theme=pixel] .stat,html[data-theme=pixel] .pcard,html[data-theme=pixel] .modal,html[data-theme=pixel] .cal .cell,html[data-theme=pixel] .btn,html[data-theme=pixel] .seg,html[data-theme=pixel] .seg button,html[data-theme=pixel] .nav,html[data-theme=pixel] .tcardx,html[data-theme=pixel] .tprev{border-radius:3px}
 html[data-theme=pixel] .card,html[data-theme=pixel] .stat,html[data-theme=pixel] .pcard{border-width:2px;backdrop-filter:blur(6px)!important}
@@ -285,7 +287,7 @@ html:not([data-theme=classic]) .nav.on{box-shadow:inset 3px 0 0 var(--accent)}
 const SYMBOLS={MNQ:2,NQ:20,MES:5,ES:50,MYM:0.5,YM:5,M2K:5,RTY:50,MGC:10,GC:100,MCL:100,CL:1000};
 const BUILTIN_TAGS=[['on_plan','按计划','On plan'],['off_plan','偏离计划','Off plan'],['focused','专注','Focused'],['calm','冷静','Calm'],['confident','自信','Confident'],['fomo','FOMO','FOMO'],['greedy','贪婪','Greedy'],['revenge','报复','Revenge']];
 const I18N={
-zh:{appSub:'交易日志',checkUpd:'检查更新',checking:'正在检查更新…',upToDate:'已是最新版本',checkFail:'检查失败，请确认网络',customize:'自定义面板',themeStyle:'主题风格',theme_classic:'经典暗色',theme_xmas:'圣诞夜',theme_sunset:'日落',themeDesc_classic:'干净的深色界面，专注看数据',themeDesc_xmas:'雪夜、圣诞树和雪人，还会下雪',themeDesc_sunset:'夕阳落进波光粼粼的海面，飞鸟和金色光点',theme_pixel:'像素农庄',themeDesc_pixel:'暖色黄昏的像素小农庄，小屋炊烟和萤火虫',theme_rain:'山林雨天',themeDesc_rain:'雾气飘过山林，雨落在湖面，湖边亮着灯的小木屋',setupQ:'单子品质',execQ:'执行品质',quality:'品质',avgQuality:'平均品质',unrated:'未评分',qualTitle:'品质分析',qualMatrix:'单子 × 执行',goodSetup:'好单子（≥4★）',weakSetup:'普通单子（<4★）',goodExec:'执行好（≥4★）',weakExec:'执行差（<4★）',qualHint:'按评分分组看胜率和期望值。好单子、好执行但亏损，是正常的成本；执行差的单子，才是要改进的地方。',newVersion:'新版本已就绪',clickUpdate:'点击更新',version:'版本',perf:'月度绩效',months:['1月','2月','3月','4月','5月','6月','7月','8月','9月','10月','11月','12月'],yearNet:'全年净盈亏',profitMonths:'盈利月份',bestMonth:'最好的月份',worstMonth:'最差的月份',noTradesMonth:'没有交易',future:'还没到',multiYear:'多年对照',fullYear:'全年',tradesUnit:'笔',addAnTag:'+ 添加标签',today:'今天',yesterday:'昨天',onlyStars:'只看',atLeast:'至少',lowN:'样本少',tagPerf:'标签表现',expectancy:'期望值（R / 笔）',noAnTags:'还没选标签。点右上角「+ 添加标签」，例如 V1.0、V2.0、V3.0、FOMO、报复。',anHint:'期望值 = 平均每笔赚几 R，正数代表长期赚钱，负数代表长期亏钱。一笔交易有多个标签时会同时算进每个标签，所以各行加起来不等于总数。标「样本少」的标签少于 20 笔：数据还不够，先别下结论。',streaks:'最长连胜 / 最长连亏',curStreak:'目前',winStreak:'连胜',lossStreak:'连亏',overview:'总览',historyNav:'交易历史',analysis:'分析',recent:'最近 15 笔',viewAll:'查看全部 →',maxWin:'最大单笔盈利',maxLoss:'最大单笔亏损',any:'全部',price:'价格',reset:'清除筛选',model:'模型',avgR:'平均 R',totalR:'总 R',modelTitle:'模型表现',noModel:'未标模型',
+zh:{appSub:'交易日志',checkUpd:'检查更新',checking:'正在检查更新…',upToDate:'已是最新版本',checkFail:'检查失败，请确认网络',customize:'自定义面板',themeStyle:'主题风格',theme_classic:'经典暗色',theme_xmas:'圣诞夜',theme_sunset:'日落',themeDesc_classic:'干净的深色界面，专注看数据',themeDesc_xmas:'雪夜、圣诞树和雪人，还会下雪',themeDesc_sunset:'夕阳落进波光粼粼的海面，飞鸟和金色光点',theme_pixel:'像素农庄',themeDesc_pixel:'黄昏的像素农庄：稻草人、水井、屋顶的小猫和萤火虫',theme_rain:'山林雨天',themeDesc_rain:'雾气飘过山林，雨落在湖面，湖边亮着灯的小木屋',setupQ:'单子品质',execQ:'执行品质',quality:'品质',avgQuality:'平均品质',unrated:'未评分',qualTitle:'品质分析',qualMatrix:'单子 × 执行',goodSetup:'好单子（≥4★）',weakSetup:'普通单子（<4★）',goodExec:'执行好（≥4★）',weakExec:'执行差（<4★）',qualHint:'按评分分组看胜率和期望值。好单子、好执行但亏损，是正常的成本；执行差的单子，才是要改进的地方。',newVersion:'新版本已就绪',clickUpdate:'点击更新',version:'版本',perf:'月度绩效',months:['1月','2月','3月','4月','5月','6月','7月','8月','9月','10月','11月','12月'],yearNet:'全年净盈亏',profitMonths:'盈利月份',bestMonth:'最好的月份',worstMonth:'最差的月份',noTradesMonth:'没有交易',future:'还没到',multiYear:'多年对照',fullYear:'全年',tradesUnit:'笔',addAnTag:'+ 添加标签',today:'今天',yesterday:'昨天',onlyStars:'只看',atLeast:'至少',lowN:'样本少',tagPerf:'标签表现',expectancy:'期望值（R / 笔）',noAnTags:'还没选标签。点右上角「+ 添加标签」，例如 V1.0、V2.0、V3.0、FOMO、报复。',anHint:'期望值 = 平均每笔赚几 R，正数代表长期赚钱，负数代表长期亏钱。一笔交易有多个标签时会同时算进每个标签，所以各行加起来不等于总数。标「样本少」的标签少于 20 笔：数据还不够，先别下结论。',streaks:'最长连胜 / 最长连亏',curStreak:'目前',winStreak:'连胜',lossStreak:'连亏',overview:'总览',historyNav:'交易历史',analysis:'分析',recent:'最近 15 笔',viewAll:'查看全部 →',maxWin:'最大单笔盈利',maxLoss:'最大单笔亏损',any:'全部',price:'价格',reset:'清除筛选',model:'模型',avgR:'平均 R',totalR:'总 R',modelTitle:'模型表现',noModel:'未标模型',
 modelHint:'统计名称以 V 开头的标签（例如 V1.0、V2.0、V3.0），跟着上面选的时间范围和账户。少于 20 笔的分组以淡色显示：样本还不够，先别下结论。',noModelTags:'还没有 V 开头的标签。在交易里加上 V1.0、V2.0、V3.0 标签，这里就会出现统计。',newTrade:'+ 新交易',allAccounts:'全部账户',settings:'设置',all:'全部',year:'年',month:'月',week:'周',day:'日',
 netPnl:'净盈亏',winRate:'胜率',exclBE:'不含保本',inclBE:'含保本',trades:'交易数',wbl:'盈利 / 保本 / 亏损',avgWin:'平均盈利',avgLoss:'平均亏损',pf:'盈亏因子',avgDur:'平均持仓',avgRating:'平均评分',
 equity:'成长曲线',calendar:'交易日历',history:'交易历史',weekTotal:'周合计',date:'日期',symbol:'品种',count:'笔数',duration:'持仓时间',win:'胜率',noTrades:'这段时间没有交易',
@@ -298,7 +300,7 @@ importConfirm:'导入会覆盖现在所有数据，确定吗？',backupWarn:'数
 welcome:'欢迎！先建立你的第一个账户。',editAccount:'编辑账户',deleteAcc:'删除这个账户和它的所有交易？',errPrice:'请填写进场价、出场价和手数',errTime:'请填写日期、进场时间和出场时间（例如 22:46:00）',tradeDate:'日期（本地）',errAcc:'请填写账户名称、起始资金和 1R 金额',
 cumPnl:'累计盈亏',newTradeTitle:'新交易',editTradeTitle:'编辑交易',tradeDetail:'交易详情',dayTrades:'当日交易',noNotes:'没有写复盘',contracts:'手',importOk:'导入完成',exported:'已导出',
 weekdays:['周日','周一','周二','周三','周四','周五','周六'],monthFmt:(y,m)=>`${y}年${m}月`,startPoint:'起点'},
-en:{appSub:'Trade Journal',checkUpd:'Check for updates',checking:'Checking for updates…',upToDate:'You are up to date',checkFail:'Check failed, check your connection',customize:'Customize',themeStyle:'Theme',theme_classic:'Classic Dark',theme_xmas:'Christmas Night',theme_sunset:'Sunset',themeDesc_classic:'Clean dark interface, focused on data',themeDesc_xmas:'Snowy night, a Christmas tree and a snowman, with falling snow',themeDesc_sunset:'The sun sets into a shimmering sea, with birds and drifting golden light',theme_pixel:'Pixel Farm',themeDesc_pixel:'A warm pixel farm at dusk, chimney smoke and fireflies',theme_rain:'Forest Rain',themeDesc_rain:'Mist over the forest, rain on the lake, a lit cabin by the shore',setupQ:'Setup quality',execQ:'Execution',quality:'Quality',avgQuality:'Avg quality',unrated:'Unrated',qualTitle:'Quality analysis',qualMatrix:'Setup × Execution',goodSetup:'Good setup (≥4★)',weakSetup:'Weaker setup (<4★)',goodExec:'Good execution (≥4★)',weakExec:'Weak execution (<4★)',qualHint:'Win rate and expectancy by rating. A good setup executed well that lost is a normal cost; weak execution is where to improve.',newVersion:'New version ready',clickUpdate:'Click to update',version:'Version',perf:'Monthly',months:['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'],yearNet:'Year net P&L',profitMonths:'Profitable months',bestMonth:'Best month',worstMonth:'Worst month',noTradesMonth:'No trades',future:'Upcoming',multiYear:'Year by year',fullYear:'Year',tradesUnit:'trades',addAnTag:'+ Add tag',today:'Today',yesterday:'Yesterday',onlyStars:'Exactly',atLeast:'At least',lowN:'low n',tagPerf:'Tag performance',expectancy:'Expectancy (R / trade)',noAnTags:'No tags selected. Use “+ Add tag”, e.g. V1.0, V2.0, V3.0, FOMO, Revenge.',anHint:'Expectancy = average R per trade: positive means it makes money long-term, negative means it loses. A trade with several tags counts in each, so rows do not add up to the total. “Low n” marks tags with fewer than 20 trades: not enough data yet.',streaks:'Max win / loss streak',curStreak:'Current',winStreak:'win streak',lossStreak:'loss streak',overview:'Overview',historyNav:'Trade History',analysis:'Analysis',recent:'Last 15 trades',viewAll:'View all →',maxWin:'Largest win',maxLoss:'Largest loss',any:'All',price:'Price',reset:'Clear filters',model:'Model',avgR:'Avg R',totalR:'Total R',modelTitle:'Model performance',noModel:'No model tag',
+en:{appSub:'Trade Journal',checkUpd:'Check for updates',checking:'Checking for updates…',upToDate:'You are up to date',checkFail:'Check failed, check your connection',customize:'Customize',themeStyle:'Theme',theme_classic:'Classic Dark',theme_xmas:'Christmas Night',theme_sunset:'Sunset',themeDesc_classic:'Clean dark interface, focused on data',themeDesc_xmas:'Snowy night, a Christmas tree and a snowman, with falling snow',themeDesc_sunset:'The sun sets into a shimmering sea, with birds and drifting golden light',theme_pixel:'Pixel Farm',themeDesc_pixel:'A pixel farm at dusk: scarecrow, well, a cat on the roof and fireflies',theme_rain:'Forest Rain',themeDesc_rain:'Mist over the forest, rain on the lake, a lit cabin by the shore',setupQ:'Setup quality',execQ:'Execution',quality:'Quality',avgQuality:'Avg quality',unrated:'Unrated',qualTitle:'Quality analysis',qualMatrix:'Setup × Execution',goodSetup:'Good setup (≥4★)',weakSetup:'Weaker setup (<4★)',goodExec:'Good execution (≥4★)',weakExec:'Weak execution (<4★)',qualHint:'Win rate and expectancy by rating. A good setup executed well that lost is a normal cost; weak execution is where to improve.',newVersion:'New version ready',clickUpdate:'Click to update',version:'Version',perf:'Monthly',months:['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'],yearNet:'Year net P&L',profitMonths:'Profitable months',bestMonth:'Best month',worstMonth:'Worst month',noTradesMonth:'No trades',future:'Upcoming',multiYear:'Year by year',fullYear:'Year',tradesUnit:'trades',addAnTag:'+ Add tag',today:'Today',yesterday:'Yesterday',onlyStars:'Exactly',atLeast:'At least',lowN:'low n',tagPerf:'Tag performance',expectancy:'Expectancy (R / trade)',noAnTags:'No tags selected. Use “+ Add tag”, e.g. V1.0, V2.0, V3.0, FOMO, Revenge.',anHint:'Expectancy = average R per trade: positive means it makes money long-term, negative means it loses. A trade with several tags counts in each, so rows do not add up to the total. “Low n” marks tags with fewer than 20 trades: not enough data yet.',streaks:'Max win / loss streak',curStreak:'Current',winStreak:'win streak',lossStreak:'loss streak',overview:'Overview',historyNav:'Trade History',analysis:'Analysis',recent:'Last 15 trades',viewAll:'View all →',maxWin:'Largest win',maxLoss:'Largest loss',any:'All',price:'Price',reset:'Clear filters',model:'Model',avgR:'Avg R',totalR:'Total R',modelTitle:'Model performance',noModel:'No model tag',
 modelHint:'Groups trades by tags starting with V (e.g. V1.0, V2.0, V3.0), using the period and account above. Groups with fewer than 20 trades are dimmed: not enough data to draw conclusions yet.',noModelTags:'No tags starting with V yet. Add V1.0, V2.0, V3.0 tags to your trades and stats will appear here.',newTrade:'+ New Trade',allAccounts:'All accounts',settings:'Settings',all:'All',year:'Year',month:'Month',week:'Week',day:'Day',
 netPnl:'Net P&L',winRate:'Win rate',exclBE:'excl. BE',inclBE:'incl. BE',trades:'Trades',wbl:'Win / BE / Loss',avgWin:'Avg win',avgLoss:'Avg loss',pf:'Profit factor',avgDur:'Avg duration',avgRating:'Avg rating',
 equity:'Equity curve',calendar:'Trading calendar',history:'Trading history',weekTotal:'Week',date:'Date',symbol:'Symbol',count:'Trades',duration:'Duration',win:'Win %',noTrades:'No trades in this period',
@@ -424,7 +426,7 @@ function streaks(list){
   return{mw,ml,cur:cw?{t:'W',n:cw}:cl?{t:'L',n:cl}:null};
 }
 /* ---------- animation ---------- */
-const APP_VERSION='1.6.0';
+const APP_VERSION='1.6.1';
 const reduceMotion=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
 const NUMF={money:v=>money(v),R:v=>rStr(v),pct:v=>(v*100).toFixed(1)+'%',int:v=>String(Math.round(v))};
 function num(v,f){return `<span class="cnt" data-v="${v}" data-f="${f}">${NUMF[f](v)}</span>`}
@@ -1077,53 +1079,89 @@ function natureRainSVG(){
   <rect width="1600" height="1000" fill="#000" opacity=".12"/></svg>`;
 }
 function pixelSVG(){
-  const G=10,r=rng(42);let o='';
+  const G=5,W=320,r=rng(42);let o='';
   const px=(x,y,w,h,c,extra='')=>{o+=`<rect x="${x*G}" y="${y*G}" width="${w*G}" height="${h*G}" fill="${c}"${extra}/>`};
-  // sky bands with dithering
-  const bands=['#1b1030','#2a1540','#3d1b4c','#5a2350','#7c2c4f','#a23c4c','#c9533f','#e57538','#f39a45'];
-  const bh=7;bands.forEach((c,i)=>{px(0,i*bh,160,bh,c);if(i){for(let x=0;x<160;x+=2)px(x+(i%2),i*bh,1,1,bands[i-1])}});
-  for(let i=0;i<60;i++){const x=(r()*160)|0,y=(r()*24)|0;px(x,y,1,1,r()<.3?'#ffe9b0':'#fff6e0',` opacity="${(r()*.5+.4).toFixed(2)}"`)}
-  // sun
-  o+=`<circle cx="${48*G}" cy="${60*G}" r="${22*G}" fill="url(#pxglow)"/>`;
-  for(let dy=-8;dy<=8;dy++)for(let dx=-8;dx<=8;dx++){const d=dx*dx+dy*dy;if(d<=64)px(48+dx,60+dy,1,1,d>44?'#ffb24d':d>20?'#ffd07a':'#ffe9a8')}
-  // clouds
-  const cloud=(cx,cy,shape,c1,c2,dur,delay)=>{const before=o;o='';shape.forEach((row,j)=>[...row].forEach((ch,i)=>{if(ch==='X')px(cx+i,cy+j,1,1,j===shape.length-1?c2:c1)}));const g=`<g class="px-cloud" style="animation-duration:${dur}s;animation-delay:-${delay}s">${o}</g>`;o=before+g};
+  const box=(x,y,w,h,fill,line)=>{px(x,y,w,h,line);px(x+1,y+1,w-2,h-2,fill)};
+  // ---- sky
+  const bands=['#1b1030','#25133a','#321845','#44204c','#5c2650','#7a2d4f','#9a374d','#bb4746','#d65d3d','#ea783a','#f59846'];
+  const bh=13;bands.forEach((c,i)=>{px(0,i*bh,W,bh,c);if(i)for(let y=0;y<2;y++)for(let x=(y+i)%2;x<W;x+=2)px(x,i*bh+y,1,1,bands[i-1])});
+  for(let i=0;i<120;i++){const x=(r()*W)|0,y=(r()*60)|0,c=r()<.3?'#ffe9b0':'#fff6e0',op=(r()*.5+.4).toFixed(2);px(x,y,1,1,c,` opacity="${op}"`);if(r()<.08){px(x-1,y,1,1,c,` opacity=".35"`);px(x+1,y,1,1,c,` opacity=".35"`);px(x,y-1,1,1,c,` opacity=".35"`);px(x,y+1,1,1,c,` opacity=".35"`)}}
+  // ---- sun
+  o+=`<circle cx="${92*G}" cy="${122*G}" r="${46*G}" fill="url(#pxglow)"/>`;
+  for(let dy=-16;dy<=16;dy++)for(let dx=-16;dx<=16;dx++){const d=dx*dx+dy*dy;if(d<=256)px(92+dx,122+dy,1,1,d>210?'#ffa846':d>150?'#ffbf5e':d>70?'#ffd780':'#ffe9aa')}
+  // ---- clouds
+  const cloud=(cx,cy,shape,c0,c1,c2,dur,delay)=>{const keep=o;o='';const S=2;shape.forEach((row,j)=>[...row].forEach((ch,i)=>{if(ch!=='X')return;const above=j===0||shape[j-1][i]!=='X',last=j===shape.length-1;
+      px(cx+i*S,cy+j*S,S,S,last?c2:c1);if(above)px(cx+i*S,cy+j*S,S,1,c0)}));o=keep+`<g class="px-cloud" style="animation-duration:${dur}s;animation-delay:-${delay}s">${o}</g>`};
   const C1=['....XXXX......','..XXXXXXXX.XX..','.XXXXXXXXXXXXXX','XXXXXXXXXXXXXXXX'],C2=['...XXX....','.XXXXXXXX.','XXXXXXXXXXX'];
-  cloud(14,14,C1,'#e98a72','#c8645e',60,10);cloud(62,24,C2,'#f0a07a','#cf6e5e',80,40);cloud(132,10,C2,'#d9776a','#b5525a',70,25);cloud(96,36,C1,'#f2ab78','#d27a5e',90,60);
-  // far mountains & hills (height maps)
-  const hm=(base,f,col,seed)=>{const q=rng(seed);for(let x=0;x<160;x++){const h=Math.round(base-f(x)-q()*1.2);px(x,h,1,100-h,col)}};
-  hm(66,x=>Math.sin(x*.09)*4+Math.sin(x*.033+1)*6+6,'#5a2c50',3);
-  hm(72,x=>Math.sin(x*.06+2)*3+Math.sin(x*.15)*1.5+3,'#3f2244',7);
-  for(let x=0;x<160;x+=1){if(r()<.18){const h=3+(r()*3|0),y=Math.round(72-(Math.sin(x*.06+2)*3+Math.sin(x*.15)*1.5+3))-h+1;px(x,y,1,h,'#33193a')}}
-  // ground
-  px(0,79,160,21,'#5a3a24');px(0,78,160,2,'#7c8a32');px(0,80,160,1,'#5f6c28');
-  for(let i=0;i<220;i++)px((r()*160)|0,81+((r()*19)|0),1,1,r()<.5?'#4d311e':'#6a4529');
-  for(let x=0;x<160;x++)if(r()<.35)px(x,77,1,1,'#9aa83c');
-  // farm plot with crops & pumpkins
-  for(let row=0;row<5;row++){const y=85+row*3;px(14,y,58,2,'#432716');px(14,y+2,58,1,'#6b4429');
-    for(let x=16;x<70;x+=4){if(r()<.28){px(x,y-1,2,2,'#e8742a');px(x,y-1,1,1,'#f59a3e');px(x+1,y-2,1,1,'#4f7a2a')}else{px(x,y-1,1,1,'#6aa04a');px(x+1,y-2,1,1,'#8cc05a')}}}
+  cloud(24,26,C1,'#f7b08a','#e98a72','#c8645e',60,10);cloud(128,46,C2,'#f9bf90','#f0a07a','#cf6e5e',80,40);cloud(262,18,C2,'#e8907a','#d9776a','#b5525a',70,25);cloud(196,70,C1,'#fbc48e','#f2ab78','#d27a5e',90,60);
+  // ---- mountains & hills
+  const hm=(base,f,col,top,seed)=>{const q=rng(seed);for(let x=0;x<W;x++){const h=Math.round(base-f(x)-q()*1.5);px(x,h,1,200-h,col);px(x,h,1,1,top)}};
+  hm(132,x=>Math.sin(x*.045)*8+Math.sin(x*.016+1)*12+12,'#5a2c50','#6e3a5c',3);
+  hm(144,x=>Math.sin(x*.03+2)*6+Math.sin(x*.075)*3+6,'#3f2244','#4e2c52',7);
+  for(let x=0;x<W;x+=3){if(r()<.45){const base=Math.round(144-(Math.sin(x*.03+2)*6+Math.sin(x*.075)*3+6)),h=6+(r()*6|0);for(let k=0;k<h;k++){const w=Math.max(1,Math.round((k/h)*4));px(x-Math.floor(w/2),base-h+k+2,w,1,'#311a38')}}}
+  // ---- ground
+  px(0,158,W,42,'#5a3a24');px(0,155,W,4,'#7c8a32');px(0,159,W,1,'#5f6c28');
+  for(let x=0;x<W;x++){if(r()<.4)px(x,154,1,1,'#9aa83c');if(r()<.15)px(x,153,1,1,'#aebc48')}
+  for(let i=0;i<500;i++)px((r()*W)|0,161+((r()*39)|0),1,1,r()<.5?'#4d311e':'#6a4529');
+  for(let i=0;i<40;i++){const x=(r()*W)|0;if(x>26&&x<146)continue;px(x,155+((r()*3)|0),1,1,['#ff7a8a','#ffd25a','#f2f2ff','#c58cff'][i%4])}
+  // ---- farm plot
+  for(let row=0;row<5;row++){const y=168+row*6;px(28,y,118,4,'#432716');px(28,y+4,118,1,'#6b4429');px(28,y+5,118,1,'#5a3a24');
+    for(let x=31;x<143;x+=7){const k=r();if(k<.28){px(x,y-1,4,3,'#e8742a');px(x,y-1,1,2,'#f59a3e');px(x+3,y,1,2,'#c25a1e');px(x+1,y-2,1,1,'#4f7a2a');px(x+2,y-3,1,1,'#6aa04a')}
+      else if(k<.45){px(x,y-1,3,2,'#5c9a46');px(x+1,y-2,1,1,'#8cc05a');px(x,y,3,1,'#3f7232')}
+      else{px(x+1,y-1,1,2,'#6aa04a');px(x,y-2,1,1,'#8cc05a');px(x+2,y-2,1,1,'#8cc05a')}}}
+  // ---- scarecrow
+  px(99,146,2,30,'#6b4a2a');px(86,152,28,2,'#7a5532');
+  box(93,150,14,13,'#9a3a2c','#5e2018');for(let y=152;y<162;y+=3)px(94,y,12,1,'#7e2c22');for(let x=96;x<106;x+=4)px(x,151,1,11,'#b04a36');
+  px(88,151,6,4,'#9a3a2c');px(106,151,6,4,'#9a3a2c');px(86,151,2,4,'#e8c25a');px(112,151,2,4,'#e8c25a');px(85,155,1,1,'#e8c25a');px(114,155,1,1,'#e8c25a');
+  box(95,140,10,10,'#d8b878','#8a6a3a');px(97,143,2,2,'#2a1a14');px(101,143,2,2,'#2a1a14');for(let x=97;x<104;x+=2)px(x,147,1,1,'#6a4a2a');px(99,145,2,1,'#c8742a');
+  px(91,139,18,2,'#b88a3a');px(94,133,12,6,'#c99a3a');px(94,137,12,1,'#8a3a2a');px(93,141,1,1,'#e8c25a');px(106,141,1,1,'#e8c25a');
+  px(110,148,3,2,'#1c1218');px(112,147,1,1,'#1c1218');px(109,149,1,1,'#1c1218');px(113,148,1,1,'#e8a040');
+  // ---- trees
+  const tree=(cx,base,rad,c1,c2,c3,ol)=>{px(cx-1,base-rad-4,3,rad+4,'#4a2e1c');px(cx-1,base-rad-4,1,rad+4,'#5e3c24');
+    const cy=base-rad*2-4,q=rng(cx*7+3);for(let dy=-rad-1;dy<=rad+1;dy++)for(let dx=-rad-1;dx<=rad+1;dx++){const d=dx*dx+dy*dy*1.15;
+      if(d<=rad*rad){const lt=dx+dy<-rad*.6,dk=dx+dy>rad*.5;let c=lt?c3:dk?c2:c1;const n=q();if(!lt&&!dk&&n<.14)c=c2;else if(!dk&&n>.9)c=c3;else if(lt&&n<.18)c=c1;px(cx+dx,cy+dy,1,1,c)}
+      else if(d<=(rad+1)*(rad+1))px(cx+dx,cy+dy,1,1,ol)}};
+  tree(16,158,12,'#c9622d','#8f3f22','#e8873a','#5e2616');tree(152,158,10,'#d4722f','#9a4724','#f0a04a','#5e2616');tree(280,158,14,'#b8552a','#82361f','#de7a36','#4e2014');tree(308,160,10,'#c9622d','#8f3f22','#e8873a','#5e2616');
+  // ---- well
+  box(171,153,20,12,'#7a6f6a','#3e3634');for(let y=156;y<164;y+=3)px(172,y,18,1,'#5a504c');for(let x=175;x<190;x+=5)px(x,154,1,10,'#5a504c');px(172,153,18,1,'#9a8f88');
+  px(173,138,2,15,'#6b4a2a');px(186,138,2,15,'#6b4a2a');px(173,141,15,1,'#5a3a22');
+  for(let i=0;i<5;i++)px(170+i,133+i,22-i*2+0,1,i%2?'#9a3a2a':'#b5452f');px(169,138,24,1,'#6a2a20');
+  px(180,142,1,6,'#c8b080');box(178,148,5,4,'#7a5532','#3e2614');px(178,149,5,1,'#8a8a8a');
+  // ---- cottage
+  o+=`<rect x="${186*G}" y="${128*G}" width="${72*G}" height="${44*G}" fill="url(#pxwin)"/>`;
+  box(195,139,54,26,'#9a6a42','#4a2c18');for(let y=142;y<164;y+=3)px(196,y,52,1,'#83552f');for(let x=205;x<247;x+=13)px(x,140,1,24,'#7a4a2a');
+  for(let i=0;i<16;i++){const w=66-i*4;if(w<=0)break;px(189+i*2,139-i,w,1,['#bf4e32','#bf4e32','#a8402c','#a8402c'][i%4]);px(189+i*2,139-i,1,1,'#6a2a20');px(189+i*2+w-1,139-i,1,1,'#6a2a20')}
+  px(187,139,70,2,'#6a2a20');
+  box(232,113,8,18,'#6a3a2a','#3e2016');px(231,112,10,2,'#4e2a1e');
+  [[201,145],[233,145]].forEach(([x,y])=>{box(x,y,10,8,'#ffd06b','#4e2e1a');px(x+5,y+1,1,6,'#c88a3a');px(x+1,y+4,8,1,'#c88a3a');px(x+1,y+1,2,1,'#fff0b0');
+    px(x-1,y+8,12,2,'#6a3e22');[0,2,4,6,8,10].forEach((d,i)=>px(x+d,y+7,1,1,['#ff6a7a','#ffd25a','#ff9ad5'][i%3]))});
+  box(217,150,10,15,'#5a3420','#2e1a10');px(219,152,6,1,'#6e4228');px(224,158,1,1,'#ffd06b');
+  px(229,151,2,3,'#ffd06b');px(229,150,2,1,'#3e2616');o+=`<circle cx="${230*G}" cy="${152*G}" r="${8*G}" fill="url(#pxwin)"/>`;
+  // cat on roof
+  px(207,128,5,3,'#24161e');px(206,126,3,3,'#24161e');px(206,125,1,1,'#24161e');px(208,125,1,1,'#24161e');px(212,127,1,2,'#24161e');px(213,126,1,1,'#24161e');px(207,127,1,1,'#ffd06b');
   // path
-  for(let y=82;y<100;y++){const w=4+Math.round((y-82)*.35);px(108-Math.floor(w/2),y,w,1,'#8a6a44')}
-  // cottage
-  o+=`<rect x="${94*G}" y="${66*G}" width="${32*G}" height="${18*G}" fill="url(#pxwin)"/>`;
-  px(96,70,26,12,'#9a6a42');for(let y=71;y<82;y+=2)px(96,y,26,1,'#83552f');
-  for(let i=0;i<9;i++)px(94+i,69-i,32-i*2,1,i%2?'#a8402c':'#bf4e32');px(93,70,34,1,'#7a2a20');
-  px(116,57,4,9,'#6a3a2a');px(115,57,6,1,'#4e2a1e');
-  [[99,73],[113,73]].forEach(([x,y])=>{px(x-1,y-1,6,5,'#4e2e1a');px(x,y,4,3,'#ffd06b');px(x+2,y,1,3,'#e8a84a');px(x,y+1,4,1,'#e8a84a')});
-  px(107,75,4,7,'#5a3420');px(110,78,1,1,'#ffd06b');
-  // smoke puffs
-  for(let i=0;i<5;i++)o+=`<rect class="px-smoke" style="animation-delay:-${(i*.9).toFixed(1)}s" x="${117*G}" y="${54*G}" width="${2*G}" height="${2*G}" fill="#cfc2c8"/>`;
-  // trees (autumn)
-  const tree=(cx,base,rad,c1,c2,c3)=>{px(cx-1,base-rad-2,2,rad+2,'#4a2e1c');for(let dy=-rad;dy<=rad;dy++)for(let dx=-rad;dx<=rad;dx++){const d=dx*dx+dy*dy*1.2;if(d<=rad*rad){const c=(dx<-rad*.3&&dy<0)?c3:(dy>rad*.4||dx>rad*.5)?c2:c1;px(cx+dx,base-rad*2-2+dy,1,1,c)}}};
-  tree(8,80,6,'#c9622d','#8f3f22','#e8873a');tree(84,80,5,'#d4722f','#9a4724','#f0a04a');tree(138,80,7,'#b8552a','#82361f','#de7a36');tree(153,81,5,'#c9622d','#8f3f22','#e8873a');
-  // fence
-  [[0,40],[126,160]].forEach(([a,b])=>{for(let x=a;x<b;x+=4)px(x,79,1,4,'#6b4a2a');px(a,80,b-a,1,'#8a6238')});
+  for(let y=165;y<200;y++){const w=8+Math.round((y-165)*.45);px(222-Math.floor(w/2),y,w,1,'#8a6a44');if(r()<.5)px(222-Math.floor(w/2)+((r()*w)|0),y,1,1,'#a08058')}
+  // signpost
+  px(240,168,2,12,'#5a3a22');box(236,164,12,6,'#9a7048','#4a2c18');px(238,166,7,1,'#4a2c18');
+  // lamp post
+  px(262,140,2,24,'#2e2228');px(259,136,8,2,'#2e2228');box(260,138,6,6,'#ffd88a','#2e2228');o+=`<circle cx="${263*G}" cy="${141*G}" r="${16*G}" fill="url(#pxwin)"/>`;
+  // barrel & hay
+  box(252,156,7,9,'#8a5a32','#3e2614');px(252,158,7,1,'#5a5a5a');px(252,162,7,1,'#5a5a5a');
+  const hay=(x,y)=>{box(x,y,12,7,'#d9a84a','#8a6424');px(x+1,y+2,10,1,'#b8862e');px(x+1,y+4,10,1,'#b8862e');px(x+1,y+1,10,1,'#ecc46a')};
+  hay(286,158);hay(298,158);hay(292,151);
+  // fences
+  [[0,60],[266,320]].forEach(([a,b])=>{px(a,157,b-a,1,'#8a6238');px(a,161,b-a,1,'#8a6238');for(let x=a+1;x<b;x+=7){px(x,154,2,10,'#6b4a2a');px(x,154,2,1,'#8a6238')}});
+  // falling leaves
+  for(let i=0;i<10;i++){const x=(r()<.5?6+r()*24:270+r()*44)|0,y=(130+r()*14)|0;o+=`<rect class="px-leaf" style="animation-duration:${(6+r()*5).toFixed(1)}s;animation-delay:-${(r()*10).toFixed(1)}s" x="${x*G}" y="${y*G}" width="${G}" height="${G}" fill="${r()<.5?'#e8873a':'#c9622d'}"/>`}
   // fireflies
-  for(let i=0;i<22;i++)o+=`<rect class="px-fly" style="animation-duration:${(1.2+r()*2).toFixed(1)}s;animation-delay:-${(r()*3).toFixed(1)}s" x="${((r()*156+2)|0)*G}" y="${((r()*24+70)|0)*G}" width="${G}" height="${G}" fill="#ffe58a"/>`;
+  for(let i=0;i<34;i++){const x=((r()*312+4)|0)*G,y=((r()*50+140)|0)*G,d=(1.2+r()*2).toFixed(1),dl=(r()*3).toFixed(1);
+    o+=`<g class="px-fly" style="animation-duration:${d}s;animation-delay:-${dl}s"><rect x="${x-G}" y="${y-G}" width="${3*G}" height="${3*G}" fill="#ffe58a" opacity=".25"/><rect x="${x}" y="${y}" width="${G}" height="${G}" fill="#fff1a8"/></g>`}
+  // smoke
+  for(let i=0;i<6;i++)o+=`<rect class="px-smoke" style="animation-delay:-${(i*.75).toFixed(2)}s" x="${234*G}" y="${108*G}" width="${4*G}" height="${4*G}" fill="#cfc2c8"/>`;
   return `<svg viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMax slice" shape-rendering="crispEdges" xmlns="http://www.w3.org/2000/svg">
   <defs><radialGradient id="pxglow"><stop offset="0" stop-color="#ffb24d" stop-opacity=".45"/><stop offset="1" stop-color="#ff8a3d" stop-opacity="0"/></radialGradient>
   <radialGradient id="pxwin"><stop offset="0" stop-color="#ffcf6b" stop-opacity=".3"/><stop offset="1" stop-color="#ffcf6b" stop-opacity="0"/></radialGradient></defs>
-  ${o}<rect width="1600" height="1000" fill="#000" opacity=".16"/></svg>`;
+  ${o}<rect width="1600" height="1000" fill="#000" opacity=".14"/></svg>`;
 }
 const THEMES=[
   {id:'classic',art:null},
