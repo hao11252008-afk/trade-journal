@@ -229,6 +229,40 @@ tr.sub:hover td{background:var(--hover)}
 .ycell{cursor:pointer}.ycell:hover{background:var(--hover)}.ypct{font-size:10px;opacity:.75}
 .ytab tr.ysel td{background:var(--hover)}.ytab a{color:inherit}
 @keyframes fadeIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+/* trade form */
+.modal.trade{max-width:760px}
+.tsec{border:1px solid var(--line);border-radius:12px;padding:16px;margin-top:12px;background:var(--inset)}
+.tsec h4{display:flex;align-items:center;gap:10px;margin:0 0 14px;font-size:14px;font-weight:600}
+.tsec h4 .n{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--card2);border:1px solid var(--line);font-family:var(--mono);font-size:11px;color:var(--muted)}
+.tsec h4 small{margin-left:auto;font-weight:400;font-size:12px;color:var(--muted)}
+.tsec .f input,.tsec .f select,.tsec .f textarea,.tsec .tbox{background:var(--card)}
+.tg2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.tg3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.tsec+.tsec{margin-top:12px}
+.trow{margin-top:14px}
+.tsec .f input.big{font-family:var(--mono);font-size:17px;padding:10px 12px}
+.dirseg{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.dirseg button{height:42px;border-radius:9px;border:1px solid var(--line);background:var(--card);color:var(--muted);font-weight:600;cursor:pointer;transition:background .15s,border-color .15s,color .15s}
+.dirseg button:hover{color:var(--text)}
+.dirseg button.on[data-v=long]{background:var(--green-bg);border-color:rgba(61,220,151,.6);color:var(--green)}
+.dirseg button.on[data-v=short]{background:var(--red-bg);border-color:rgba(239,90,90,.6);color:var(--red)}
+.comm{display:flex;align-items:center;gap:8px;margin-top:10px;font-size:12px;color:var(--muted)}
+.tsec .comm input{width:84px;padding:4px 8px;font-family:var(--mono);font-size:12px}
+.thint{font-size:11px;color:var(--muted);margin-top:8px;line-height:1.6}
+.tstars{display:flex;align-items:center;gap:8px}
+.tgrp{display:grid;grid-template-columns:72px 1fr;gap:6px 12px;align-items:start;margin-top:10px}
+.tgrp>span{font-size:12px;color:var(--muted);padding-top:5px}
+.tgrp .chip{margin:0 6px 6px 0}
+.tgrp input.newtag{width:130px;padding:3px 10px;border-radius:999px;font-size:12px;border:1px dashed var(--line);background:none;outline:none;color:var(--text)}
+.tgrp input.newtag:focus{border-color:var(--accent);border-style:solid}
+.tfoot{position:sticky;bottom:-40px;z-index:2;display:flex;align-items:center;gap:10px;margin:16px -22px -20px;padding:14px 22px 16px;background:var(--modal);border-top:1px solid var(--line);border-radius:0 0 14px 14px}
+.tres{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-right:auto;font-size:12px;color:var(--muted);min-height:28px}
+.tres b{font-family:var(--mono);font-size:18px;font-weight:600}
+.tres b.r{font-size:14px}
+.tfoot .btn{white-space:nowrap;flex:none}
+.tsec input[type=number]{-moz-appearance:textfield;appearance:textfield}
+.tsec input[type=number]::-webkit-outer-spin-button,.tsec input[type=number]::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+@media (max-width:640px){.tg3.time{grid-template-columns:1fr 1fr}.tg3.time .f:first-child{grid-column:span 2}.tgrp{grid-template-columns:1fr}.tgrp>span{padding-top:0}.tres b{font-size:16px}.tsec{padding:14px 12px}.tres{font-size:11px}}
 /* equity chart hover */
 #eq{position:relative;touch-action:pan-y}
 #eq svg{display:block}
@@ -390,12 +424,12 @@ weekdays:['Sun','Mon','Tue','Wed','Thu','Fri','Sat'],monthFmt:(y,m)=>new Date(Da
 let S={settings:{lang:'zh',unit:'$',account:'all',be:0.1,commission:1,lastBackup:null},accounts:[],tags:[],trades:[]};
 const UI={page:'overview',period:'month',anchor:null,calMonth:null,f:{res:'all',dir:'all',tag:'all',sq:'0',eq:'0'}};
 const t=k=>I18N[S.settings.lang][k]??k;
-Object.assign(I18N.zh,{eqTrade:'这笔',eqTotal:'累计',licTitle:'订阅 Trade Journal',licEarly:'早期版本 · 免费使用',licEarlySub:'正式版推出后开始试用',licTrial:'免费试用',licDaysLeft:'还剩 {n} 天',licTrialEnd:'试用已结束',licUpgrade:'点这里订阅',licPro:'已订阅',plan_monthly:'月付',plan_yearly:'年付',plan_other:'订阅',
+Object.assign(I18N.zh,{secTrade:'交易',secTime:'时间',secReview:'复盘',optional:'可以之后再补',commAuto:'按每口自动算，可以改',timeHint:'填本地时间，打满两位会自动跳到下一格。出场早于进场会算成第二天；交易日按纽约时间下午 5 点换日。',notesPh:'为什么进这笔？看到了什么？哪里做得好、哪里要改进？',tgModel:'模型',tgPlan:'纪律',tgMood:'情绪',newTag:'+ 新标签，回车添加',fillHint:'填好进场价和出场价，这里会自动算出盈亏',eqTrade:'这笔',eqTotal:'累计',licTitle:'订阅 Trade Journal',licEarly:'早期版本 · 免费使用',licEarlySub:'正式版推出后开始试用',licTrial:'免费试用',licDaysLeft:'还剩 {n} 天',licTrialEnd:'试用已结束',licUpgrade:'点这里订阅',licPro:'已订阅',plan_monthly:'月付',plan_yearly:'年付',plan_other:'订阅',
 licStEarly:'现在是<b>早期版本，可以免费使用全部功能</b>。正式版推出后，会先有 30 天免费试用。',licStTrial:'免费试用还剩 <b>{n} 天</b>。试用结束后，你还是可以查看和导出所有记录；订阅后才能继续新增交易。',licStEnd:'<b>试用已结束。</b>你还是可以查看和导出所有记录；订阅后就能继续新增交易。',
 licMonthly:'月付',licYearly:'年付',licPerM:'/ 月',licPerY:'/ 年',licSave:'比月付省下将近 2 个月',licBuy:'订阅',licSoon:'即将推出',licHaveKey:'已经付款了？输入授权码',licKeyHint:'授权码会显示在付款完成的页面，也会寄到你付款时填的 email。找不到的话，可以到 <a href="https://creem.io/portal/login" target="_blank" rel="noopener">Creem 顾客中心</a>查看。',licKeyPh:'粘贴授权码',licActivate:'启用',licActivating:'正在启用…',licOk:'启用成功，谢谢你的支持！',
 licPrivacy:'启用和检查授权码时，只会把授权码和设备名称发送给 Creem。你的交易记录不会上传。',licPlan:'方案',licKey:'授权码',licDevice:'这台设备',licChecked:'上次检查',licRenews:'有效期到',licCheckNow:'立即检查',licChecking:'正在检查…',licStillOk:'授权码有效',licRemove:'从这台设备移除',licRemoveQ:'要从这台设备移除授权码吗？之后可以在其他设备启用，或者再重新输入。',licRemoved:'已从这台设备移除授权码',licManage:'要取消订阅、换卡或找回授权码，请到 <a href="https://creem.io/portal/login" target="_blank" rel="noopener">Creem 顾客中心</a>，用付款时的 email 登录。有问题也可以写信到 tradejournal888@gmail.com。',
 licErrNet:'连不上验证服务器，请检查网络后再试一次',licErrKey:'这个授权码无效，请检查有没有复制完整',licErrLimit:'这个授权码启用的设备数量已经到上限了。可以先在旧设备上移除，再到这里启用',licErrProduct:'这个授权码不是 Trade Journal 的',licErrInactive:'这个授权码已经失效，可能是订阅已经结束了',licLocked:'试用已结束，订阅后就能继续新增交易',licOffline:'有一阵子没有联网检查授权码了，连上网络后会自动恢复'});
-Object.assign(I18N.en,{eqTrade:'This trade',eqTotal:'Total',licTitle:'Subscribe to Trade Journal',licEarly:'Early version · free',licEarlySub:'Trial starts at full launch',licTrial:'Free trial',licDaysLeft:'{n} days left',licTrialEnd:'Trial ended',licUpgrade:'Tap to subscribe',licPro:'Subscribed',plan_monthly:'Monthly',plan_yearly:'Yearly',plan_other:'Subscription',
+Object.assign(I18N.en,{secTrade:'Trade',secTime:'Time',secReview:'Review',optional:'You can add this later',commAuto:'Auto per contract, editable',timeHint:'Local time; it jumps to the next box after two digits. An exit earlier than the entry counts as the next day; the trading day rolls at 5 pm New York time.',notesPh:'Why did you take it? What did you see? What went well, and what to improve?',tgModel:'Setups',tgPlan:'Discipline',tgMood:'Emotions',newTag:'+ New tag, press Enter',fillHint:'Fill in entry and exit prices to see the P&L here',eqTrade:'This trade',eqTotal:'Total',licTitle:'Subscribe to Trade Journal',licEarly:'Early version · free',licEarlySub:'Trial starts at full launch',licTrial:'Free trial',licDaysLeft:'{n} days left',licTrialEnd:'Trial ended',licUpgrade:'Tap to subscribe',licPro:'Subscribed',plan_monthly:'Monthly',plan_yearly:'Yearly',plan_other:'Subscription',
 licStEarly:'This is an <b>early version, and everything is free</b>. When the full version launches, you get a 30-day free trial first.',licStTrial:'<b>{n} days</b> left in your free trial. After the trial you can still view and export all your records; subscribe to keep adding trades.',licStEnd:'<b>Your trial has ended.</b> You can still view and export all your records. Subscribe to keep adding trades.',
 licMonthly:'Monthly',licYearly:'Yearly',licPerM:'/ month',licPerY:'/ year',licSave:'Almost 2 months cheaper than monthly',licBuy:'Subscribe',licSoon:'Coming soon',licHaveKey:'Already paid? Enter your license key',licKeyHint:'Your license key is shown on the page after payment and sent to the email you paid with. Can’t find it? Check the <a href="https://creem.io/portal/login" target="_blank" rel="noopener">Creem customer portal</a>.',licKeyPh:'Paste your license key',licActivate:'Activate',licActivating:'Activating…',licOk:'Activated. Thank you for your support!',
 licPrivacy:'Activating and checking a key only sends the key and a device name to Creem. Your trades are never uploaded.',licPlan:'Plan',licKey:'License key',licDevice:'This device',licChecked:'Last checked',licRenews:'Valid until',licCheckNow:'Check now',licChecking:'Checking…',licStillOk:'License key is valid',licRemove:'Remove from this device',licRemoveQ:'Remove the license key from this device? You can then activate it on another device, or enter it here again.',licRemoved:'License key removed from this device',licManage:'To cancel, change your card or find your license key, go to the <a href="https://creem.io/portal/login" target="_blank" rel="noopener">Creem customer portal</a> and sign in with the email you paid with. Questions? Write to tradejournal888@gmail.com.',
@@ -509,7 +543,7 @@ function streaks(list){
   return{mw,ml,cur:cw?{t:'W',n:cw}:cl?{t:'L',n:cl}:null};
 }
 /* ---------- animation ---------- */
-const APP_VERSION='1.8.4';
+const APP_VERSION='1.9.0';
 const reduceMotion=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
 const NUMF={money:v=>money(v),R:v=>rStr(v),pct:v=>(v*100).toFixed(1)+'%',int:v=>String(Math.round(v))};
 function num(v,f){return `<span class="cnt" data-v="${v}" data-f="${f}">${NUMF[f](v)}</span>`}
@@ -929,27 +963,40 @@ function openTradeForm(existing){
   let imgs=(d.images||[]).map(id=>({id,src:null}));let commTouched=!!existing;
   const accOpts=S.accounts.map(a=>`<option value="${a.id}">${esc(a.name)}</option>`).join('');
   const html=`<h2>${existing?t('editTradeTitle'):t('newTradeTitle')}<button class="btn x">✕</button></h2>
-   <div class="grid">
-    <div class="f span2"><label>${t('account')}</label><select id="fAcc">${accOpts}</select></div>
-    <div class="f"><label>${t('symbol')}</label><select id="fSym">${Object.keys(SYMBOLS).map(s=>`<option>${s}</option>`).join('')}</select></div>
-    <div class="f"><label>${t('direction')}</label><div class="seg" id="fDir" style="width:100%"><button data-v="long" style="flex:1">${t('long')}</button><button data-v="short" style="flex:1">${t('short')}</button></div></div>
-    <div class="f"><label>${t('entryPrice')}</label><input id="fEn" type="number" step="0.25" inputmode="decimal"></div>
-    <div class="f"><label>${t('exitPrice')}</label><input id="fEx" type="number" step="0.25" inputmode="decimal"></div>
-    <div class="f"><label>${t('qty')}</label><input id="fQty" type="number" min="1" step="1"></div>
-    <div class="f"><label>${t('commission')} ($)</label><input id="fCom" type="number" min="0" step="0.01"></div>
-    <div class="f span2"><label>${t('tradeDate')} <span class="qd" data-qd="0">${t('today')}</span><span class="qd" data-qd="-1">${t('yesterday')}</span></label><input id="fDate" type="date"></div>
-    <div class="f"><label>${t('entryTime')}</label>${timeBoxHTML('fEt')}</div>
-    <div class="f"><label>${t('exitTime')}</label>${timeBoxHTML('fXt')}</div>
-    <div class="span4 muted" style="font-size:12px;margin-top:-6px">${t('localTime')}</div>
-    <div class="span4 preview" id="fPrev"></div>
-    <div class="f span2"><label>${t('setupQ')}</label><span class="stars input" id="fStarS"></span> <span class="mono" id="fStarSV"></span></div>
-    <div class="f span2"><label>${t('execQ')}</label><span class="stars input" id="fStarE"></span> <span class="mono" id="fStarEV"></span></div>
-    <div class="f span4"><label>${t('tags')}</label><div id="fTags"></div><input id="fTagNew" placeholder="${t('addTag')}" style="margin-top:6px;max-width:320px"></div>
-    <div class="f span4"><label>${t('review')}</label><textarea id="fNotes"></textarea></div>
-    <div class="f span4"><label>${t('images')}</label><div class="drop" id="fDrop">${t('dropImages')}</div><div class="thumbs" id="fThumbs"></div></div>
-   </div>
-   <div class="foot"><span class="neg" id="fErr" style="margin-right:auto"></span><button class="btn x">${t('cancel')}</button><button class="btn primary" id="fSave">${t('save')}</button></div>`;
-  const ov=openModal(html,'wide'),$=s=>ov.querySelector(s);
+   <section class="tsec"><h4><span class="n">1</span>${t('secTrade')}</h4>
+    <div class="tg2">
+     <div class="f"><label>${t('account')}</label><select id="fAcc">${accOpts}</select></div>
+     <div class="f"><label>${t('symbol')}</label><select id="fSym">${Object.keys(SYMBOLS).map(s=>`<option>${s}</option>`).join('')}</select></div>
+    </div>
+    <div class="trow dirseg" id="fDir"><button data-v="long">↗ ${t('long')}</button><button data-v="short">↘ ${t('short')}</button></div>
+    <div class="trow tg3">
+     <div class="f"><label>${t('entryPrice')}</label><input class="big" id="fEn" type="number" step="0.25" inputmode="decimal" placeholder="0.00"></div>
+     <div class="f"><label>${t('exitPrice')}</label><input class="big" id="fEx" type="number" step="0.25" inputmode="decimal" placeholder="0.00"></div>
+     <div class="f"><label>${t('qty')}</label><input class="big" id="fQty" type="number" min="1" step="1"></div>
+    </div>
+    <div class="comm f">${t('commission')} $<input id="fCom" type="number" min="0" step="0.01"><span>${t('commAuto')}</span></div>
+   </section>
+   <section class="tsec"><h4><span class="n">2</span>${t('secTime')}</h4>
+    <div class="tg3 time">
+     <div class="f"><label>${t('tradeDate')} <span class="qd" data-qd="0">${t('today')}</span><span class="qd" data-qd="-1">${t('yesterday')}</span></label><input id="fDate" type="date"></div>
+     <div class="f"><label>${t('entryTime')}</label>${timeBoxHTML('fEt')}</div>
+     <div class="f"><label>${t('exitTime')}</label>${timeBoxHTML('fXt')}</div>
+    </div>
+    <div class="thint">${t('timeHint')}</div>
+   </section>
+   <section class="tsec"><h4><span class="n">3</span>${t('secReview')}<small>${t('optional')}</small></h4>
+    <div class="tg2">
+     <div class="f"><label>${t('setupQ')}</label><div class="tstars"><span class="stars input" id="fStarS"></span><span class="mono" id="fStarSV"></span></div></div>
+     <div class="f"><label>${t('execQ')}</label><div class="tstars"><span class="stars input" id="fStarE"></span><span class="mono" id="fStarEV"></span></div></div>
+    </div>
+    <div class="trow" id="fTags"></div>
+    <div class="trow f"><label>${t('review')}</label><textarea id="fNotes" placeholder="${t('notesPh')}"></textarea></div>
+   </section>
+   <section class="tsec"><h4><span class="n">4</span>${t('images')}<small>${t('optional')}</small></h4>
+    <div class="drop" id="fDrop">${t('dropImages')}</div><div class="thumbs" id="fThumbs"></div>
+   </section>
+   <div class="tfoot"><div class="tres" id="fPrev"></div><span class="neg" id="fErr"></span><button class="btn x">${t('cancel')}</button><button class="btn primary" id="fSave">${t('save')}</button></div>`;
+  const ov=openModal(html,'trade'),$=s=>ov.querySelector(s);
   $('#fAcc').value=d.accountId;$('#fSym').value=d.symbol;$('#fEn').value=d.entry;$('#fEx').value=d.exit;$('#fQty').value=d.qty;$('#fCom').value=d.commission;
   {const li=toLocalInput(d.entryTime);$('#fDate').value=li.slice(0,10);
    if(existing){tbSet($('#fEt'),li.slice(11));tbSet($('#fXt'),toLocalInput(d.exitTime).slice(11))}}$('#fNotes').value=d.notes||'';
@@ -965,10 +1012,9 @@ function openTradeForm(existing){
   }
   function upd(){
     read();const p=$('#fPrev');
-    if(!isFinite(d.entry)||!isFinite(d.exit)||!d.qty){p.style.display='none';return}
-    p.style.display='';
+    if(!isFinite(d.entry)||!isFinite(d.exit)||!d.qty){p.innerHTML=`<span>${t('fillHint')}</span>`;return}
     const c=calc(d);
-    p.innerHTML=`<div><span>${t('points')}</span><b class="${cls(c.pts)}">${+c.pts.toFixed(2)}</b></div><div><span>${t('netPnl')}</span><b class="${cls(c.net)}">${money(c.net)}</b></div><div><span>R</span><b class="${cls(c.r)}">${rStr(c.r)}</b></div><div><span>${t('result')}</span><b><span class="badge ${c.res.toLowerCase()}">${t(c.res)}</span></b></div><div><span>${t('duration')}</span><b>${fmtDur(c.dur)}</b></div><div><span>${t('nyDate')}</span><b>${isFinite(d.entryTime)?c.date:'—'}</b></div>`;
+    p.innerHTML=`<b class="${cls(c.net)}">${money(c.net)}</b><b class="r ${cls(c.r)}">${rStr(c.r)}</b><span class="badge ${c.res.toLowerCase()}">${t(c.res)}</span>${isFinite(d.entryTime)&&isFinite(d.exitTime)?`<span>${fmtDur(c.dur)} · ${c.date}</span>`:''}`;
   }
   ['#fAcc','#fSym','#fEn','#fEx','#fQty','#fDate'].forEach(s=>$(s).addEventListener('input',upd));
   ov.querySelectorAll('.qd').forEach(b=>b.onclick=()=>{const d0=new Date();d0.setDate(d0.getDate()+(+b.dataset.qd));$('#fDate').value=toLocalInput(d0.getTime()).slice(0,10);upd()});
@@ -984,14 +1030,19 @@ function openTradeForm(existing){
   wireStar('#fStarS','#fStarSV','setupQ');wireStar('#fStarE','#fStarEV','execQ');
   // tags
   function drawTags(){
-    $('#fTags').innerHTML=S.tags.map(tg=>`<span class="chip ${d.tags.includes(tg.id)?'on':''}" data-id="${tg.id}">${esc(tagName(tg.id))}</span>`).join('');
+    const chip=tg=>`<span class="chip ${d.tags.includes(tg.id)?'on':''}" data-id="${tg.id}">${esc(tagName(tg.id))}</span>`;
+    const plan=['on_plan','off_plan'],own=S.tags.filter(x=>!x.builtin);
+    const grp=(label,list,extra='')=>list.length||extra?`<div class="tgrp"><span>${label}</span><div>${list.map(chip).join('')}${extra}</div></div>`:'';
+    $('#fTags').innerHTML=grp(t('tgModel'),own,`<input class="newtag" id="fTagNew" placeholder="${t('newTag')}">`)
+      +grp(t('tgPlan'),S.tags.filter(x=>plan.includes(x.builtin)))+grp(t('tgMood'),S.tags.filter(x=>x.builtin&&!plan.includes(x.builtin)));
     ov.querySelectorAll('#fTags .chip').forEach(c=>c.onclick=()=>{const id=c.dataset.id;d.tags=d.tags.includes(id)?d.tags.filter(x=>x!==id):[...d.tags,id];drawTags()});
+    $('#fTagNew').onkeydown=newTag;
   }
-  drawTags();
-  $('#fTagNew').onkeydown=e=>{if(e.key!=='Enter')return;e.preventDefault();const n=e.target.value.trim();if(!n)return;
+  function newTag(e){if(e.key!=='Enter')return;e.preventDefault();const n=e.target.value.trim();if(!n)return;
     let tg=S.tags.find(x=>(tagName(x.id)||'').toLowerCase()===n.toLowerCase());
     if(!tg){tg={id:uid(),name:n,builtin:null};S.tags.push(tg);save()}
-    if(!d.tags.includes(tg.id))d.tags.push(tg.id);e.target.value='';drawTags()};
+    if(!d.tags.includes(tg.id))d.tags.push(tg.id);drawTags();$('#fTagNew').focus()}
+  drawTags();
   // images
   async function drawThumbs(){
     for(const im of imgs)if(im.src===null)im.src=imgCache[im.id]??(imgCache[im.id]=await DB.get('images',im.id)||'');
