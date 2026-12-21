@@ -251,6 +251,42 @@ tr.sub:hover td{background:var(--hover)}
 .ycell{cursor:pointer}.ycell:hover{background:var(--hover)}.ypct{font-size:10px;opacity:.75}
 .ytab tr.ysel td{background:var(--hover)}.ytab a{color:inherit}
 @keyframes fadeIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+/* trade detail */
+.modal.detail{max-width:760px}
+.dhero{border:1px solid var(--line);border-radius:14px;padding:18px 20px;background:var(--inset);position:relative;overflow:hidden}
+.dhero::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(120% 90% at 100% 0%,var(--glow,transparent),transparent 60%)}
+.dhero.pos{--glow:rgba(61,220,151,.10)}.dhero.neg{--glow:rgba(239,90,90,.10)}
+.dmeta{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:13px;color:var(--muted)}
+.dmeta .sep{opacity:.5}
+.dirpill{font-size:12px;font-weight:700;padding:2px 10px;border-radius:999px;border:1px solid}
+.dirpill.long{color:var(--green);border-color:rgba(61,220,151,.5);background:var(--green-bg)}
+.dirpill.short{color:var(--red);border-color:rgba(239,90,90,.5);background:var(--red-bg)}
+.dpnl{font-family:var(--mono);font-size:40px;font-weight:700;line-height:1.15;margin-top:10px;letter-spacing:-.01em}
+.dsub{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:6px;font-size:12px;color:var(--muted)}
+.dsub b{font-family:var(--mono);font-size:15px}
+.djour{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:16px;margin-top:14px;padding:16px 20px;border:1px solid var(--line);border-radius:14px;background:var(--inset)}
+.dend span{display:block;font-size:11px;color:var(--muted)}
+.dend b{display:block;font-family:var(--mono);font-size:18px;margin-top:2px}
+.dend small{display:block;font-family:var(--mono);font-size:12px;color:var(--muted);margin-top:2px}
+.dend.r{text-align:right}
+.dmid{position:relative;display:flex;justify-content:center;min-width:0}
+.dline{position:absolute;left:0;right:0;top:50%;height:2px;background:linear-gradient(90deg,var(--line),currentColor,var(--line));opacity:.6}
+.dline::after{content:"";position:absolute;right:-1px;top:-4px;border:5px solid transparent;border-left:7px solid currentColor;border-right:0}
+.dmidtxt{position:relative;background:var(--inset);padding:2px 12px;text-align:center}
+.dmidtxt b{display:block;font-family:var(--mono);font-size:14px}
+.dmidtxt small{display:block;font-size:11px;color:var(--muted)}
+.dfee{font-size:12px;color:var(--muted);text-align:right;margin-top:6px}
+.dqs{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}
+.dq{display:flex;align-items:center;gap:10px;padding:12px 16px;border:1px solid var(--line);border-radius:12px;background:var(--inset)}
+.dq span{font-size:12px;color:var(--muted);margin-right:auto}
+.dq b{font-family:var(--mono);font-size:13px;min-width:1.5em;text-align:right}
+.dtags{display:flex;flex-wrap:wrap;gap:8px 22px}
+.dtg{display:flex;align-items:center;flex-wrap:wrap;gap:6px}
+.dtg i{font-style:normal;font-size:12px;color:var(--muted);margin-right:2px}
+.dtg .chip{margin:0}
+.dnotes{white-space:pre-wrap;line-height:1.75;padding:2px 0 2px 14px;border-left:2px solid var(--accent)}
+.dfoot{justify-content:space-between}
+@media (max-width:640px){.dpnl{font-size:32px}.djour{padding:14px;gap:10px}.dend b{font-size:15px}.dqs{grid-template-columns:1fr}}
 /* trade form */
 .modal.trade{max-width:760px}
 .tsec{border:1px solid var(--line);border-radius:12px;padding:16px;margin-top:12px;background:var(--inset)}
@@ -446,12 +482,12 @@ weekdays:['Sun','Mon','Tue','Wed','Thu','Fri','Sat'],monthFmt:(y,m)=>new Date(Da
 let S={settings:{lang:'zh',unit:'$',account:'all',be:0.1,commission:1,lastBackup:null},accounts:[],tags:[],trades:[]};
 const UI={page:'overview',period:'month',anchor:null,calMonth:null,f:{res:'all',dir:'all',tag:'all',sq:'0',eq:'0'}};
 const t=k=>I18N[S.settings.lang][k]??k;
-Object.assign(I18N.zh,{licProMain:'订阅会员',licProSub:'{plan} · 谢谢你的支持',thxTitle:'谢谢你的支持 🧡',thxP1:'你的订阅，让 Trade Journal 可以继续变好。',thxP2:'祝你每一笔都照计划走。',thxGo:'开始使用',licSince:'谢谢你从 {d} 开始支持 Trade Journal 🧡',secTrade:'交易',secTime:'时间',secReview:'复盘',optional:'可以之后再补',commAuto:'按每口自动算，可以改',timeHint:'填本地时间，打满两位会自动跳到下一格。出场早于进场会算成第二天；交易日按纽约时间下午 5 点换日。',notesPh:'为什么进这笔？看到了什么？哪里做得好、哪里要改进？',tgModel:'模型',tgPlan:'纪律',tgMood:'情绪',newTag:'+ 新标签，回车添加',fillHint:'填好进场价和出场价，这里会自动算出盈亏',eqTrade:'这笔',eqTotal:'累计',licTitle:'订阅 Trade Journal',licEarly:'早期版本 · 免费使用',licEarlySub:'正式版推出后开始试用',licTrial:'免费试用',licDaysLeft:'还剩 {n} 天',licTrialEnd:'试用已结束',licUpgrade:'点这里订阅',licPro:'已订阅',plan_monthly:'月付',plan_yearly:'年付',plan_other:'订阅',
+Object.assign(I18N.zh,{ptsUnit:'点',licProMain:'订阅会员',licProSub:'{plan} · 谢谢你的支持',thxTitle:'谢谢你的支持 🧡',thxP1:'你的订阅，让 Trade Journal 可以继续变好。',thxP2:'祝你每一笔都照计划走。',thxGo:'开始使用',licSince:'谢谢你从 {d} 开始支持 Trade Journal 🧡',secTrade:'交易',secTime:'时间',secReview:'复盘',optional:'可以之后再补',commAuto:'按每口自动算，可以改',timeHint:'填本地时间，打满两位会自动跳到下一格。出场早于进场会算成第二天；交易日按纽约时间下午 5 点换日。',notesPh:'为什么进这笔？看到了什么？哪里做得好、哪里要改进？',tgModel:'模型',tgPlan:'纪律',tgMood:'情绪',newTag:'+ 新标签，回车添加',fillHint:'填好进场价和出场价，这里会自动算出盈亏',eqTrade:'这笔',eqTotal:'累计',licTitle:'订阅 Trade Journal',licEarly:'早期版本 · 免费使用',licEarlySub:'正式版推出后开始试用',licTrial:'免费试用',licDaysLeft:'还剩 {n} 天',licTrialEnd:'试用已结束',licUpgrade:'点这里订阅',licPro:'已订阅',plan_monthly:'月付',plan_yearly:'年付',plan_other:'订阅',
 licStEarly:'现在是<b>早期版本，可以免费使用全部功能</b>。正式版推出后，会先有 30 天免费试用。',licStTrial:'免费试用还剩 <b>{n} 天</b>。试用结束后，你还是可以查看和导出所有记录；订阅后才能继续新增交易。',licStEnd:'<b>试用已结束。</b>你还是可以查看和导出所有记录；订阅后就能继续新增交易。',
 licMonthly:'月付',licYearly:'年付',licPerM:'/ 月',licPerY:'/ 年',licSave:'比月付省下将近 2 个月',licBuy:'订阅',licSoon:'即将推出',licHaveKey:'已经付款了？输入授权码',licKeyHint:'授权码会显示在付款完成的页面，也会寄到你付款时填的 email。找不到的话，可以到 <a href="https://creem.io/portal/login" target="_blank" rel="noopener">Creem 顾客中心</a>查看。',licKeyPh:'粘贴授权码',licActivate:'启用',licActivating:'正在启用…',licOk:'启用成功，谢谢你的支持！',
 licPrivacy:'启用和检查授权码时，只会把授权码和设备名称发送给 Creem。你的交易记录不会上传。',licPlan:'方案',licKey:'授权码',licDevice:'这台设备',licChecked:'上次检查',licRenews:'有效期到',licCheckNow:'立即检查',licChecking:'正在检查…',licStillOk:'授权码有效',licRemove:'从这台设备移除',licRemoveQ:'要从这台设备移除授权码吗？之后可以在其他设备启用，或者再重新输入。',licRemoved:'已从这台设备移除授权码',licManage:'要取消订阅、换卡或找回授权码，请到 <a href="https://creem.io/portal/login" target="_blank" rel="noopener">Creem 顾客中心</a>，用付款时的 email 登录。有问题也可以写信到 tradejournal888@gmail.com。',
 licErrNet:'连不上验证服务器，请检查网络后再试一次',licErrKey:'这个授权码无效，请检查有没有复制完整',licErrLimit:'这个授权码启用的设备数量已经到上限了。可以先在旧设备上移除，再到这里启用',licErrProduct:'这个授权码不是 Trade Journal 的',licErrInactive:'这个授权码已经失效，可能是订阅已经结束了',licLocked:'试用已结束，订阅后就能继续新增交易',licOffline:'有一阵子没有联网检查授权码了，连上网络后会自动恢复'});
-Object.assign(I18N.en,{licProMain:'Member',licProSub:'{plan} · thanks for your support',thxTitle:'Thank you for your support 🧡',thxP1:'Your subscription helps Trade Journal keep getting better.',thxP2:'May every trade follow your plan.',thxGo:'Let’s go',licSince:'Thank you for supporting Trade Journal since {d} 🧡',secTrade:'Trade',secTime:'Time',secReview:'Review',optional:'You can add this later',commAuto:'Auto per contract, editable',timeHint:'Local time; it jumps to the next box after two digits. An exit earlier than the entry counts as the next day; the trading day rolls at 5 pm New York time.',notesPh:'Why did you take it? What did you see? What went well, and what to improve?',tgModel:'Setups',tgPlan:'Discipline',tgMood:'Emotions',newTag:'+ New tag, press Enter',fillHint:'Fill in entry and exit prices to see the P&L here',eqTrade:'This trade',eqTotal:'Total',licTitle:'Subscribe to Trade Journal',licEarly:'Early version · free',licEarlySub:'Trial starts at full launch',licTrial:'Free trial',licDaysLeft:'{n} days left',licTrialEnd:'Trial ended',licUpgrade:'Tap to subscribe',licPro:'Subscribed',plan_monthly:'Monthly',plan_yearly:'Yearly',plan_other:'Subscription',
+Object.assign(I18N.en,{ptsUnit:'pts',licProMain:'Member',licProSub:'{plan} · thanks for your support',thxTitle:'Thank you for your support 🧡',thxP1:'Your subscription helps Trade Journal keep getting better.',thxP2:'May every trade follow your plan.',thxGo:'Let’s go',licSince:'Thank you for supporting Trade Journal since {d} 🧡',secTrade:'Trade',secTime:'Time',secReview:'Review',optional:'You can add this later',commAuto:'Auto per contract, editable',timeHint:'Local time; it jumps to the next box after two digits. An exit earlier than the entry counts as the next day; the trading day rolls at 5 pm New York time.',notesPh:'Why did you take it? What did you see? What went well, and what to improve?',tgModel:'Setups',tgPlan:'Discipline',tgMood:'Emotions',newTag:'+ New tag, press Enter',fillHint:'Fill in entry and exit prices to see the P&L here',eqTrade:'This trade',eqTotal:'Total',licTitle:'Subscribe to Trade Journal',licEarly:'Early version · free',licEarlySub:'Trial starts at full launch',licTrial:'Free trial',licDaysLeft:'{n} days left',licTrialEnd:'Trial ended',licUpgrade:'Tap to subscribe',licPro:'Subscribed',plan_monthly:'Monthly',plan_yearly:'Yearly',plan_other:'Subscription',
 licStEarly:'This is an <b>early version, and everything is free</b>. When the full version launches, you get a 30-day free trial first.',licStTrial:'<b>{n} days</b> left in your free trial. After the trial you can still view and export all your records; subscribe to keep adding trades.',licStEnd:'<b>Your trial has ended.</b> You can still view and export all your records. Subscribe to keep adding trades.',
 licMonthly:'Monthly',licYearly:'Yearly',licPerM:'/ month',licPerY:'/ year',licSave:'Almost 2 months cheaper than monthly',licBuy:'Subscribe',licSoon:'Coming soon',licHaveKey:'Already paid? Enter your license key',licKeyHint:'Your license key is shown on the page after payment and sent to the email you paid with. Can’t find it? Check the <a href="https://creem.io/portal/login" target="_blank" rel="noopener">Creem customer portal</a>.',licKeyPh:'Paste your license key',licActivate:'Activate',licActivating:'Activating…',licOk:'Activated. Thank you for your support!',
 licPrivacy:'Activating and checking a key only sends the key and a device name to Creem. Your trades are never uploaded.',licPlan:'Plan',licKey:'License key',licDevice:'This device',licChecked:'Last checked',licRenews:'Valid until',licCheckNow:'Check now',licChecking:'Checking…',licStillOk:'License key is valid',licRemove:'Remove from this device',licRemoveQ:'Remove the license key from this device? You can then activate it on another device, or enter it here again.',licRemoved:'License key removed from this device',licManage:'To cancel, change your card or find your license key, go to the <a href="https://creem.io/portal/login" target="_blank" rel="noopener">Creem customer portal</a> and sign in with the email you paid with. Questions? Write to tradejournal888@gmail.com.',
@@ -565,7 +601,7 @@ function streaks(list){
   return{mw,ml,cur:cw?{t:'W',n:cw}:cl?{t:'L',n:cl}:null};
 }
 /* ---------- animation ---------- */
-const APP_VERSION='1.9.1';
+const APP_VERSION='1.9.2';
 const reduceMotion=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
 const NUMF={money:v=>money(v),R:v=>rStr(v),pct:v=>(v*100).toFixed(1)+'%',int:v=>String(Math.round(v))};
 function num(v,f){return `<span class="cnt" data-v="${v}" data-f="${f}">${NUMF[f](v)}</span>`}
@@ -947,28 +983,29 @@ function tagName(id){const tg=S.tags.find(x=>x.id===id);if(!tg)return null;if(tg
 function tagChips(ids){return (ids||[]).map(tagName).filter(Boolean).map(n=>`<span class="chip static">${esc(n)}</span>`).join('')}
 /* ---------- detail ---------- */
 function openDetail(id){
-  const tr=S.trades.find(x=>x.id===id);if(!tr)return;const c=calc(tr),a=acct(tr.accountId);
-  const html=`<h2><span class="dir ${tr.dir}">${t(tr.dir)}</span> ${tr.qty} ${tr.symbol} <span class="mono ${cls(c.net)}">${val(c.net,c.r)}</span><span class="badge ${c.res.toLowerCase()}">${t(c.res)}</span><button class="btn x">✕</button></h2>
-   <div class="kv">
-    <div><span>${t('account')}</span><b>${esc(a?.name||'—')}</b></div>
-    <div><span>${t('nyDate')}</span><b>${c.date}</b></div>
-    <div><span>${t('netPnl')}</span><b class="${cls(c.net)}">${money(c.net)}</b></div>
-    <div><span>R</span><b class="${cls(c.r)}">${rStr(c.r)}</b></div>
-    <div><span>${t('entryPrice')}</span><b>${tr.entry}</b></div>
-    <div><span>${t('exitPrice')}</span><b>${tr.exit}</b></div>
-    <div><span>${t('points')}</span><b class="${cls(c.pts)}">${+c.pts.toFixed(2)}</b></div>
-    <div><span>${t('commission')}</span><b>${money(+tr.commission||0,false)}</b></div>
-    <div><span>${t('entryTime')}</span><b>${hms(tr.entryTime)}</b></div>
-    <div><span>${t('exitTime')}</span><b>${hms(tr.exitTime)}</b></div>
-    <div><span>${t('duration')}</span><b>${fmtDur(c.dur)}</b></div>
-    <div><span>${t('setupQ')}</span>${starsHTML(tr.setupQ||0,'sm')} <b>${tr.setupQ||0}</b></div>
-    <div><span>${t('execQ')}</span>${starsHTML(tr.execQ||0,'sm')} <b>${tr.execQ||0}</b></div>
+  const tr=S.trades.find(x=>x.id===id);if(!tr)return;const c=calc(tr),a=acct(tr.accountId),R=S.settings.unit==='R';
+  // tags grouped the same way as in the trade form
+  const plan=['on_plan','off_plan'],ids=tr.tags||[],tg=id=>S.tags.find(x=>x.id===id);
+  const groups=[[t('tgModel'),ids.filter(i=>tg(i)&&!tg(i).builtin)],[t('tgPlan'),ids.filter(i=>plan.includes(tg(i)?.builtin))],[t('tgMood'),ids.filter(i=>tg(i)?.builtin&&!plan.includes(tg(i).builtin))]].filter(g=>g[1].length);
+  const q=(label,v)=>`<div class="dq"><span>${label}</span>${starsHTML(v||0)}<b>${v||'—'}</b></div>`;
+  const html=`<h2>${t('tradeDetail')}<button class="btn x">✕</button></h2>
+   <div class="dhero ${cls(c.net)}">
+    <div class="dmeta"><span class="dirpill ${tr.dir}">${tr.dir==='long'?'↗':'↘'} ${t(tr.dir)}</span><span>${tr.qty} × ${esc(tr.symbol)}</span><span class="sep">·</span><span>${esc(a?.name||'—')}</span></div>
+    <div class="dpnl ${cls(c.net)}">${R?rStr(c.r):money(c.net)}</div>
+    <div class="dsub"><b class="${cls(c.r)}">${R?money(c.net):rStr(c.r)}</b><span class="badge ${c.res.toLowerCase()}">${t(c.res)}</span><span>${t('nyDate')} ${c.date}</span></div>
    </div>
-   ${tr.tags?.length?`<div class="sec"><h4>${t('tags')}</h4>${tagChips(tr.tags)}</div>`:''}
-   <div class="sec"><h4>${t('review')}</h4><div class="notes">${tr.notes?esc(tr.notes):`<span class="muted">${t('noNotes')}</span>`}</div></div>
+   <div class="djour">
+    <div class="dend"><span>${t('entryPrice')}</span><b>${tr.entry}</b><small>${hms(tr.entryTime)}</small></div>
+    <div class="dmid ${cls(c.pts)}"><div class="dline"></div><div class="dmidtxt"><b>${c.pts>0?'+':''}${+c.pts.toFixed(2)} ${t('ptsUnit')}</b><small>${fmtDur(c.dur)}</small></div></div>
+    <div class="dend r"><span>${t('exitPrice')}</span><b>${tr.exit}</b><small>${hms(tr.exitTime)}</small></div>
+   </div>
+   <div class="dfee">${t('commission')} ${money(+tr.commission||0,false)}</div>
+   <div class="dqs">${q(t('setupQ'),tr.setupQ)}${q(t('execQ'),tr.execQ)}</div>
+   ${groups.length?`<div class="sec"><h4>${t('tags')}</h4><div class="dtags">${groups.map(([l,g])=>`<div class="dtg"><i>${l}</i>${tagChips(g)}</div>`).join('')}</div></div>`:''}
+   <div class="sec"><h4>${t('review')}</h4><div class="dnotes">${tr.notes?esc(tr.notes):`<span class="muted">${t('noNotes')}</span>`}</div></div>
    ${tr.images?.length?`<div class="sec"><h4>${t('images')}</h4><div class="gallery">${tr.images.map(i=>`<img data-img="${i}">`).join('')}</div></div>`:''}
-   <div class="foot"><button class="btn danger" id="dDel">${t('del')}</button><button class="btn" id="dEdit">${t('edit')}</button></div>`;
-  const ov=openModal(html,'wide');
+   <div class="foot dfoot"><button class="btn danger" id="dDel">${t('del')}</button><button class="btn primary" id="dEdit">${t('edit')}</button></div>`;
+  const ov=openModal(html,'detail');
   ov.querySelector('.gallery')?.addEventListener('click',e=>{if(e.target.tagName==='IMG')lightbox(e.target.src)});
   ov.querySelector('#dEdit').onclick=()=>{closeModal(ov);openTradeForm(tr)};
   ov.querySelector('#dDel').onclick=async()=>{if(!confirm(t('confirmDelete')))return;
