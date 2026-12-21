@@ -72,7 +72,10 @@ tr.zero-n td{opacity:.45}
 .lic .pl .amt small{font-size:12px;color:var(--muted);font-weight:400;margin-left:4px}
 .lic .pl .sv{font-size:12px;color:var(--green);min-height:18px}
 .lic .pl .btn{margin-top:4px;display:flex;align-items:center;justify-content:center;text-decoration:none}
-.lic .pl a.btn:not(.primary){color:var(--text)}
+.lic .pl{transition:border-color .15s}
+.lic .pl:hover{border-color:var(--accent)}
+.lic .pl a.btn{color:var(--text);transition:background .15s,border-color .15s,color .15s}
+.lic .pl:hover a.btn,.lic .pl a.btn:focus-visible{background:var(--accent);border-color:var(--accent);color:#06140d}
 .lic a:not(.btn){color:var(--text);text-decoration:underline;text-underline-offset:2px}
 .lic .keyrow{display:flex;gap:8px;margin-top:8px}
 .lic .keyrow input{flex:1;min-width:0;font-family:var(--mono);background:var(--inset);border:1px solid var(--line);border-radius:8px;padding:8px 10px;outline:none}
@@ -478,7 +481,7 @@ function streaks(list){
   return{mw,ml,cur:cw?{t:'W',n:cw}:cl?{t:'L',n:cl}:null};
 }
 /* ---------- animation ---------- */
-const APP_VERSION='1.8.1';
+const APP_VERSION='1.8.2';
 const reduceMotion=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
 const NUMF={money:v=>money(v),R:v=>rStr(v),pct:v=>(v*100).toFixed(1)+'%',int:v=>String(Math.round(v))};
 function num(v,f){return `<span class="cnt" data-v="${v}" data-f="${f}">${NUMF[f](v)}</span>`}
@@ -1396,7 +1399,7 @@ function licRender(msg,ok){
   const status=st.mode==='early'?t('licStEarly'):st.mode==='trial'?t('licStTrial').replace('{n}',st.left):st.mode==='end'?t('licStEnd'):st.mode==='stale'?esc(t('licOffline')):'';
   const buy=(k,price,per,save)=>{const url=LIC_CFG.checkout[k];
     return `<div class="pl"><div class="nm">${t(k==='monthly'?'licMonthly':'licYearly')}</div><div class="amt">${price}<small>${t(per)}</small></div><div class="sv">${save?t('licSave'):''}</div>
-    ${url?`<a class="btn ${k==='yearly'?'':'primary'}" href="${esc(url)}" target="_blank" rel="noopener">${t('licBuy')}</a>`:`<button class="btn" disabled>${t('licSoon')}</button>`}</div>`};
+    ${url?`<a class="btn" href="${esc(url)}" target="_blank" rel="noopener">${t('licBuy')}</a>`:`<button class="btn" disabled>${t('licSoon')}</button>`}</div>`};
   const m=msg?`<div class="msg ${ok?'ok':'e'}">${esc(msg)}</div>`:'<div class="msg"></div>';
   if(LIC.key&&(st.mode==='pro'||st.mode==='stale')){
     b.innerHTML=`${status?`<p class="lst">${status}</p>`:''}<div class="kv">
