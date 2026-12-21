@@ -135,6 +135,7 @@ kbd{font-family:var(--mono);font-size:12px;border:1px solid var(--line2);border-
 footer{border-top:1px solid var(--line);padding:28px 0 40px;color:var(--t3);font-size:14px}
 footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 footer a:hover{color:var(--t1)}
+footer .flinks{display:flex;gap:16px;flex-wrap:wrap}
 
 /* modal, toast */
 .ov{position:fixed;inset:0;background:rgba(0,0,0,.6);display:none;align-items:center;justify-content:center;z-index:50;padding:16px}
@@ -289,7 +290,7 @@ footer a:hover{color:var(--t1)}
 
 <footer><div class="wrap">
   <span>© 2026 Trade Journal</span>
-  <span><span data-i="contact">联系</span> <a href="mailto:tradejournal888@gmail.com">tradejournal888@gmail.com</a></span>
+  <span class="flinks"><a href="terms.html" data-i="lTerms">服务条款</a><a href="privacy.html" data-i="lPrivacy">隐私政策</a><a href="refund.html" data-i="lRefund">退款政策</a><a href="mailto:tradejournal888@gmail.com">tradejournal888@gmail.com</a></span>
 </div></footer>
 
 <div class="ov" id="ov" role="dialog" aria-modal="true"><div class="md"><button class="x" id="mx" aria-label="close"><svg class="i"><use href="#i-x"/></svg></button><h3 id="mh"></h3><div id="mb"></div></div></div>
@@ -306,7 +307,7 @@ tH:'5 款会动的主题',tLead:'下雪的夜晚、夕阳、雨林、像素农�
 whyH:'为什么做这个日志',w1h:'数据留在你的设备上',w1p:'不用注册账号，交易记录不会上传到服务器。随时可以导出备份。',w2h:'电脑和手机都能用',w2p:'可以安装到 Windows、Mac、Android 和 iPhone，从桌面打开，像一般的 App。',w3h:'价格亲民',w3p:'给刚起步和正在路上的交易员。好好复盘，不需要花大钱。',
 iH:'怎么安装',iLead:'不用下载安装档。浏览器就能安装，之后会自动更新。',tabPc:'Windows / Mac',
 prH:'价格',prLead:'正式版推出后，先免费试用 30 天，不用绑卡，喜欢再订阅。',pm:'月付',pmU:'/ 月',pmP:'第一次订阅，付一个月，再送一个月。',py:'年付',pyU:'/ 年',pyP:'<span class="save">比月付省下将近 2 个月</span>',soon:'现在是<b>早期版本，免费使用</b>。正式版推出后，试用期从那时开始算。',
-endH:'从下一笔交易开始记录',endP:'好好复盘，是变好的第一步。',btnInstall:'安装 App',btnWeb2:'在网页使用',contact:'联系',
+endH:'从下一笔交易开始记录',endP:'好好复盘，是变好的第一步。',btnInstall:'安装 App',btnWeb2:'在网页使用',contact:'联系',lTerms:'服务条款',lPrivacy:'隐私政策',lRefund:'退款政策',
 gPc:['用 <b>Chrome</b> 或 <b>Edge</b> 打开这个页面','按“<b>安装到电脑</b>”，或者网址栏右边的<b>安装图标</b>','在弹出的窗口按“<b>安装</b>”','在<b>桌面</b>或<b>开始菜单</b>找到“交易日志”'],
 gPcN:'Mac 上的 Safari：选单“文件”→“添加到程序坞”。Firefox 不能安装，可以直接在网页使用。',
 gAnd:['用 <b>Chrome</b> 打开这个页面','按“<b>安装到手机</b>”，或者右上角 <kbd>⋮</kbd> →“<b>安装应用</b>”','按“<b>安装</b>”','在<b>主屏幕</b>找到“交易日志”'],
@@ -324,7 +325,7 @@ tH:'5 animated themes',tLead:'Snowy night, sunset, forest rain, pixel farm and p
 whyH:'Why this journal',w1h:'Your data stays on your device',w1p:'No sign-up, and your trades are never uploaded to a server. Export a backup any time.',w2h:'Computer and phone',w2p:'Install it on Windows, Mac, Android and iPhone, and open it from your desktop like any app.',w3h:'Affordable',w3p:'For traders who are starting out or still on the way. Good review shouldn’t be expensive.',
 iH:'How to install',iLead:'No installer to download. Your browser installs it, and it updates itself.',tabPc:'Windows / Mac',
 prH:'Pricing',prLead:'When the full version launches, try it free for 30 days with no card, then subscribe if you like it.',pm:'Monthly',pmU:'/ month',pmP:'First subscription: pay one month, get one more free.',py:'Yearly',pyU:'/ year',pyP:'<span class="save">Almost 2 months cheaper than monthly</span>',soon:'This is an <b>early version and free to use</b>. Your trial starts when the full version launches.',
-endH:'Start with your next trade',endP:'Honest review is the first step to getting better.',btnInstall:'Install the app',btnWeb2:'Use in browser',contact:'Contact',
+endH:'Start with your next trade',endP:'Honest review is the first step to getting better.',btnInstall:'Install the app',btnWeb2:'Use in browser',contact:'Contact',lTerms:'Terms',lPrivacy:'Privacy',lRefund:'Refunds',
 gPc:['Open this page in <b>Chrome</b> or <b>Edge</b>','Click “<b>Install on computer</b>”, or the <b>install icon</b> in the address bar','Click “<b>Install</b>” in the pop-up','Find “交易日志” on your <b>desktop</b> or <b>Start menu</b>'],
 gPcN:'Safari on Mac: File → Add to Dock. Firefox can’t install apps, but you can use it in the browser.',
 gAnd:['Open this page in <b>Chrome</b>','Tap “<b>Install on phone</b>”, or <kbd>⋮</kbd> → “<b>Install app</b>”','Tap “<b>Install</b>”','Find “交易日志” on your <b>home screen</b>'],
