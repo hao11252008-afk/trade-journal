@@ -229,6 +229,18 @@ tr.sub:hover td{background:var(--hover)}
 .ycell{cursor:pointer}.ycell:hover{background:var(--hover)}.ypct{font-size:10px;opacity:.75}
 .ytab tr.ysel td{background:var(--hover)}.ytab a{color:inherit}
 @keyframes fadeIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+/* modal open / close */
+@keyframes ovIn{from{background:rgba(0,0,0,0)}to{background:rgba(0,0,0,.66)}}
+@keyframes mdIn{from{opacity:0;transform:translateY(14px) scale(.97)}to{opacity:1;transform:none}}
+@keyframes mdUp{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.overlay{animation:ovIn .22s ease-out}
+.overlay>.modal{animation:mdIn .28s cubic-bezier(.2,.8,.2,1)}
+.overlay.out{transition:background .16s ease-in;background:rgba(0,0,0,0);pointer-events:none}
+.overlay.out>.modal{transition:opacity .16s ease-in,transform .16s ease-in;opacity:0;transform:translateY(8px) scale(.98)}
+.lic.enter #licBody>*{animation:mdUp .32s cubic-bezier(.2,.8,.2,1) both}
+.lic.enter #licBody>*:nth-child(2){animation-delay:.05s}.lic.enter #licBody>*:nth-child(3){animation-delay:.1s}.lic.enter #licBody>*:nth-child(n+4){animation-delay:.14s}
+.lic.enter .plans .pl{animation:mdUp .32s cubic-bezier(.2,.8,.2,1) both}.lic.enter .plans .pl:nth-child(2){animation-delay:.1s}
+@media (prefers-reduced-motion:reduce){.overlay,.overlay>.modal,.lic #licBody>*,.lic.enter .plans .pl{animation:none}}
 #app.fade{animation:fadeIn .38s ease-out}
 .cal.anim .cell{opacity:0;animation:fadeIn .42s ease-out forwards}
 @media (prefers-reduced-motion:reduce){.rain,.motes{display:none}.s-glow,.s-cloud,.s-refl,.s-wave,.s-flock,.s-bird,.n-fog,.n-reed,.px-cloud,.px-smoke,.px-fly,.px-leaf,.px-fall,.px-riv,.px-mist,.px-aur{animation:none!important}#app.fade,.cal.anim .cell,.pcard.pin,.pfill.grow{animation:none;opacity:1}}
@@ -481,7 +493,7 @@ function streaks(list){
   return{mw,ml,cur:cw?{t:'W',n:cw}:cl?{t:'L',n:cl}:null};
 }
 /* ---------- animation ---------- */
-const APP_VERSION='1.8.2';
+const APP_VERSION='1.8.3';
 const reduceMotion=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
 const NUMF={money:v=>money(v),R:v=>rStr(v),pct:v=>(v*100).toFixed(1)+'%',int:v=>String(Math.round(v))};
 function num(v,f){return `<span class="cnt" data-v="${v}" data-f="${f}">${NUMF[f](v)}</span>`}
@@ -818,7 +830,10 @@ function openModal(html,cls=''){
   root.appendChild(ov);ov.querySelectorAll('.x').forEach(b=>b.onclick=()=>closeModal(ov));
   hydrateImages(ov);return ov;
 }
-function closeModal(ov){(ov||document.querySelector('#modal-root .overlay:last-child'))?.remove()}
+function closeModal(ov){
+  ov=ov||[...document.querySelectorAll('#modal-root .overlay:not(.out)')].pop();if(!ov||ov.classList.contains('out'))return;
+  if(reduceMotion){ov.remove();return}
+  ov.classList.add('out');setTimeout(()=>ov.remove(),170)}
 function lightbox(src){const d=document.createElement('div');d.className='lightbox';d.innerHTML=`<img src="${src}">`;d.onclick=()=>d.remove();document.body.appendChild(d)}
 document.addEventListener('keydown',e=>{if(e.key==='Escape'){const lb=document.querySelector('.lightbox');if(lb)lb.remove();else closeModal()}});
 /* ---------- day modal ---------- */
@@ -1392,7 +1407,8 @@ function planSide(){
   else{cls='end';main=t('licTrialEnd');sub=t('licUpgrade')}
   return `<div class="plan ${cls}" id="sidePlan">${PLAN_ICON}<span>${main}<small>${esc(sub)}</small></span></div>`}
 let licOv=null;
-function openLicense(){licOv=openModal(`<h2>${t('licTitle')}<button class="btn x">✕</button></h2><div id="licBody"></div>`,'lic');licRender()}
+function openLicense(){licOv=openModal(`<h2>${t('licTitle')}<button class="btn x">✕</button></h2><div id="licBody"></div>`,'lic enter');licRender();
+  const m=licOv.querySelector('.modal');setTimeout(()=>m.classList.remove('enter'),700)}
 function licRender(msg,ok){
   if(!licOv||!document.body.contains(licOv))return;
   const b=licOv.querySelector('#licBody'),st=licState(),fmt=ts=>ts?new Date(ts).toLocaleDateString():'—';
