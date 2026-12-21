@@ -229,6 +229,22 @@ tr.sub:hover td{background:var(--hover)}
 .ycell{cursor:pointer}.ycell:hover{background:var(--hover)}.ypct{font-size:10px;opacity:.75}
 .ytab tr.ysel td{background:var(--hover)}.ytab a{color:inherit}
 @keyframes fadeIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+/* equity chart hover */
+#eq{position:relative;touch-action:pan-y}
+#eq svg{display:block}
+.eq-hl{stroke:var(--muted);stroke-width:1;stroke-dasharray:3 4;opacity:0;transition:opacity .15s}
+.eq-hd{opacity:0;transition:opacity .15s}
+.eq-hd circle:first-child{opacity:.22}
+#eq.hov .eq-hl,#eq.hov .eq-hd{opacity:1}
+.eq-tip{position:absolute;left:0;top:0;z-index:3;pointer-events:none;min-width:150px;padding:10px 12px;border-radius:10px;background:var(--modal);border:1px solid var(--line);box-shadow:0 10px 28px rgba(0,0,0,.45);font-size:12px;line-height:1.5;opacity:0;transition:opacity .15s,transform .14s cubic-bezier(.2,.8,.2,1);will-change:transform}
+#eq.hov .eq-tip{opacity:1}
+.eq-tip .d{color:var(--muted);display:flex;justify-content:space-between;gap:12px}
+.eq-tip .r{display:flex;justify-content:space-between;gap:16px;margin-top:4px}
+.eq-tip .r span:first-child{color:var(--muted)}
+.eq-tip b{font-family:var(--mono);font-weight:600}
+.eq-tip .r.big b{font-size:14px}
+html:not([data-theme=classic]) .eq-tip{backdrop-filter:blur(14px)}
+@media (prefers-reduced-motion:reduce){.eq-tip{transition:opacity .15s}}
 /* modal open / close */
 @keyframes ovIn{from{background:rgba(0,0,0,0)}to{background:rgba(0,0,0,.66)}}
 @keyframes mdIn{from{opacity:0;transform:translateY(14px) scale(.97)}to{opacity:1;transform:none}}
@@ -374,12 +390,12 @@ weekdays:['Sun','Mon','Tue','Wed','Thu','Fri','Sat'],monthFmt:(y,m)=>new Date(Da
 let S={settings:{lang:'zh',unit:'$',account:'all',be:0.1,commission:1,lastBackup:null},accounts:[],tags:[],trades:[]};
 const UI={page:'overview',period:'month',anchor:null,calMonth:null,f:{res:'all',dir:'all',tag:'all',sq:'0',eq:'0'}};
 const t=k=>I18N[S.settings.lang][k]??k;
-Object.assign(I18N.zh,{licTitle:'订阅 Trade Journal',licEarly:'早期版本 · 免费使用',licEarlySub:'正式版推出后开始试用',licTrial:'免费试用',licDaysLeft:'还剩 {n} 天',licTrialEnd:'试用已结束',licUpgrade:'点这里订阅',licPro:'已订阅',plan_monthly:'月付',plan_yearly:'年付',plan_other:'订阅',
+Object.assign(I18N.zh,{eqTrade:'这笔',eqTotal:'累计',licTitle:'订阅 Trade Journal',licEarly:'早期版本 · 免费使用',licEarlySub:'正式版推出后开始试用',licTrial:'免费试用',licDaysLeft:'还剩 {n} 天',licTrialEnd:'试用已结束',licUpgrade:'点这里订阅',licPro:'已订阅',plan_monthly:'月付',plan_yearly:'年付',plan_other:'订阅',
 licStEarly:'现在是<b>早期版本，可以免费使用全部功能</b>。正式版推出后，会先有 30 天免费试用。',licStTrial:'免费试用还剩 <b>{n} 天</b>。试用结束后，你还是可以查看和导出所有记录；订阅后才能继续新增交易。',licStEnd:'<b>试用已结束。</b>你还是可以查看和导出所有记录；订阅后就能继续新增交易。',
 licMonthly:'月付',licYearly:'年付',licPerM:'/ 月',licPerY:'/ 年',licSave:'比月付省下将近 2 个月',licBuy:'订阅',licSoon:'即将推出',licHaveKey:'已经付款了？输入授权码',licKeyHint:'授权码会显示在付款完成的页面，也会寄到你付款时填的 email。找不到的话，可以到 <a href="https://creem.io/portal/login" target="_blank" rel="noopener">Creem 顾客中心</a>查看。',licKeyPh:'粘贴授权码',licActivate:'启用',licActivating:'正在启用…',licOk:'启用成功，谢谢你的支持！',
 licPrivacy:'启用和检查授权码时，只会把授权码和设备名称发送给 Creem。你的交易记录不会上传。',licPlan:'方案',licKey:'授权码',licDevice:'这台设备',licChecked:'上次检查',licRenews:'有效期到',licCheckNow:'立即检查',licChecking:'正在检查…',licStillOk:'授权码有效',licRemove:'从这台设备移除',licRemoveQ:'要从这台设备移除授权码吗？之后可以在其他设备启用，或者再重新输入。',licRemoved:'已从这台设备移除授权码',licManage:'要取消订阅、换卡或找回授权码，请到 <a href="https://creem.io/portal/login" target="_blank" rel="noopener">Creem 顾客中心</a>，用付款时的 email 登录。有问题也可以写信到 tradejournal888@gmail.com。',
 licErrNet:'连不上验证服务器，请检查网络后再试一次',licErrKey:'这个授权码无效，请检查有没有复制完整',licErrLimit:'这个授权码启用的设备数量已经到上限了。可以先在旧设备上移除，再到这里启用',licErrProduct:'这个授权码不是 Trade Journal 的',licErrInactive:'这个授权码已经失效，可能是订阅已经结束了',licLocked:'试用已结束，订阅后就能继续新增交易',licOffline:'有一阵子没有联网检查授权码了，连上网络后会自动恢复'});
-Object.assign(I18N.en,{licTitle:'Subscribe to Trade Journal',licEarly:'Early version · free',licEarlySub:'Trial starts at full launch',licTrial:'Free trial',licDaysLeft:'{n} days left',licTrialEnd:'Trial ended',licUpgrade:'Tap to subscribe',licPro:'Subscribed',plan_monthly:'Monthly',plan_yearly:'Yearly',plan_other:'Subscription',
+Object.assign(I18N.en,{eqTrade:'This trade',eqTotal:'Total',licTitle:'Subscribe to Trade Journal',licEarly:'Early version · free',licEarlySub:'Trial starts at full launch',licTrial:'Free trial',licDaysLeft:'{n} days left',licTrialEnd:'Trial ended',licUpgrade:'Tap to subscribe',licPro:'Subscribed',plan_monthly:'Monthly',plan_yearly:'Yearly',plan_other:'Subscription',
 licStEarly:'This is an <b>early version, and everything is free</b>. When the full version launches, you get a 30-day free trial first.',licStTrial:'<b>{n} days</b> left in your free trial. After the trial you can still view and export all your records; subscribe to keep adding trades.',licStEnd:'<b>Your trial has ended.</b> You can still view and export all your records. Subscribe to keep adding trades.',
 licMonthly:'Monthly',licYearly:'Yearly',licPerM:'/ month',licPerY:'/ year',licSave:'Almost 2 months cheaper than monthly',licBuy:'Subscribe',licSoon:'Coming soon',licHaveKey:'Already paid? Enter your license key',licKeyHint:'Your license key is shown on the page after payment and sent to the email you paid with. Can’t find it? Check the <a href="https://creem.io/portal/login" target="_blank" rel="noopener">Creem customer portal</a>.',licKeyPh:'Paste your license key',licActivate:'Activate',licActivating:'Activating…',licOk:'Activated. Thank you for your support!',
 licPrivacy:'Activating and checking a key only sends the key and a device name to Creem. Your trades are never uploaded.',licPlan:'Plan',licKey:'License key',licDevice:'This device',licChecked:'Last checked',licRenews:'Valid until',licCheckNow:'Check now',licChecking:'Checking…',licStillOk:'License key is valid',licRemove:'Remove from this device',licRemoveQ:'Remove the license key from this device? You can then activate it on another device, or enter it here again.',licRemoved:'License key removed from this device',licManage:'To cancel, change your card or find your license key, go to the <a href="https://creem.io/portal/login" target="_blank" rel="noopener">Creem customer portal</a> and sign in with the email you paid with. Questions? Write to tradejournal888@gmail.com.',
@@ -493,7 +509,7 @@ function streaks(list){
   return{mw,ml,cur:cw?{t:'W',n:cw}:cl?{t:'L',n:cl}:null};
 }
 /* ---------- animation ---------- */
-const APP_VERSION='1.8.3';
+const APP_VERSION='1.8.4';
 const reduceMotion=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
 const NUMF={money:v=>money(v),R:v=>rStr(v),pct:v=>(v*100).toFixed(1)+'%',int:v=>String(Math.round(v))};
 function num(v,f){return `<span class="cnt" data-v="${v}" data-f="${f}">${NUMF[f](v)}</span>`}
@@ -803,8 +819,7 @@ function drawEquity(list,anim=false){
   let g='';for(let k=0;k<=4;k++){const v=mn+(mx-mn)*k/4;g+=`<line x1="${pl}" x2="${W-pr}" y1="${Y(v)}" y2="${Y(v)}" stroke="#1f242b"/><text x="${pl-8}" y="${Y(v)+4}" text-anchor="end">${fmt(v)}</text>`}
   const line=ys.map((v,i)=>`${i?'L':'M'}${X(i).toFixed(1)},${Y(v).toFixed(1)}`).join(' ');
   const z=Y(Math.min(Math.max(0,mn),mx)),last=ys[ys.length-1],col=last>=0?'#3ddc97':'#ef5a5a';
-  const dots=ys.map((v,i)=>{const x=i?pts[i-1]:null;const tip=i?`${x.c.date} ${x.tr.symbol} ${val(x.c.net,x.c.r)} → ${fmt(v)}`:t('startPoint');
-    return `<circle cx="${X(i)}" cy="${Y(v)}" r="3.5" fill="${col}"><title>${esc(tip)}</title></circle>`}).join('');
+  const dots=ys.map((v,i)=>`<circle cx="${X(i)}" cy="${Y(v)}" r="3.5" fill="${col}"/>`).join('');
   const step=Math.max(1,Math.ceil(pts.length/8));
   const labels=pts.map((x,i)=>(i%step===0||i===pts.length-1)?`<text x="${X(i+1)}" y="${H-6}" text-anchor="middle">${x.c.date.slice(5)}</text>`:'').join('');
   box.innerHTML=`<svg width="${W}" height="${H}">
@@ -813,7 +828,29 @@ function drawEquity(list,anim=false){
    <clipPath id="eqclip"><rect id="eqrect" x="0" y="0" width="${anim?0:W}" height="${H}"/></clipPath>
    <g clip-path="url(#eqclip)"><g id="eqg2">
    <path d="${line} L${X(ys.length-1)},${z} L${X(0)},${z} Z" fill="url(#eqg)"/>
-   <path d="${line}" fill="none" stroke="${col}" stroke-width="2.2"/>${dots}</g></g>${labels}</svg>`;
+   <path d="${line}" fill="none" stroke="${col}" stroke-width="2.2"/>${dots}</g></g>${labels}
+   <line class="eq-hl" id="eqHL" x1="0" x2="0" y1="${pt}" y2="${H-pb}"/>
+   <g class="eq-hd" id="eqHD"><circle r="10" fill="${col}"/><circle r="5" fill="${col}" stroke="var(--modal)" stroke-width="2"/></g></svg>
+   <div class="eq-tip" id="eqTip"></div>`;
+  // hover: snap to the nearest point, move a guide line, a dot and a small card
+  const svg=box.querySelector('svg'),hl=box.querySelector('#eqHL'),hd=box.querySelector('#eqHD'),tip=box.querySelector('#eqTip');
+  let cur=-1;
+  const show=i=>{
+    if(i===cur)return;cur=i;const v=ys[i],x=X(i),y=Y(v);
+    hl.setAttribute('x1',x);hl.setAttribute('x2',x);hd.setAttribute('transform',`translate(${x} ${y})`);
+    if(i===0)tip.innerHTML=`<div class="d"><span>${t('startPoint')}</span></div><div class="r big"><span>${t('eqTotal')}</span><b>${fmt(0)}</b></div>`;
+    else{const p=pts[i-1],d=R?p.c.r:p.c.net;
+      tip.innerHTML=`<div class="d"><span>${p.c.date}</span><span>${esc(p.tr.symbol)} · ${t(p.tr.dir)}</span></div>
+        <div class="r"><span>${t('eqTrade')}</span><b class="${cls(d)}">${val(p.c.net,p.c.r)}</b></div>
+        <div class="r big"><span>${t('eqTotal')}</span><b class="${cls(v)}">${fmt(v)}</b></div>`}
+    const tw=tip.offsetWidth,th=tip.offsetHeight;
+    let tx=x+16;if(tx+tw>W-4)tx=x-16-tw;let ty=y-th-14;if(ty<0)ty=Math.min(y+14,H-th);
+    tip.style.transform=`translate(${tx.toFixed(1)}px,${ty.toFixed(1)}px)`};
+  const move=e=>{const r=svg.getBoundingClientRect(),mx=e.clientX-r.left;
+    const n=ys.length-1,i=n?Math.round(Math.min(Math.max((mx-pl)/(W-pl-pr),0),1)*n):0;
+    if(!box.classList.contains('hov')){tip.style.transition='opacity .15s';show(i);void tip.offsetWidth;tip.style.transition='';box.classList.add('hov')}else show(i)};
+  svg.addEventListener('pointermove',move);svg.addEventListener('pointerdown',move);
+  svg.addEventListener('pointerleave',()=>{box.classList.remove('hov');cur=-1});
   if(!anim)return;
   const rect=box.querySelector('#eqrect'),grp=box.querySelector('#eqg2'),base=H-pb,dur=1100,t0=performance.now();
   grp.setAttribute('transform',`translate(0 ${base}) scale(1 0)`);
