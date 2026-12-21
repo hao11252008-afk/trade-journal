@@ -54,6 +54,36 @@ tr.zero-n td{opacity:.45}
 .upd{margin:6px 4px 8px;padding:10px 12px;border-radius:10px;background:rgba(61,220,151,.12);border:1px solid rgba(61,220,151,.5);color:var(--green);cursor:pointer;font-size:13px;animation:fadeIn .4s ease-out}
 .upd small{display:block;color:var(--muted);font-size:11px}
 .ver{color:#4a5260;font-size:11px;padding:4px 12px;cursor:pointer}.ver:hover{color:var(--muted)}
+.plan{display:flex;align-items:center;gap:10px;margin:2px 0 4px;padding:9px 12px;border-radius:10px;border:1px solid var(--line);color:var(--muted);cursor:pointer;font-size:13px;line-height:1.35}
+.plan:hover{background:var(--hover);color:var(--text)}
+.plan svg{width:18px;height:18px;flex:none}
+.plan small{display:block;font-size:11px;color:var(--muted)}
+.plan.warn{border-color:rgba(245,196,81,.5);color:var(--gold);background:rgba(245,196,81,.08)}
+.plan.end{border-color:rgba(61,220,151,.5);color:var(--green);background:var(--green-bg)}
+.plan.pro{border-color:transparent}
+.modal.lic{max-width:560px}
+.lic .btn:disabled{opacity:.5;cursor:default}.lic .num{font-family:var(--mono)}
+.lic .lst{font-size:14px;color:var(--muted);margin:-4px 0 16px}
+.lic .lst b{color:var(--text);font-weight:600}
+.lic .plans{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.lic .pl{border:1px solid var(--line);border-radius:12px;padding:14px 16px;background:var(--card2);display:flex;flex-direction:column;gap:6px}
+.lic .pl .nm{font-size:13px;color:var(--muted)}
+.lic .pl .amt{font-family:var(--mono);font-size:24px;font-weight:600}
+.lic .pl .amt small{font-size:12px;color:var(--muted);font-weight:400;margin-left:4px}
+.lic .pl .sv{font-size:12px;color:var(--green);min-height:18px}
+.lic .pl .btn{margin-top:4px;justify-content:center}
+.lic .keyrow{display:flex;gap:8px;margin-top:8px}
+.lic .keyrow input{flex:1;min-width:0;font-family:var(--mono);background:var(--inset);border:1px solid var(--line);border-radius:8px;padding:8px 10px;outline:none}
+.lic .keyrow input:focus{border-color:#4a5260}
+.lic .sec{margin-top:20px;padding-top:16px;border-top:1px solid var(--line)}
+.lic .sec h3{font-size:14px;margin:0 0 4px}
+.lic .note{font-size:12px;color:var(--muted);margin-top:8px;line-height:1.6}
+.lic .msg{font-size:13px;margin-top:8px;min-height:18px}
+.lic .msg.e{color:var(--red)}.lic .msg.ok{color:var(--green)}
+.lic .kv{display:grid;grid-template-columns:auto 1fr;gap:6px 16px;font-size:13px}
+.lic .kv span:nth-child(odd){color:var(--muted)}
+.lic .acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+@media (max-width:560px){.lic .plans{grid-template-columns:1fr}}
 .toast{position:fixed;left:240px;bottom:24px;z-index:50;background:var(--modal);border:1px solid var(--line);color:var(--text);padding:10px 16px;border-radius:10px;font-size:13px;box-shadow:0 8px 24px rgba(0,0,0,.4);animation:fadeIn .25s ease-out;backdrop-filter:blur(10px)}
 tr.zero-n td:last-child{opacity:1}
 .lown{font-family:inherit;font-size:10px;color:var(--gold);border:1px solid rgba(245,196,81,.4);border-radius:4px;padding:0 5px;margin-left:4px;vertical-align:middle}
@@ -327,6 +357,17 @@ weekdays:['Sun','Mon','Tue','Wed','Thu','Fri','Sat'],monthFmt:(y,m)=>new Date(Da
 let S={settings:{lang:'zh',unit:'$',account:'all',be:0.1,commission:1,lastBackup:null},accounts:[],tags:[],trades:[]};
 const UI={page:'overview',period:'month',anchor:null,calMonth:null,f:{res:'all',dir:'all',tag:'all',sq:'0',eq:'0'}};
 const t=k=>I18N[S.settings.lang][k]??k;
+Object.assign(I18N.zh,{licTitle:'订阅 Trade Journal',licEarly:'早期版本 · 免费使用',licEarlySub:'正式版推出后开始试用',licTrial:'免费试用',licDaysLeft:'还剩 {n} 天',licTrialEnd:'试用已结束',licUpgrade:'点这里订阅',licPro:'已订阅',plan_monthly:'月付',plan_yearly:'年付',plan_other:'订阅',
+licStEarly:'现在是<b>早期版本，可以免费使用全部功能</b>。正式版推出后，会先有 30 天免费试用。',licStTrial:'免费试用还剩 <b>{n} 天</b>。试用结束后，你还是可以查看和导出所有记录；订阅后才能继续新增交易。',licStEnd:'<b>试用已结束。</b>你还是可以查看和导出所有记录；订阅后就能继续新增交易。',
+licMonthly:'月付',licYearly:'年付',licPerM:'/ 月',licPerY:'/ 年',licSave:'比月付省下将近 2 个月',licBuy:'订阅',licSoon:'即将推出',licHaveKey:'已经付款了？输入授权码',licKeyHint:'授权码会寄到你付款时填的 email，也会显示在付款完成的页面。',licKeyPh:'粘贴授权码',licActivate:'启用',licActivating:'正在启用…',licOk:'启用成功，谢谢你的支持！',
+licPrivacy:'启用和检查授权码时，只会把授权码和设备名称发送给 Creem。你的交易记录不会上传。',licPlan:'方案',licKey:'授权码',licDevice:'这台设备',licChecked:'上次检查',licRenews:'有效期到',licCheckNow:'立即检查',licChecking:'正在检查…',licStillOk:'授权码有效',licRemove:'从这台设备移除',licRemoveQ:'要从这台设备移除授权码吗？之后可以在其他设备启用，或者再重新输入。',licRemoved:'已从这台设备移除授权码',licManage:'要取消或管理订阅，可以用付款收据 email 里的链接，或者写信到 tradejournal888@gmail.com。',
+licErrNet:'连不上验证服务器，请检查网络后再试一次',licErrKey:'这个授权码无效，请检查有没有复制完整',licErrLimit:'这个授权码启用的设备数量已经到上限了。可以先在旧设备上移除，再到这里启用',licErrProduct:'这个授权码不是 Trade Journal 的',licErrInactive:'这个授权码已经失效，可能是订阅已经结束了',licLocked:'试用已结束，订阅后就能继续新增交易',licOffline:'有一阵子没有联网检查授权码了，连上网络后会自动恢复'});
+Object.assign(I18N.en,{licTitle:'Subscribe to Trade Journal',licEarly:'Early version · free',licEarlySub:'Trial starts at full launch',licTrial:'Free trial',licDaysLeft:'{n} days left',licTrialEnd:'Trial ended',licUpgrade:'Tap to subscribe',licPro:'Subscribed',plan_monthly:'Monthly',plan_yearly:'Yearly',plan_other:'Subscription',
+licStEarly:'This is an <b>early version, and everything is free</b>. When the full version launches, you get a 30-day free trial first.',licStTrial:'<b>{n} days</b> left in your free trial. After the trial you can still view and export all your records; subscribe to keep adding trades.',licStEnd:'<b>Your trial has ended.</b> You can still view and export all your records. Subscribe to keep adding trades.',
+licMonthly:'Monthly',licYearly:'Yearly',licPerM:'/ month',licPerY:'/ year',licSave:'Almost 2 months cheaper than monthly',licBuy:'Subscribe',licSoon:'Coming soon',licHaveKey:'Already paid? Enter your license key',licKeyHint:'Your license key is sent to the email you paid with and shown on the page after payment.',licKeyPh:'Paste your license key',licActivate:'Activate',licActivating:'Activating…',licOk:'Activated. Thank you for your support!',
+licPrivacy:'Activating and checking a key only sends the key and a device name to Creem. Your trades are never uploaded.',licPlan:'Plan',licKey:'License key',licDevice:'This device',licChecked:'Last checked',licRenews:'Valid until',licCheckNow:'Check now',licChecking:'Checking…',licStillOk:'License key is valid',licRemove:'Remove from this device',licRemoveQ:'Remove the license key from this device? You can then activate it on another device, or enter it here again.',licRemoved:'License key removed from this device',licManage:'To cancel or manage your subscription, use the link in your payment receipt email, or write to tradejournal888@gmail.com.',
+licErrNet:'Couldn’t reach the license server. Check your connection and try again',licErrKey:'This license key isn’t valid. Check that you copied all of it',licErrLimit:'This key is already active on the maximum number of devices. Remove it from an old device first, then activate it here',licErrProduct:'This license key isn’t for Trade Journal',licErrInactive:'This license key is no longer active. The subscription may have ended',licLocked:'Your trial has ended. Subscribe to keep adding trades',licOffline:'Your license hasn’t been checked online for a while. It will come back once you’re connected'});
+
 const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,8);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 /* ---------- storage ---------- */
@@ -435,7 +476,7 @@ function streaks(list){
   return{mw,ml,cur:cw?{t:'W',n:cw}:cl?{t:'L',n:cl}:null};
 }
 /* ---------- animation ---------- */
-const APP_VERSION='1.7.0';
+const APP_VERSION='1.8.0';
 const reduceMotion=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
 const NUMF={money:v=>money(v),R:v=>rStr(v),pct:v=>(v*100).toFixed(1)+'%',int:v=>String(Math.round(v))};
 function num(v,f){return `<span class="cnt" data-v="${v}" data-f="${f}">${NUMF[f](v)}</span>`}
@@ -499,7 +540,7 @@ function renderTop(){
   document.getElementById('acctSel').onchange=e=>{S.settings.account=e.target.value;save();render({anim:true})};
   document.querySelectorAll('#unitSeg button').forEach(b=>b.onclick=()=>{S.settings.unit=b.dataset.u;save();render()});
   document.querySelectorAll('#langSeg button').forEach(b=>b.onclick=()=>{S.settings.lang=b.dataset.l;document.documentElement.lang=b.dataset.l==='zh'?'zh':'en';save();render()});
-  document.getElementById('newBtn').onclick=()=>S.accounts.length?openTradeForm():openAccountForm();
+  document.getElementById('newBtn').onclick=()=>!S.accounts.length?openAccountForm():licCanAdd()?openTradeForm():(toast(t('licLocked')),openLicense());
 }
 const ICONS={
  custom:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3a9 9 0 1 0 0 18c1.1 0 1.6-.9 1.2-1.8-.5-1.1.2-2.2 1.4-2.2H17a4 4 0 0 0 4-4c0-5-4-10-9-10z"/><circle cx="7.5" cy="11" r="1.2"/><circle cx="10.5" cy="7" r="1.2"/><circle cx="15.5" cy="7.5" r="1.2"/></svg>',
@@ -518,12 +559,14 @@ function renderSide(){
    ${nav('overview',t('overview'))}${nav('history',t('historyNav'))}${nav('perf',t('perf'))}${nav('analysis',t('analysis'))}
    <div style="flex:1"></div>
    ${UI.newVer?`<div class="upd" id="sideUpd">🔄 ${t('newVersion')}<small>${t('clickUpdate')} · v${esc(UI.newVer)}</small></div>`:''}
+   ${planSide()}
    ${nav('custom',t('customize'))}
    <div class="nav" id="sideSet">${ICONS.settings}<span>${t('settings')}</span></div>
    <div class="nav" id="sideBk">${ICONS.backup}<span>${t('exportB')}<small class="muted" style="display:block;font-size:11px">${t('lastBackup')}: ${lb?new Date(lb).toLocaleDateString():t('never')}</small></span></div>
    <div class="ver" id="sideVer" title="${t('checkUpd')}">${t('version')} ${APP_VERSION} · ${t('checkUpd')}</div>`;
   document.querySelectorAll('#side [data-page]').forEach(n=>n.onclick=()=>{UI.page=n.dataset.page;window.scrollTo(0,0);render({anim:true})});
   document.getElementById('sideSet').onclick=openSettings;
+  document.getElementById('sidePlan').onclick=openLicense;
   const su=document.getElementById('sideUpd');if(su)su.onclick=()=>location.reload();
   document.getElementById('sideVer').onclick=()=>checkUpdate(true);
   document.getElementById('sideBk').onclick=exportBackup;
@@ -821,6 +864,7 @@ function openDetail(id){
 }
 /* ---------- trade form ---------- */
 function openTradeForm(existing){
+  if(!existing&&!licCanAdd()){toast(t('licLocked'));openLicense();return}
   const acc0=existing?.accountId||(S.settings.account!=='all'?S.settings.account:S.accounts[0].id);
   const now=Date.now();
   const d=existing?JSON.parse(JSON.stringify(existing)):{id:uid(),accountId:acc0,symbol:'MNQ',dir:'long',entry:'',exit:'',qty:1,commission:S.settings.commission,entryTime:now,exitTime:now,setupQ:0,execQ:0,tags:[],notes:'',images:[]};
@@ -1270,6 +1314,113 @@ function customPage(){
       <div class="tprev tp-${th.id}">${th.art?themeArt(th.id):''}</div>
       <div class="tname">${cur===th.id?'✓ ':''}${t('theme_'+th.id)}</div><div class="tdesc">${t('themeDesc_'+th.id)}</div></div>`).join('')}</div></div>`;
 }
+/* ---------- subscription / license (Creem) ---------- */
+// Kept apart from S so backups never carry a license key and importing a backup never resets the trial.
+const LIC_CFG={
+  launch:null,                       // 'YYYY-MM-DD' when the paid version starts; null = early version, all free
+  trialDays:30,
+  api:'https://test-api.creem.io',   // test mode; switch to https://api.creem.io at launch
+  products:{prod_3UiLqPKdz1kNrjYD3EvgP6:'monthly',prod_t0yK8MKPogpWxtQNw3GCT:'yearly'},
+  checkout:{monthly:'',yearly:''},   // Creem checkout links
+  recheckDays:3,                     // re-validate online this often
+  graceDays:14                       // keep working offline this long after the last good check
+};
+const DAY=864e5;
+let LIC={firstSeen:null,key:null,instanceId:null,status:null,plan:null,expiresAt:null,checkedAt:null};
+async function licLoad(){try{const v=await DB.get('kv','lic');if(v)LIC=Object.assign(LIC,v)}catch(e){}
+  if(!LIC.firstSeen){LIC.firstSeen=Date.now();await licSave()}}
+async function licSave(){try{await DB.put('kv','lic',LIC)}catch(e){}}
+function licLaunch(){let v=LIC_CFG.launch;try{v=localStorage.getItem('tj_lic_launch')||v}catch(e){}return v?new Date(v+'T00:00:00').getTime():null}
+function licState(){
+  const now=Date.now();
+  if(LIC.key&&LIC.status==='active'){
+    const fresh=LIC.checkedAt&&now-LIC.checkedAt<LIC_CFG.graceDays*DAY;
+    return {mode:fresh?'pro':'stale',plan:LIC.plan}}
+  const L=licLaunch();if(!L)return {mode:'early'};
+  const start=Math.max(L,LIC.firstSeen||now),left=Math.ceil((start+LIC_CFG.trialDays*DAY-now)/DAY);
+  return left>0?{mode:'trial',left}:{mode:'end'}
+}
+const licCanAdd=()=>{const m=licState().mode;return m==='early'||m==='trial'||m==='pro'};
+function licDevice(){const u=navigator.userAgent;
+  const os=/iPhone|iPad|iPod/.test(u)?'iOS':/Android/.test(u)?'Android':/Windows/.test(u)?'Windows':/Mac/.test(u)?'Mac':/Linux/.test(u)?'Linux':'Device';
+  const br=/Edg\//.test(u)?'Edge':/Chrome\//.test(u)?'Chrome':/Firefox\//.test(u)?'Firefox':/Safari\//.test(u)?'Safari':'Browser';
+  return 'Trade Journal · '+os+' · '+br}
+async function licCall(path,body){
+  let r;try{r=await fetch(LIC_CFG.api+'/v1/client/licenses/'+path,{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(body)})}
+  catch(e){const err=new Error('net');err.kind='net';throw err}
+  let j=null;try{j=await r.json()}catch(e){}
+  if(!r.ok){const m=[].concat(j?.message||j?.error||'').join(' ');const err=new Error(m||('HTTP '+r.status));
+    err.kind=r.status>=500||r.status===429?'net':/limit|maximum/i.test(m)?'limit':'key';err.status=r.status;throw err}
+  return j}
+function licApply(j){
+  const plan=LIC_CFG.products[j.product_id];
+  if(!plan){const e=new Error('product');e.kind='product';throw e}
+  LIC.status=j.status;LIC.plan=plan;LIC.expiresAt=j.expires_at?Date.parse(j.expires_at):null;LIC.checkedAt=Date.now();
+  if(j.instance?.id)LIC.instanceId=j.instance.id}
+async function licActivate(key){
+  key=key.trim();if(!key){const e=new Error('key');e.kind='key';throw e}
+  const j=await licCall('activate',{key,instance_name:licDevice()});
+  const prev={...LIC};LIC.key=key;
+  try{licApply(j)}catch(e){LIC=prev;throw e}
+  if(LIC.status!=='active'){const st=LIC.status;LIC=prev;const e=new Error(st);e.kind='inactive';throw e}
+  await licSave()}
+async function licValidate(){
+  if(!LIC.key)return;
+  try{const j=await licCall('validate',{key:LIC.key,instance_id:LIC.instanceId||undefined});licApply(j)}
+  catch(e){if(e.kind==='net')throw e;LIC.status='invalid';LIC.checkedAt=Date.now()}
+  await licSave()}
+async function licRemove(){
+  if(LIC.key&&LIC.instanceId){try{await licCall('deactivate',{key:LIC.key,instance_id:LIC.instanceId})}catch(e){}}
+  Object.assign(LIC,{key:null,instanceId:null,status:null,plan:null,expiresAt:null,checkedAt:null});await licSave()}
+async function licAutoCheck(){
+  if(!LIC.key||(LIC.checkedAt&&Date.now()-LIC.checkedAt<LIC_CFG.recheckDays*DAY))return;
+  const before=licState().mode;try{await licValidate()}catch(e){}
+  if(licState().mode!==before)render()}
+const PLAN_ICON='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6L12 16.4 6.7 19.4l1.2-6L3.4 9.3l6-.7z"/></svg>';
+function planSide(){
+  const st=licState();let cls='',main,sub;
+  if(st.mode==='pro'){cls='pro';main='✓ '+t('licPro');sub=t('plan_'+(st.plan||'other'))}
+  else if(st.mode==='stale'){cls='warn';main=t('licPro');sub=t('licOffline')}
+  else if(st.mode==='early'){main=t('licEarly');sub=t('licEarlySub')}
+  else if(st.mode==='trial'){cls=st.left<=7?'warn':'';main=t('licTrial');sub=t('licDaysLeft').replace('{n}',st.left)}
+  else{cls='end';main=t('licTrialEnd');sub=t('licUpgrade')}
+  return `<div class="plan ${cls}" id="sidePlan">${PLAN_ICON}<span>${main}<small>${esc(sub)}</small></span></div>`}
+let licOv=null;
+function openLicense(){licOv=openModal(`<h2>${t('licTitle')}<button class="btn x">✕</button></h2><div id="licBody"></div>`,'lic');licRender()}
+function licRender(msg,ok){
+  if(!licOv||!document.body.contains(licOv))return;
+  const b=licOv.querySelector('#licBody'),st=licState(),fmt=ts=>ts?new Date(ts).toLocaleDateString():'—';
+  const status=st.mode==='early'?t('licStEarly'):st.mode==='trial'?t('licStTrial').replace('{n}',st.left):st.mode==='end'?t('licStEnd'):st.mode==='stale'?esc(t('licOffline')):'';
+  const buy=(k,price,per,save)=>{const url=LIC_CFG.checkout[k];
+    return `<div class="pl"><div class="nm">${t(k==='monthly'?'licMonthly':'licYearly')}</div><div class="amt">${price}<small>${t(per)}</small></div><div class="sv">${save?t('licSave'):''}</div>
+    ${url?`<a class="btn ${k==='yearly'?'':'primary'}" href="${esc(url)}" target="_blank" rel="noopener">${t('licBuy')}</a>`:`<button class="btn" disabled>${t('licSoon')}</button>`}</div>`};
+  const m=msg?`<div class="msg ${ok?'ok':'e'}">${esc(msg)}</div>`:'<div class="msg"></div>';
+  if(LIC.key&&(st.mode==='pro'||st.mode==='stale')){
+    b.innerHTML=`${status?`<p class="lst">${status}</p>`:''}<div class="kv">
+      <span>${t('licPlan')}</span><span>${t('plan_'+(LIC.plan||'other'))}</span>
+      <span>${t('licKey')}</span><span class="num">••••${esc(LIC.key.slice(-4))}</span>
+      <span>${t('licDevice')}</span><span>${esc(licDevice().replace('Trade Journal · ',''))}</span>
+      ${LIC.expiresAt?`<span>${t('licRenews')}</span><span>${fmt(LIC.expiresAt)}</span>`:''}
+      <span>${t('licChecked')}</span><span>${fmt(LIC.checkedAt)}</span></div>
+      <div class="acts"><button class="btn" id="licChk">${t('licCheckNow')}</button><button class="btn" id="licRm">${t('licRemove')}</button></div>${m}
+      <p class="note">${t('licManage')}</p><p class="note">${t('licPrivacy')}</p>`;
+    b.querySelector('#licChk').onclick=async e=>{e.target.disabled=true;e.target.textContent=t('licChecking');
+      try{await licValidate();const s2=licState().mode;render();licRender(s2==='pro'?t('licStillOk'):t('licErrInactive'),s2==='pro')}
+      catch(err){licRender(t('licErrNet'))}};
+    b.querySelector('#licRm').onclick=async()=>{if(!confirm(t('licRemoveQ')))return;await licRemove();render();licRender(t('licRemoved'),true)};
+    return}
+  b.innerHTML=`<p class="lst">${status}</p>
+    <div class="plans">${buy('monthly','$2.99','licPerM',false)}${buy('yearly','$29.99','licPerY',true)}</div>
+    <div class="sec"><h3>${t('licHaveKey')}</h3><p class="note" style="margin-top:0">${t('licKeyHint')}</p>
+      <div class="keyrow"><input id="licKey" placeholder="${t('licKeyPh')}" autocomplete="off" spellcheck="false"><button class="btn primary" id="licGo">${t('licActivate')}</button></div>${m}
+      <p class="note">${t('licPrivacy')}</p></div>`;
+  const inp=b.querySelector('#licKey'),go=b.querySelector('#licGo');
+  const run=async()=>{go.disabled=true;go.textContent=t('licActivating');
+    try{await licActivate(inp.value);render();licRender(t('licOk'),true)}
+    catch(e){const k={net:'licErrNet',limit:'licErrLimit',product:'licErrProduct',inactive:'licErrInactive'}[e.kind]||'licErrKey';
+      const v=inp.value;licRender(t(k));const i2=licOv.querySelector('#licKey');if(i2){i2.value=v;i2.focus()}}};
+  go.onclick=run;inp.onkeydown=e=>{if(e.key==='Enter')run()};
+}
 /* ---------- update check ---------- */
 const verNum=v=>String(v).split('.').map(n=>+n||0).reduce((a,n)=>a*1000+n,0);
 function toast(msg){const d=document.createElement('div');d.className='toast';d.textContent=msg;document.body.appendChild(d);setTimeout(()=>d.remove(),2600)}
@@ -1285,6 +1436,7 @@ if('serviceWorker' in navigator&&location.protocol.startsWith('http'))navigator.
 (async()=>{
   try{await DB.open();const st=await DB.get('kv','state');if(st)S=Object.assign(S,st,{settings:Object.assign(S.settings,st.settings)})}
   catch(e){alert('Storage unavailable: '+e.message)}
+  await licLoad();
   ensureTags();
   migrate();
   applyTheme();
@@ -1293,7 +1445,8 @@ if('serviceWorker' in navigator&&location.protocol.startsWith('http'))navigator.
   render({anim:true});
   if(!S.accounts.length)openAccountForm();
   setTimeout(checkUpdate,3000);setInterval(checkUpdate,120000);
-  document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')checkUpdate()});
+  setTimeout(licAutoCheck,4000);
+  document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'){checkUpdate();licAutoCheck()}});
   let rt;window.addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(()=>drawEquity(inPeriod(enriched())),150)});
 })();
 </script>
