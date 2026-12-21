@@ -543,7 +543,7 @@ cumPnl:'Cumulative P&L',newTradeTitle:'New trade',editTradeTitle:'Edit trade',tr
 weekdays:['Sun','Mon','Tue','Wed','Thu','Fri','Sat'],monthFmt:(y,m)=>new Date(Date.UTC(y,m-1,1)).toLocaleString('en-US',{month:'short',year:'numeric',timeZone:'UTC'}),startPoint:'Start'}
 };
 /* ---------- state ---------- */
-let S={settings:{lang:'zh',unit:'$',account:'all',be:0.1,commission:0,comm:{fut:0,fx:0,cr:0},lastBackup:null},accounts:[],tags:[],trades:[],symbols:[]};
+let S={settings:{lang:'zh',unit:'$',account:'all',be:0.1,commission:0,lastBackup:null},accounts:[],tags:[],trades:[],symbols:[]};
 const UI={page:'overview',period:'month',anchor:null,calMonth:null,f:{res:'all',dir:'all',tag:'all',sq:'0',eq:'0'}};
 const t=k=>I18N[S.settings.lang][k]??k;
 Object.assign(I18N.zh,{cat_fut:'期货',cat_fx:'外汇',cat_cr:'加密货币',cat_cr_s:'加密',pipUnit:'点',qty_fut:'手数',qty_fx:'手数（lot）',qty_cr:'数量（币）',commAuto_cr:'按设置的 % 自动算，可以改',newSym:'＋ 自定义品种…',symTitle:'新增自定义品种',symName:'名称',symCat:'类别',symPv:'价格变动 1.0，每手赚/亏多少 ($)',symPvHint:'例如 MNQ 是 2、ES 是 50、外汇标准手是 100000。不确定的话可以问你的券商。',symCrHint:'加密货币按币的数量算盈亏，不用填这一栏。',symNamePh:'例如：GBPJPY、6A、PEPE',symErr:'请填写名称和每点金额',symDup:'这个名称已经有了',customSyms:'自定义品种',noCustomSyms:'还没有自定义品种',addSym:'+ 新增品种',commFut:'期货手续费（每手，来回 $）',commFx:'外汇手续费（每手，来回 $）',commCr:'加密货币手续费（每边 %）',tipCommCr:'交易所每次买或卖收的百分比，例如 0.05。开仓和平仓各算一次：手续费 = % × (进场价 + 出场价) × 数量。',tipR:'你每笔交易愿意亏的钱（你的风险）。App 用它把盈亏换算成 R：+2R 就是赚了两倍风险。默认是起始资金的 1%，可以改。',rHint:'每笔愿意亏的钱，默认是起始资金的 1%',accPh:'例如：50K 模拟账户',commFirst:'每手手续费（来回，$）',commFirstHint:'开仓加平仓一共多少，不确定可以先填 0，之后在设置里改',tipBE:'盈亏在这个范围以内的交易算「保本」，不算赢也不算输。例如 0.1 = 盈亏在 ±0.1R 以内。',tipComm:'每一手开仓加平仓一共的手续费。新交易会按手数自动算，每笔交易也可以自己改。',tipSetup:'这个机会本身好不好：有没有符合你的交易计划和进场条件。跟最后赚或亏无关。',tipExec:'你执行得好不好：进场、止损、止盈有没有照计划走。跟最后赚或亏无关。',tipExp:'平均每笔赚几 R。正数代表长期下来是赚钱的，负数代表长期是亏钱的。',tipPF:'总盈利 ÷ 总亏损。大于 1 代表赚的比亏的多，越大越好。',more:'更多',emTitle:'开始记录你的第一笔交易',emS1:'填进场价、出场价和手数，盈亏会自动算好',emS2:'给这笔单子和你的执行打分，加上标签和复盘',emS3:'胜率、成长曲线和日历会跟着自动更新',emSub:'记录之后，这里会变成你的成长曲线',emImport:'以前有备份？在设置里导入',bkTitle:'你有 {n} 笔交易还没备份',bkBody:'资料只存在这个浏览器里，清掉浏览器资料或换手机就会消失。导出一份备份放在安全的地方。',bkLater:'稍后',ptsUnit:'点',licProMain:'订阅会员',licProSub:'{plan} · 谢谢你的支持',thxTitle:'谢谢你的支持 🧡',thxP1:'你的订阅，让 Trade Journal 可以继续变好。',thxP2:'祝你每一笔都照计划走。',thxGo:'开始使用',licSince:'谢谢你从 {d} 开始支持 Trade Journal 🧡',secTrade:'交易',secTime:'时间',secReview:'复盘',optional:'可以之后再补',commAuto:'按每口自动算，可以改',timeHint:'填本地时间，打满两位会自动跳到下一格。出场早于进场会算成第二天；交易日按纽约时间下午 5 点换日。',notesPh:'为什么进这笔？看到了什么？哪里做得好、哪里要改进？',tgModel:'策略',tgPlan:'纪律',tgMood:'情绪',newTag:'+ 新标签，回车添加',fillHint:'填好进场价和出场价，这里会自动算出盈亏',eqTrade:'这笔',eqTotal:'累计',licTitle:'订阅 Trade Journal',licEarly:'早期版本 · 免费使用',licEarlySub:'正式版推出后开始试用',licTrial:'免费试用',licDaysLeft:'还剩 {n} 天',licTrialEnd:'试用已结束',licUpgrade:'点这里订阅',licPro:'已订阅',plan_monthly:'月付',plan_yearly:'年付',plan_other:'订阅',
@@ -666,7 +666,7 @@ function streaks(list){
   return{mw,ml,cur:cw?{t:'W',n:cw}:cl?{t:'L',n:cl}:null};
 }
 /* ---------- animation ---------- */
-const APP_VERSION='1.11.0';
+const APP_VERSION='1.11.1';
 const reduceMotion=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
 const NUMF={money:v=>money(v),R:v=>rStr(v),pct:v=>(v*100).toFixed(1)+'%',int:v=>String(Math.round(v))};
 function num(v,f){return `<span class="cnt" data-v="${v}" data-f="${f}">${NUMF[f](v)}</span>`}
@@ -1323,7 +1323,7 @@ async function importBackup(file){
     S=data.state;ensureTags();migrate();applyTheme();await save();alert(t('importOk'));refreshSettings();render();
   }catch(e){alert('Import failed: '+e.message)}
 }
-function migrate(){if(!S.settings.comm)S.settings.comm={fut:+S.settings.commission||0,fx:0,cr:0};if(!S.symbols)S.symbols=[];S.trades.forEach(tr=>{if(tr.setupQ===undefined){tr.setupQ=tr.rating||0;tr.execQ=tr.execQ||0;delete tr.rating}})}
+function migrate(){if(!S.settings.comm)S.settings.comm={fut:+S.settings.commission||0,fx:0,cr:0};if(!S.settings.commMig){if(!(S.settings.comm.fut>0)&&S.settings.commission>0)S.settings.comm.fut=+S.settings.commission;S.settings.commMig=1}if(!S.symbols)S.symbols=[];S.trades.forEach(tr=>{if(tr.setupQ===undefined){tr.setupQ=tr.rating||0;tr.execQ=tr.execQ||0;delete tr.rating}})}
 function ensureTags(){BUILTIN_TAGS.forEach(([k,zh])=>{if(!S.tags.some(x=>x.builtin===k))S.tags.push({id:'b_'+k,name:zh,builtin:k})})}
 /* ---------- themes ---------- */
 function rng(seed){return()=>{seed|=0;seed=seed+0x6D2B79F5|0;let t=Math.imul(seed^seed>>>15,1|seed);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
