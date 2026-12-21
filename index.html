@@ -46,7 +46,9 @@ tr.trow{cursor:pointer}tr.trow:hover td{background:var(--hover)}
 tr.zero-n td{opacity:.45}
 .qrow{display:flex;align-items:center;gap:6px;font-size:11px;color:var(--muted);line-height:1.6}
 .qrow span:first-child{min-width:4.5em}
-.qgrid{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.qgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px}
+.qgrid th,.qgrid td{white-space:nowrap}
+@media (max-width:1360px){.qgrid{grid-template-columns:minmax(0,1fr)}}
 .qmat{table-layout:fixed}.qmat th{text-transform:none;letter-spacing:0;font-size:12px}
 .qcell{border:1px solid var(--line);border-radius:8px;text-align:center;padding:14px}
 .qcell.w{background:var(--green-bg)}.qcell.l{background:var(--red-bg)}
@@ -56,6 +58,27 @@ tr.zero-n td{opacity:.45}
 .ver{color:#4a5260;font-size:11px;padding:4px 12px;cursor:pointer}.ver:hover{color:var(--muted)}
 .plan{display:flex;align-items:center;gap:10px;margin:2px 0 4px;padding:9px 12px;border-radius:10px;border:1px solid var(--line);color:var(--muted);cursor:pointer;font-size:13px;line-height:1.35}
 .plan:hover{background:var(--hover);color:var(--text)}
+.side #sideMore{display:none}
+.mdot{position:absolute;top:4px;right:calc(50% - 16px);width:7px;height:7px;border-radius:50%;background:var(--gold)}
+.ib{display:inline-flex;align-items:center;justify-content:center;width:15px;height:15px;border-radius:50%;border:1px solid var(--line);color:var(--muted);font:600 10px/1 Georgia,serif;font-style:italic;margin-left:5px;cursor:help;vertical-align:1px;text-transform:none;letter-spacing:0;flex:none;transition:color .12s,border-color .12s}
+.ib:hover,.ib:focus-visible,.ib.on{color:var(--text);border-color:var(--accent);outline:none}
+#tipBox{position:fixed;z-index:70;max-width:270px;padding:10px 12px;border-radius:10px;background:var(--modal);border:1px solid var(--line);box-shadow:0 10px 28px rgba(0,0,0,.45);font-size:12.5px;line-height:1.55;color:var(--text);pointer-events:none;opacity:0;transform:translateY(-3px);transition:opacity .14s,transform .14s;font-weight:400;text-transform:none;letter-spacing:0}
+#tipBox.on{opacity:1;transform:none}
+.fhint{display:block;font-size:11px;color:var(--muted);margin-top:5px;line-height:1.4}
+.empty0{text-align:center;padding:44px 24px 36px}
+.empty0 .em-ic{width:56px;height:56px;margin:0 auto 14px;border-radius:16px;display:flex;align-items:center;justify-content:center;background:color-mix(in srgb,var(--accent) 14%,transparent);color:var(--accent)}
+.empty0 .em-ic svg{width:28px;height:28px}
+.empty0 h2{margin:0 0 18px;font-size:20px}
+.empty0 ol{list-style:none;padding:0;margin:0 auto 24px;max-width:440px;text-align:left;display:grid;gap:10px;counter-reset:em}
+.empty0 li{display:flex;gap:12px;align-items:flex-start;color:var(--muted);font-size:13.5px;line-height:1.5;counter-increment:em}
+.empty0 li::before{content:counter(em);flex:none;width:22px;height:22px;border-radius:50%;border:1px solid var(--line);display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;color:var(--text)}
+.empty0 .btn.primary{padding:11px 26px;font-size:15px}
+.empty0 .emimp{display:block;margin-top:14px;font-size:12px;color:var(--muted)}
+.banner.bk{color:var(--text);flex-wrap:wrap;margin-bottom:14px}
+.banner.bk>div{flex:1 1 260px;min-width:0}
+.banner.bk small{display:block;color:var(--muted);font-size:12px;margin-top:2px;line-height:1.45}
+.morelist{display:flex;flex-direction:column;gap:4px}
+.modal.more{max-width:440px}
 .plan svg{width:18px;height:18px;flex:none}
 .plan small{display:block;font-size:11px;color:var(--muted)}
 .plan.warn{border-color:rgba(245,196,81,.5);color:var(--gold);background:rgba(245,196,81,.08)}
@@ -118,7 +141,7 @@ tr.zero-n td:last-child{opacity:1}
 .rbar{height:8px;background:var(--track);border-radius:4px;overflow:hidden}
 .rbar div{height:100%;border-radius:4px}.rbar .p{background:var(--green)}.rbar .n{background:var(--red)}
 .brand small{display:block;font-weight:400;letter-spacing:0;color:var(--muted);font-size:12px}
-main{max-width:1400px;margin:0 auto;padding:20px 24px 60px;display:grid;gap:16px}
+main{max-width:1400px;margin:0 auto;padding:20px 24px 60px;display:grid;grid-template-columns:minmax(0,1fr);gap:16px}
 .card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px}
 .card h3{margin:0 0 12px;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:700}
 .btn{background:var(--card2);border:1px solid var(--line);border-radius:8px;padding:7px 12px;cursor:pointer}
@@ -155,6 +178,7 @@ select.btn{padding-right:28px}
 .cal .dn{font-weight:700}
 .cal .pv{font-family:var(--mono);font-weight:700;font-size:15px}
 .cal .wr{font-family:var(--mono);font-size:11px;opacity:.85}
+.cal .pv .cvv{display:none}
 .cal .wk{background:var(--card2)}
 /* table */
 table{width:100%;border-collapse:collapse}
@@ -361,13 +385,28 @@ html:not([data-theme=classic]) .eq-tip{backdrop-filter:blur(14px)}
 svg text{fill:var(--muted);font-size:11px;font-family:var(--mono)}
 @media (max-width:760px){
   .top,main{padding-left:16px;padding-right:16px}
-  .layout{flex-direction:column}.side{width:auto;height:auto;position:static;flex-direction:row;flex-wrap:wrap;align-items:center}
-  .side .brand{border:0;padding:4px 10px;margin:0}.side>div[style]{display:none}.fsum{margin-left:0}
-  .cal{grid-template-columns:repeat(7,1fr)}.cal .wk,.cal .wkh{display:none}
+  .layout{flex-direction:column}
+  .side{position:fixed;top:auto;bottom:0;left:0;right:0;width:auto;height:auto;z-index:15;flex-direction:row;align-items:stretch;gap:0;padding:4px 4px calc(4px + env(safe-area-inset-bottom));border-right:0;border-top:1px solid var(--line)}
+  .side>.brand,.side>div[style],.side .plan,.side #sideSet,.side #sideBk,.side .ver,.side .nav[data-page=custom]{display:none}
+  .side .nav,.side #sideMore{flex:1;flex-direction:column;gap:3px;padding:7px 2px 5px;font-size:10.5px;justify-content:center;text-align:center;min-width:0;position:relative;display:flex}
+  .side .nav span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+  .side .nav.on{box-shadow:none;background:none;color:var(--accent)}
+  .side .nav svg{width:21px;height:21px}
+  .side .upd{position:fixed;left:12px;right:12px;bottom:calc(68px + env(safe-area-inset-bottom));margin:0;z-index:16;background:var(--modal)}
+  main{padding-bottom:96px}
+  .toast{left:16px;right:16px;bottom:calc(76px + env(safe-area-inset-bottom));text-align:center}
+  .top{padding:10px 16px;gap:8px}
+  .page-title{flex:1 0 50%}
+  #newBtn{order:1}#acctSel{order:2;flex:1 1 140px;min-width:0}#unitSeg{order:3}#langSeg{order:4}
+  .perbar .seg{flex:1 1 100%}.perbar .seg button{flex:1}.perbar .label{flex:1;min-width:0}
+  .empty0{padding:32px 18px 28px}
+  .fsum{margin-left:0}
+  .cal{grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}.cal .wk,.cal .wkh{display:none}
+  .cal .cell{min-height:54px;padding:5px 1px;border-radius:7px}.cal .hd{letter-spacing:0;font-size:10px}.cal .pv{font-size:11.5px}.cal .pv .fv,.cal .wr{display:none}.cal .pv .cvv{display:inline}
   .grid,.kv{grid-template-columns:repeat(2,1fr)}.grid .span4{grid-column:span 2}
   .hide-sm{display:none}
   .stats{grid-template-columns:repeat(2,1fr)}
-  .qgrid{grid-template-columns:1fr}
+  .qgrid{grid-template-columns:minmax(0,1fr)}
   .pgrid{grid-template-columns:repeat(2,1fr)}
 }
 
@@ -457,8 +496,8 @@ html:not([data-theme=classic]) .nav.on{box-shadow:inset 3px 0 0 var(--accent)}
 const SYMBOLS={MNQ:2,NQ:20,MES:5,ES:50,MYM:0.5,YM:5,M2K:5,RTY:50,MGC:10,GC:100,MCL:100,CL:1000};
 const BUILTIN_TAGS=[['on_plan','按计划','On plan'],['off_plan','偏离计划','Off plan'],['focused','专注','Focused'],['calm','冷静','Calm'],['confident','自信','Confident'],['fomo','FOMO','FOMO'],['greedy','贪婪','Greedy'],['revenge','报复','Revenge']];
 const I18N={
-zh:{appSub:'交易日志',checkUpd:'检查更新',checking:'正在检查更新…',upToDate:'已是最新版本',checkFail:'检查失败，请确认网络',customize:'自定义面板',themeStyle:'主题风格',theme_classic:'经典暗色',theme_xmas:'圣诞夜',theme_sunset:'日落',themeDesc_classic:'干净的深色界面，专注看数据',themeDesc_xmas:'雪夜、圣诞树和雪人，还会下雪',themeDesc_sunset:'夕阳落进波光粼粼的海面，飞鸟和金色光点',theme_pixel:'像素农庄',themeDesc_pixel:'黄昏的像素农庄：稻草人、水井、屋顶的小猫和萤火虫',theme_pixelfall:'像素瀑布',themeDesc_pixelfall:'月光下的像素山谷：瀑布、极光和发光蘑菇',theme_rain:'山林雨天',themeDesc_rain:'雾气飘过山林，雨落在湖面，湖边亮着灯的小木屋',setupQ:'单子品质',execQ:'执行品质',quality:'品质',avgQuality:'平均品质',unrated:'未评分',qualTitle:'品质分析',qualMatrix:'单子 × 执行',goodSetup:'好单子（≥4★）',weakSetup:'普通单子（<4★）',goodExec:'执行好（≥4★）',weakExec:'执行差（<4★）',qualHint:'按评分分组看胜率和期望值。好单子、好执行但亏损，是正常的成本；执行差的单子，才是要改进的地方。',newVersion:'新版本已就绪',clickUpdate:'点击更新',version:'版本',perf:'月度绩效',months:['1月','2月','3月','4月','5月','6月','7月','8月','9月','10月','11月','12月'],yearNet:'全年净盈亏',profitMonths:'盈利月份',bestMonth:'最好的月份',worstMonth:'最差的月份',noTradesMonth:'没有交易',future:'还没到',multiYear:'多年对照',fullYear:'全年',tradesUnit:'笔',addAnTag:'+ 添加标签',today:'今天',yesterday:'昨天',onlyStars:'只看',atLeast:'至少',lowN:'样本少',tagPerf:'标签表现',expectancy:'期望值（R / 笔）',noAnTags:'还没选标签。点右上角「+ 添加标签」，例如 V1.0、V2.0、V3.0、FOMO、报复。',anHint:'期望值 = 平均每笔赚几 R，正数代表长期赚钱，负数代表长期亏钱。一笔交易有多个标签时会同时算进每个标签，所以各行加起来不等于总数。标「样本少」的标签少于 20 笔：数据还不够，先别下结论。',streaks:'最长连胜 / 最长连亏',curStreak:'目前',winStreak:'连胜',lossStreak:'连亏',overview:'总览',historyNav:'交易历史',analysis:'分析',recent:'最近 15 笔',viewAll:'查看全部 →',maxWin:'最大单笔盈利',maxLoss:'最大单笔亏损',any:'全部',price:'价格',reset:'清除筛选',model:'模型',avgR:'平均 R',totalR:'总 R',modelTitle:'模型表现',noModel:'未标模型',
-modelHint:'统计名称以 V 开头的标签（例如 V1.0、V2.0、V3.0），跟着上面选的时间范围和账户。少于 20 笔的分组以淡色显示：样本还不够，先别下结论。',noModelTags:'还没有 V 开头的标签。在交易里加上 V1.0、V2.0、V3.0 标签，这里就会出现统计。',newTrade:'+ 新交易',allAccounts:'全部账户',settings:'设置',all:'全部',year:'年',month:'月',week:'周',day:'日',
+zh:{appSub:'交易日志',checkUpd:'检查更新',checking:'正在检查更新…',upToDate:'已是最新版本',checkFail:'检查失败，请确认网络',customize:'自定义面板',themeStyle:'主题风格',theme_classic:'经典暗色',theme_xmas:'圣诞夜',theme_sunset:'日落',themeDesc_classic:'干净的深色界面，专注看数据',themeDesc_xmas:'雪夜、圣诞树和雪人，还会下雪',themeDesc_sunset:'夕阳落进波光粼粼的海面，飞鸟和金色光点',theme_pixel:'像素农庄',themeDesc_pixel:'黄昏的像素农庄：稻草人、水井、屋顶的小猫和萤火虫',theme_pixelfall:'像素瀑布',themeDesc_pixelfall:'月光下的像素山谷：瀑布、极光和发光蘑菇',theme_rain:'山林雨天',themeDesc_rain:'雾气飘过山林，雨落在湖面，湖边亮着灯的小木屋',setupQ:'单子品质',execQ:'执行品质',quality:'品质',avgQuality:'平均品质',unrated:'未评分',qualTitle:'品质分析',qualMatrix:'单子 × 执行',goodSetup:'好单子（≥4★）',weakSetup:'普通单子（<4★）',goodExec:'执行好（≥4★）',weakExec:'执行差（<4★）',qualHint:'按评分分组看胜率和期望值。好单子、好执行但亏损，是正常的成本；执行差的单子，才是要改进的地方。',newVersion:'新版本已就绪',clickUpdate:'点击更新',version:'版本',perf:'月度绩效',months:['1月','2月','3月','4月','5月','6月','7月','8月','9月','10月','11月','12月'],yearNet:'全年净盈亏',profitMonths:'盈利月份',bestMonth:'最好的月份',worstMonth:'最差的月份',noTradesMonth:'没有交易',future:'还没到',multiYear:'多年对照',fullYear:'全年',tradesUnit:'笔',addAnTag:'+ 添加标签',today:'今天',yesterday:'昨天',onlyStars:'只看',atLeast:'至少',lowN:'样本少',tagPerf:'标签表现',expectancy:'期望值（R / 笔）',noAnTags:'还没选标签。点右上角「+ 添加标签」，例如 突破、回调、FOMO、报复。',anHint:'期望值 = 平均每笔赚几 R，正数代表长期赚钱，负数代表长期亏钱。一笔交易有多个标签时会同时算进每个标签，所以各行加起来不等于总数。标「样本少」的标签少于 20 笔：数据还不够，先别下结论。',streaks:'最长连胜 / 最长连亏',curStreak:'目前',winStreak:'连胜',lossStreak:'连亏',overview:'总览',historyNav:'交易历史',analysis:'分析',recent:'最近 15 笔',viewAll:'查看全部 →',maxWin:'最大单笔盈利',maxLoss:'最大单笔亏损',any:'全部',price:'价格',reset:'清除筛选',model:'模型',avgR:'平均 R',totalR:'总 R',modelTitle:'模型表现',noModel:'未标模型',
+newTrade:'+ 新交易',allAccounts:'全部账户',settings:'设置',all:'全部',year:'年',month:'月',week:'周',day:'日',
 netPnl:'净盈亏',winRate:'胜率',exclBE:'不含保本',inclBE:'含保本',trades:'交易数',wbl:'盈利 / 保本 / 亏损',avgWin:'平均盈利',avgLoss:'平均亏损',pf:'盈亏因子',avgDur:'平均持仓',avgRating:'平均评分',
 equity:'成长曲线',calendar:'交易日历',history:'交易历史',weekTotal:'周合计',date:'日期',symbol:'品种',count:'笔数',duration:'持仓时间',win:'胜率',noTrades:'这段时间没有交易',
 account:'账户',direction:'方向',long:'做多',short:'做空',entryPrice:'进场价',exitPrice:'出场价',qty:'手数',commission:'手续费',entryTime:'进场时间',exitTime:'出场时间',
@@ -470,8 +509,8 @@ importConfirm:'导入会覆盖现在所有数据，确定吗？',backupWarn:'数
 welcome:'欢迎！先建立你的第一个账户。',editAccount:'编辑账户',deleteAcc:'删除这个账户和它的所有交易？',errPrice:'请填写进场价、出场价和手数',errTime:'请填写日期、进场时间和出场时间（例如 22:46:00）',tradeDate:'日期（本地）',errAcc:'请填写账户名称、起始资金和 1R 金额',
 cumPnl:'累计盈亏',newTradeTitle:'新交易',editTradeTitle:'编辑交易',tradeDetail:'交易详情',dayTrades:'当日交易',noNotes:'没有写复盘',contracts:'手',importOk:'导入完成',exported:'已导出',
 weekdays:['周日','周一','周二','周三','周四','周五','周六'],monthFmt:(y,m)=>`${y}年${m}月`,startPoint:'起点'},
-en:{appSub:'Trade Journal',checkUpd:'Check for updates',checking:'Checking for updates…',upToDate:'You are up to date',checkFail:'Check failed, check your connection',customize:'Customize',themeStyle:'Theme',theme_classic:'Classic Dark',theme_xmas:'Christmas Night',theme_sunset:'Sunset',themeDesc_classic:'Clean dark interface, focused on data',themeDesc_xmas:'Snowy night, a Christmas tree and a snowman, with falling snow',themeDesc_sunset:'The sun sets into a shimmering sea, with birds and drifting golden light',theme_pixel:'Pixel Farm',themeDesc_pixel:'A pixel farm at dusk: scarecrow, well, a cat on the roof and fireflies',theme_pixelfall:'Pixel Falls',themeDesc_pixelfall:'A moonlit pixel valley: waterfall, aurora and glowing mushrooms',theme_rain:'Forest Rain',themeDesc_rain:'Mist over the forest, rain on the lake, a lit cabin by the shore',setupQ:'Setup quality',execQ:'Execution',quality:'Quality',avgQuality:'Avg quality',unrated:'Unrated',qualTitle:'Quality analysis',qualMatrix:'Setup × Execution',goodSetup:'Good setup (≥4★)',weakSetup:'Weaker setup (<4★)',goodExec:'Good execution (≥4★)',weakExec:'Weak execution (<4★)',qualHint:'Win rate and expectancy by rating. A good setup executed well that lost is a normal cost; weak execution is where to improve.',newVersion:'New version ready',clickUpdate:'Click to update',version:'Version',perf:'Monthly',months:['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'],yearNet:'Year net P&L',profitMonths:'Profitable months',bestMonth:'Best month',worstMonth:'Worst month',noTradesMonth:'No trades',future:'Upcoming',multiYear:'Year by year',fullYear:'Year',tradesUnit:'trades',addAnTag:'+ Add tag',today:'Today',yesterday:'Yesterday',onlyStars:'Exactly',atLeast:'At least',lowN:'low n',tagPerf:'Tag performance',expectancy:'Expectancy (R / trade)',noAnTags:'No tags selected. Use “+ Add tag”, e.g. V1.0, V2.0, V3.0, FOMO, Revenge.',anHint:'Expectancy = average R per trade: positive means it makes money long-term, negative means it loses. A trade with several tags counts in each, so rows do not add up to the total. “Low n” marks tags with fewer than 20 trades: not enough data yet.',streaks:'Max win / loss streak',curStreak:'Current',winStreak:'win streak',lossStreak:'loss streak',overview:'Overview',historyNav:'Trade History',analysis:'Analysis',recent:'Last 15 trades',viewAll:'View all →',maxWin:'Largest win',maxLoss:'Largest loss',any:'All',price:'Price',reset:'Clear filters',model:'Model',avgR:'Avg R',totalR:'Total R',modelTitle:'Model performance',noModel:'No model tag',
-modelHint:'Groups trades by tags starting with V (e.g. V1.0, V2.0, V3.0), using the period and account above. Groups with fewer than 20 trades are dimmed: not enough data to draw conclusions yet.',noModelTags:'No tags starting with V yet. Add V1.0, V2.0, V3.0 tags to your trades and stats will appear here.',newTrade:'+ New Trade',allAccounts:'All accounts',settings:'Settings',all:'All',year:'Year',month:'Month',week:'Week',day:'Day',
+en:{appSub:'Trade Journal',checkUpd:'Check for updates',checking:'Checking for updates…',upToDate:'You are up to date',checkFail:'Check failed, check your connection',customize:'Customize',themeStyle:'Theme',theme_classic:'Classic Dark',theme_xmas:'Christmas Night',theme_sunset:'Sunset',themeDesc_classic:'Clean dark interface, focused on data',themeDesc_xmas:'Snowy night, a Christmas tree and a snowman, with falling snow',themeDesc_sunset:'The sun sets into a shimmering sea, with birds and drifting golden light',theme_pixel:'Pixel Farm',themeDesc_pixel:'A pixel farm at dusk: scarecrow, well, a cat on the roof and fireflies',theme_pixelfall:'Pixel Falls',themeDesc_pixelfall:'A moonlit pixel valley: waterfall, aurora and glowing mushrooms',theme_rain:'Forest Rain',themeDesc_rain:'Mist over the forest, rain on the lake, a lit cabin by the shore',setupQ:'Setup quality',execQ:'Execution',quality:'Quality',avgQuality:'Avg quality',unrated:'Unrated',qualTitle:'Quality analysis',qualMatrix:'Setup × Execution',goodSetup:'Good setup (≥4★)',weakSetup:'Weaker setup (<4★)',goodExec:'Good execution (≥4★)',weakExec:'Weak execution (<4★)',qualHint:'Win rate and expectancy by rating. A good setup executed well that lost is a normal cost; weak execution is where to improve.',newVersion:'New version ready',clickUpdate:'Click to update',version:'Version',perf:'Monthly',months:['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'],yearNet:'Year net P&L',profitMonths:'Profitable months',bestMonth:'Best month',worstMonth:'Worst month',noTradesMonth:'No trades',future:'Upcoming',multiYear:'Year by year',fullYear:'Year',tradesUnit:'trades',addAnTag:'+ Add tag',today:'Today',yesterday:'Yesterday',onlyStars:'Exactly',atLeast:'At least',lowN:'low n',tagPerf:'Tag performance',expectancy:'Expectancy (R / trade)',noAnTags:'No tags selected. Use “+ Add tag”, e.g. Breakout, Pullback, FOMO, Revenge.',anHint:'Expectancy = average R per trade: positive means it makes money long-term, negative means it loses. A trade with several tags counts in each, so rows do not add up to the total. “Low n” marks tags with fewer than 20 trades: not enough data yet.',streaks:'Max win / loss streak',curStreak:'Current',winStreak:'win streak',lossStreak:'loss streak',overview:'Overview',historyNav:'Trade History',analysis:'Analysis',recent:'Last 15 trades',viewAll:'View all →',maxWin:'Largest win',maxLoss:'Largest loss',any:'All',price:'Price',reset:'Clear filters',model:'Model',avgR:'Avg R',totalR:'Total R',modelTitle:'Model performance',noModel:'No model tag',
+newTrade:'+ New Trade',allAccounts:'All accounts',settings:'Settings',all:'All',year:'Year',month:'Month',week:'Week',day:'Day',
 netPnl:'Net P&L',winRate:'Win rate',exclBE:'excl. BE',inclBE:'incl. BE',trades:'Trades',wbl:'Win / BE / Loss',avgWin:'Avg win',avgLoss:'Avg loss',pf:'Profit factor',avgDur:'Avg duration',avgRating:'Avg rating',
 equity:'Equity curve',calendar:'Trading calendar',history:'Trading history',weekTotal:'Week',date:'Date',symbol:'Symbol',count:'Trades',duration:'Duration',win:'Win %',noTrades:'No trades in this period',
 account:'Account',direction:'Direction',long:'Long',short:'Short',entryPrice:'Entry price',exitPrice:'Exit price',qty:'Contracts',commission:'Commission',entryTime:'Entry time',exitTime:'Exit time',
@@ -485,15 +524,15 @@ cumPnl:'Cumulative P&L',newTradeTitle:'New trade',editTradeTitle:'Edit trade',tr
 weekdays:['Sun','Mon','Tue','Wed','Thu','Fri','Sat'],monthFmt:(y,m)=>new Date(Date.UTC(y,m-1,1)).toLocaleString('en-US',{month:'short',year:'numeric',timeZone:'UTC'}),startPoint:'Start'}
 };
 /* ---------- state ---------- */
-let S={settings:{lang:'zh',unit:'$',account:'all',be:0.1,commission:1,lastBackup:null},accounts:[],tags:[],trades:[]};
+let S={settings:{lang:'zh',unit:'$',account:'all',be:0.1,commission:0,lastBackup:null},accounts:[],tags:[],trades:[]};
 const UI={page:'overview',period:'month',anchor:null,calMonth:null,f:{res:'all',dir:'all',tag:'all',sq:'0',eq:'0'}};
 const t=k=>I18N[S.settings.lang][k]??k;
-Object.assign(I18N.zh,{ptsUnit:'点',licProMain:'订阅会员',licProSub:'{plan} · 谢谢你的支持',thxTitle:'谢谢你的支持 🧡',thxP1:'你的订阅，让 Trade Journal 可以继续变好。',thxP2:'祝你每一笔都照计划走。',thxGo:'开始使用',licSince:'谢谢你从 {d} 开始支持 Trade Journal 🧡',secTrade:'交易',secTime:'时间',secReview:'复盘',optional:'可以之后再补',commAuto:'按每口自动算，可以改',timeHint:'填本地时间，打满两位会自动跳到下一格。出场早于进场会算成第二天；交易日按纽约时间下午 5 点换日。',notesPh:'为什么进这笔？看到了什么？哪里做得好、哪里要改进？',tgModel:'模型',tgPlan:'纪律',tgMood:'情绪',newTag:'+ 新标签，回车添加',fillHint:'填好进场价和出场价，这里会自动算出盈亏',eqTrade:'这笔',eqTotal:'累计',licTitle:'订阅 Trade Journal',licEarly:'早期版本 · 免费使用',licEarlySub:'正式版推出后开始试用',licTrial:'免费试用',licDaysLeft:'还剩 {n} 天',licTrialEnd:'试用已结束',licUpgrade:'点这里订阅',licPro:'已订阅',plan_monthly:'月付',plan_yearly:'年付',plan_other:'订阅',
+Object.assign(I18N.zh,{tipR:'你每笔交易愿意亏的钱（你的风险）。App 用它把盈亏换算成 R：+2R 就是赚了两倍风险。默认是起始资金的 1%，可以改。',rHint:'每笔愿意亏的钱，默认是起始资金的 1%',accPh:'例如：50K 模拟账户',commFirst:'每手手续费（来回，$）',commFirstHint:'开仓加平仓一共多少，不确定可以先填 0，之后在设置里改',tipBE:'盈亏在这个范围以内的交易算「保本」，不算赢也不算输。例如 0.1 = 盈亏在 ±0.1R 以内。',tipComm:'每一手开仓加平仓一共的手续费。新交易会按手数自动算，每笔交易也可以自己改。',tipSetup:'这个机会本身好不好：有没有符合你的交易计划和进场条件。跟最后赚或亏无关。',tipExec:'你执行得好不好：进场、止损、止盈有没有照计划走。跟最后赚或亏无关。',tipExp:'平均每笔赚几 R。正数代表长期下来是赚钱的，负数代表长期是亏钱的。',tipPF:'总盈利 ÷ 总亏损。大于 1 代表赚的比亏的多，越大越好。',more:'更多',emTitle:'开始记录你的第一笔交易',emS1:'填进场价、出场价和手数，盈亏会自动算好',emS2:'给这笔单子和你的执行打分，加上标签和复盘',emS3:'记录多了，这里会出现胜率、成长曲线和交易日历',emImport:'以前有备份？在设置里导入',bkTitle:'你有 {n} 笔交易还没备份',bkBody:'资料只存在这个浏览器里，清掉浏览器资料或换手机就会消失。导出一份备份放在安全的地方。',bkLater:'稍后',ptsUnit:'点',licProMain:'订阅会员',licProSub:'{plan} · 谢谢你的支持',thxTitle:'谢谢你的支持 🧡',thxP1:'你的订阅，让 Trade Journal 可以继续变好。',thxP2:'祝你每一笔都照计划走。',thxGo:'开始使用',licSince:'谢谢你从 {d} 开始支持 Trade Journal 🧡',secTrade:'交易',secTime:'时间',secReview:'复盘',optional:'可以之后再补',commAuto:'按每口自动算，可以改',timeHint:'填本地时间，打满两位会自动跳到下一格。出场早于进场会算成第二天；交易日按纽约时间下午 5 点换日。',notesPh:'为什么进这笔？看到了什么？哪里做得好、哪里要改进？',tgModel:'策略',tgPlan:'纪律',tgMood:'情绪',newTag:'+ 新标签，回车添加',fillHint:'填好进场价和出场价，这里会自动算出盈亏',eqTrade:'这笔',eqTotal:'累计',licTitle:'订阅 Trade Journal',licEarly:'早期版本 · 免费使用',licEarlySub:'正式版推出后开始试用',licTrial:'免费试用',licDaysLeft:'还剩 {n} 天',licTrialEnd:'试用已结束',licUpgrade:'点这里订阅',licPro:'已订阅',plan_monthly:'月付',plan_yearly:'年付',plan_other:'订阅',
 licStEarly:'现在是<b>早期版本，可以免费使用全部功能</b>。正式版推出后，会先有 30 天免费试用。',licStTrial:'免费试用还剩 <b>{n} 天</b>。试用结束后，你还是可以查看和导出所有记录；订阅后才能继续新增交易。',licStEnd:'<b>试用已结束。</b>你还是可以查看和导出所有记录；订阅后就能继续新增交易。',
 licMonthly:'月付',licYearly:'年付',licPerM:'/ 月',licPerY:'/ 年',licSave:'比月付省下将近 2 个月',licBuy:'订阅',licSoon:'即将推出',licHaveKey:'已经付款了？输入授权码',licKeyHint:'授权码会显示在付款完成的页面，也会寄到你付款时填的 email。找不到的话，可以到 <a href="https://creem.io/portal/login" target="_blank" rel="noopener">Creem 顾客中心</a>查看。',licKeyPh:'粘贴授权码',licActivate:'启用',licActivating:'正在启用…',licOk:'启用成功，谢谢你的支持！',
 licPrivacy:'启用和检查授权码时，只会把授权码和设备名称发送给 Creem。你的交易记录不会上传。',licPlan:'方案',licKey:'授权码',licDevice:'这台设备',licChecked:'上次检查',licRenews:'有效期到',licCheckNow:'立即检查',licChecking:'正在检查…',licStillOk:'授权码有效',licRemove:'从这台设备移除',licRemoveQ:'要从这台设备移除授权码吗？之后可以在其他设备启用，或者再重新输入。',licRemoved:'已从这台设备移除授权码',licManage:'要取消订阅、换卡或找回授权码，请到 <a href="https://creem.io/portal/login" target="_blank" rel="noopener">Creem 顾客中心</a>，用付款时的 email 登录。有问题也可以写信到 tradejournal888@gmail.com。',
 licErrNet:'连不上验证服务器，请检查网络后再试一次',licErrKey:'这个授权码无效，请检查有没有复制完整',licErrLimit:'这个授权码启用的设备数量已经到上限了。可以先在旧设备上移除，再到这里启用',licErrProduct:'这个授权码不是 Trade Journal 的',licErrInactive:'这个授权码已经失效，可能是订阅已经结束了',licLocked:'试用已结束，订阅后就能继续新增交易',licOffline:'有一阵子没有联网检查授权码了，连上网络后会自动恢复'});
-Object.assign(I18N.en,{ptsUnit:'pts',licProMain:'Member',licProSub:'{plan} · thanks for your support',thxTitle:'Thank you for your support 🧡',thxP1:'Your subscription helps Trade Journal keep getting better.',thxP2:'May every trade follow your plan.',thxGo:'Let’s go',licSince:'Thank you for supporting Trade Journal since {d} 🧡',secTrade:'Trade',secTime:'Time',secReview:'Review',optional:'You can add this later',commAuto:'Auto per contract, editable',timeHint:'Local time; it jumps to the next box after two digits. An exit earlier than the entry counts as the next day; the trading day rolls at 5 pm New York time.',notesPh:'Why did you take it? What did you see? What went well, and what to improve?',tgModel:'Setups',tgPlan:'Discipline',tgMood:'Emotions',newTag:'+ New tag, press Enter',fillHint:'Fill in entry and exit prices to see the P&L here',eqTrade:'This trade',eqTotal:'Total',licTitle:'Subscribe to Trade Journal',licEarly:'Early version · free',licEarlySub:'Trial starts at full launch',licTrial:'Free trial',licDaysLeft:'{n} days left',licTrialEnd:'Trial ended',licUpgrade:'Tap to subscribe',licPro:'Subscribed',plan_monthly:'Monthly',plan_yearly:'Yearly',plan_other:'Subscription',
+Object.assign(I18N.en,{tipR:'The amount you are willing to lose per trade (your risk). Used to show P&L in R: +2R means you made twice your risk. Defaults to 1% of the starting balance; you can change it.',rHint:'What you risk per trade; defaults to 1% of the balance',accPh:'e.g. 50K Eval',commFirst:'Commission per contract (round trip, $)',commFirstHint:'Opening plus closing. Not sure? Enter 0 and change it later in Settings',tipBE:'Trades whose result falls inside this range count as break-even, neither a win nor a loss. E.g. 0.1 = within ±0.1R.',tipComm:'Total commission per contract for opening and closing. New trades calculate it from the contract count; you can edit it per trade.',tipSetup:'How good the opportunity itself was: did it match your plan and entry rules? Not about whether it made money.',tipExec:'How well you executed: entry, stop and target as planned? Not about whether it made money.',tipExp:'Average R per trade. Positive means profitable over time; negative means losing over time.',tipPF:'Gross profit ÷ gross loss. Above 1 means you make more than you lose; higher is better.',more:'More',emTitle:'Log your first trade',emS1:'Enter entry, exit and contracts; the P&L is calculated for you',emS2:'Rate the setup and your execution, add tags and notes',emS3:'As you log more, your win rate, equity curve and calendar appear here',emImport:'Have a backup? Import it in Settings',bkTitle:'{n} trades are not backed up yet',bkBody:'Your data lives only in this browser. Clearing browser data or switching phones erases it. Export a backup and keep it somewhere safe.',bkLater:'Later',ptsUnit:'pts',licProMain:'Member',licProSub:'{plan} · thanks for your support',thxTitle:'Thank you for your support 🧡',thxP1:'Your subscription helps Trade Journal keep getting better.',thxP2:'May every trade follow your plan.',thxGo:'Let’s go',licSince:'Thank you for supporting Trade Journal since {d} 🧡',secTrade:'Trade',secTime:'Time',secReview:'Review',optional:'You can add this later',commAuto:'Auto per contract, editable',timeHint:'Local time; it jumps to the next box after two digits. An exit earlier than the entry counts as the next day; the trading day rolls at 5 pm New York time.',notesPh:'Why did you take it? What did you see? What went well, and what to improve?',tgModel:'Setups',tgPlan:'Discipline',tgMood:'Emotions',newTag:'+ New tag, press Enter',fillHint:'Fill in entry and exit prices to see the P&L here',eqTrade:'This trade',eqTotal:'Total',licTitle:'Subscribe to Trade Journal',licEarly:'Early version · free',licEarlySub:'Trial starts at full launch',licTrial:'Free trial',licDaysLeft:'{n} days left',licTrialEnd:'Trial ended',licUpgrade:'Tap to subscribe',licPro:'Subscribed',plan_monthly:'Monthly',plan_yearly:'Yearly',plan_other:'Subscription',
 licStEarly:'This is an <b>early version, and everything is free</b>. When the full version launches, you get a 30-day free trial first.',licStTrial:'<b>{n} days</b> left in your free trial. After the trial you can still view and export all your records; subscribe to keep adding trades.',licStEnd:'<b>Your trial has ended.</b> You can still view and export all your records. Subscribe to keep adding trades.',
 licMonthly:'Monthly',licYearly:'Yearly',licPerM:'/ month',licPerY:'/ year',licSave:'Almost 2 months cheaper than monthly',licBuy:'Subscribe',licSoon:'Coming soon',licHaveKey:'Already paid? Enter your license key',licKeyHint:'Your license key is shown on the page after payment and sent to the email you paid with. Can’t find it? Check the <a href="https://creem.io/portal/login" target="_blank" rel="noopener">Creem customer portal</a>.',licKeyPh:'Paste your license key',licActivate:'Activate',licActivating:'Activating…',licOk:'Activated. Thank you for your support!',
 licPrivacy:'Activating and checking a key only sends the key and a device name to Creem. Your trades are never uploaded.',licPlan:'Plan',licKey:'License key',licDevice:'This device',licChecked:'Last checked',licRenews:'Valid until',licCheckNow:'Check now',licChecking:'Checking…',licStillOk:'License key is valid',licRemove:'Remove from this device',licRemoveQ:'Remove the license key from this device? You can then activate it on another device, or enter it here again.',licRemoved:'License key removed from this device',licManage:'To cancel, change your card or find your license key, go to the <a href="https://creem.io/portal/login" target="_blank" rel="noopener">Creem customer portal</a> and sign in with the email you paid with. Questions? Write to tradejournal888@gmail.com.',
@@ -607,7 +646,7 @@ function streaks(list){
   return{mw,ml,cur:cw?{t:'W',n:cw}:cl?{t:'L',n:cl}:null};
 }
 /* ---------- animation ---------- */
-const APP_VERSION='1.9.3';
+const APP_VERSION='1.10.0';
 const reduceMotion=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
 const NUMF={money:v=>money(v),R:v=>rStr(v),pct:v=>(v*100).toFixed(1)+'%',int:v=>String(Math.round(v))};
 function num(v,f){return `<span class="cnt" data-v="${v}" data-f="${f}">${NUMF[f](v)}</span>`}
@@ -671,8 +710,9 @@ function renderTop(){
   document.getElementById('acctSel').onchange=e=>{S.settings.account=e.target.value;save();render({anim:true})};
   document.querySelectorAll('#unitSeg button').forEach(b=>b.onclick=()=>{S.settings.unit=b.dataset.u;save();render()});
   document.querySelectorAll('#langSeg button').forEach(b=>b.onclick=()=>{S.settings.lang=b.dataset.l;document.documentElement.lang=b.dataset.l==='zh'?'zh':'en';save();render()});
-  document.getElementById('newBtn').onclick=()=>!S.accounts.length?openAccountForm():licCanAdd()?openTradeForm():(toast(t('licLocked')),openLicense());
+  document.getElementById('newBtn').onclick=newTradeAction;
 }
+function newTradeAction(){!S.accounts.length?openAccountForm():licCanAdd()?openTradeForm():(toast(t('licLocked')),openLicense())}
 const ICONS={
  custom:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3a9 9 0 1 0 0 18c1.1 0 1.6-.9 1.2-1.8-.5-1.1.2-2.2 1.4-2.2H17a4 4 0 0 0 4-4c0-5-4-10-9-10z"/><circle cx="7.5" cy="11" r="1.2"/><circle cx="10.5" cy="7" r="1.2"/><circle cx="15.5" cy="7.5" r="1.2"/></svg>',
  perf:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M3 9h18M8 2v4M16 2v4M7 13h2M11 13h2M15 13h2M7 17h2M11 17h2"/></svg>',
@@ -680,7 +720,9 @@ const ICONS={
  history:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M8 6h13M8 12h13M8 18h13"/><circle cx="4" cy="6" r="1"/><circle cx="4" cy="12" r="1"/><circle cx="4" cy="18" r="1"/></svg>',
  analysis:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>',
  settings:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>',
- backup:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3v12M7 10l5 5 5-5M4 21h16"/></svg>'
+ backup:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3v12M7 10l5 5 5-5M4 21h16"/></svg>',
+ more:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/></svg>',
+ pen:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4L19 9a2.8 2.8 0 0 0-4-4L4 16v4z"/><path d="M13.5 6.5l4 4"/></svg>'
 };
 function renderSide(){
   const nav=(p,label,extra='')=>`<div class="nav ${UI.page===p?'on':''}" data-page="${p}">${ICONS[p]}<span>${label}</span>${extra}</div>`;
@@ -694,16 +736,31 @@ function renderSide(){
    ${nav('custom',t('customize'))}
    <div class="nav" id="sideSet">${ICONS.settings}<span>${t('settings')}</span></div>
    <div class="nav" id="sideBk">${ICONS.backup}<span>${t('exportB')}<small class="muted" style="display:block;font-size:11px">${t('lastBackup')}: ${lb?new Date(lb).toLocaleDateString():t('never')}</small></span></div>
-   <div class="ver" id="sideVer" title="${t('checkUpd')}">${t('version')} ${APP_VERSION} · ${t('checkUpd')}</div>`;
+   <div class="ver" id="sideVer" title="${t('checkUpd')}">${t('version')} ${APP_VERSION} · ${t('checkUpd')}</div>
+   <div class="nav" id="sideMore">${ICONS.more}<span>${t('more')}</span>${moreDot()?'<i class="mdot"></i>':''}</div>`;
   document.querySelectorAll('#side [data-page]').forEach(n=>n.onclick=()=>{UI.page=n.dataset.page;window.scrollTo(0,0);render({anim:true})});
   document.getElementById('sideSet').onclick=openSettings;
   document.getElementById('sidePlan').onclick=openLicense;
   const su=document.getElementById('sideUpd');if(su)su.onclick=()=>location.reload();
   document.getElementById('sideVer').onclick=()=>checkUpdate(true);
   document.getElementById('sideBk').onclick=exportBackup;
+  document.getElementById('sideMore').onclick=openMore;
+}
+function moreDot(){const st=licState();return st.mode==='end'||st.mode==='stale'||(st.mode==='trial'&&st.left<=7)}
+function openMore(){
+  const lb=S.settings.lastBackup;
+  const ov=openModal(`<h2>${t('more')}<button class="btn x">✕</button></h2><div class="morelist">
+   ${planSide().replace('id="sidePlan"','id="mPlan"')}
+   <div class="nav" id="mCustom">${ICONS.custom}<span>${t('customize')}</span></div>
+   <div class="nav" id="mSet">${ICONS.settings}<span>${t('settings')}</span></div>
+   <div class="nav" id="mBk">${ICONS.backup}<span>${t('exportB')}<small class="muted" style="display:block;font-size:11px">${t('lastBackup')}: ${lb?new Date(lb).toLocaleDateString():t('never')}</small></span></div>
+   <div class="ver" id="mVer">${t('version')} ${APP_VERSION} · ${t('checkUpd')}</div></div>`,'more');
+  const go=(id,f)=>ov.querySelector(id).onclick=()=>{closeModal(ov);f()};
+  go('#mPlan',openLicense);go('#mCustom',()=>{UI.page='custom';window.scrollTo(0,0);render({anim:true})});
+  go('#mSet',openSettings);go('#mBk',exportBackup);go('#mVer',()=>checkUpdate(true));
 }
 function periodBar(){
-  return `<div class="bar">
+  return `<div class="bar perbar">
     <div class="seg" id="perSeg">${['all','year','month','week','day'].map(p=>`<button data-p="${p}" class="${UI.period===p?'on':''}">${t(p)}</button>`).join('')}</div>
     ${UI.period!=='all'?`<button class="btn" id="pPrev">←</button><div class="label">${periodLabel()}</div><button class="btn" id="pNext">→</button>`:''}
   </div>`;
@@ -712,22 +769,25 @@ function render(opts={}){
   const A=!!opts.anim&&!reduceMotion;
   renderSide();renderTop();
   const all=enriched(),list=inPeriod(all),app=document.getElementById('app');
-  const lb=S.settings.lastBackup,warn=false;
+  const lb=S.settings.lastBackup,DAY=864e5,nT=S.trades.length;
+  const unbk=S.settings.bkCount!=null?nT-S.settings.bkCount:(lb?S.trades.filter(x=>x.entryTime>lb).length:nT);
+  const warn=unbk>0&&Date.now()-(S.settings.bkSnooze||0)>3*DAY&&(lb?Date.now()-lb>7*DAY:nT>=5);
   const a=S.settings.account!=='all'&&acct(S.settings.account);
   let acctBar='';
   if(a){const tot=all.reduce((s,x)=>s+x.c.net,0);
     acctBar=`<div class="card acctinfo"><span>${t('account')}: <b>${esc(a.name)}</b></span><span>${t('startBal')}: <b>${money(a.start,false)}</b></span><span>${t('balance')}: <b class="${cls(tot)}">${money(a.start+tot,false)}</b></span><span>${t('rValue')}: <b>${money(a.rValue,false)}</b></span></div>`}
-  const head=`${warn?`<div class="banner">⚠ ${t('backupWarn')}<button class="btn sm" id="bkNow" style="margin-left:auto">${t('exportB')}</button></div>`:''}`;
+  const head=warn&&UI.page!=='custom'?`<div class="banner bk"><div><b>💾 ${t('bkTitle').replace('{n}',unbk)}</b><small>${t('bkBody')}</small></div><button class="btn sm primary" id="bkNow">${t('exportB')}</button><button class="btn sm" id="bkLater">${t('bkLater')}</button></div>`:'';
   if(UI.page==='history')app.innerHTML=head+historyPage(list);
   else if(UI.page==='perf')app.innerHTML=head+perfPage(all,A);
   else if(UI.page==='custom')app.innerHTML=head+customPage();
   else if(UI.page==='analysis')app.innerHTML=head+analysisPage(list);
-  else app.innerHTML=head+acctBar+overviewPage(all,list,A||(!reduceMotion&&!!opts.cal));
+  else app.innerHTML=head+acctBar+(nT?overviewPage(all,list,A||(!reduceMotion&&!!opts.cal)):emptyPage());
   if(A){app.classList.remove('fade');void app.offsetWidth;app.classList.add('fade')}
   // events
   document.querySelectorAll('#perSeg button').forEach(b=>b.onclick=()=>{UI.period=b.dataset.p;render({anim:true})});
   const on=(id,f)=>{const el=document.getElementById(id);if(el)el.onclick=f};
-  on('pPrev',()=>shiftPeriod(-1));on('pNext',()=>shiftPeriod(1));on('bkNow',exportBackup);
+  on('pPrev',()=>shiftPeriod(-1));on('pNext',()=>shiftPeriod(1));on('bkNow',exportBackup);on('bkLater',()=>{S.settings.bkSnooze=Date.now();save();render()});
+  on('emNew',newTradeAction);on('emImp',()=>openSettings());
   on('cPrev',()=>{UI.calMonth=addMonths(UI.calMonth,-1);render({cal:true})});on('cNext',()=>{UI.calMonth=addMonths(UI.calMonth,1);render({cal:true})});
   on('viewAll',()=>{UI.page='history';window.scrollTo(0,0);render({anim:true})});
   app.querySelectorAll('.cell.has').forEach(c=>c.onclick=()=>openDay(c.dataset.d));
@@ -741,7 +801,13 @@ function render(opts={}){
   if(UI.page==='perf'){app.querySelectorAll('[data-month]').forEach(c=>c.onclick=()=>{const k=c.dataset.month;UI.page='overview';UI.period='month';UI.anchor=k+'-01';UI.calMonth=k;window.scrollTo(0,0);render({anim:true})});if(A)countUp(app)}
   app.querySelectorAll('[data-theme-pick]').forEach(c=>c.onclick=()=>{S.settings.theme=c.dataset.themePick;save();applyTheme();render()});
   on('fReset',()=>{UI.f={res:'all',dir:'all',tag:'all',sq:'0',eq:'0'};render()});
-  if(UI.page==='overview'){drawEquity(list,A);if(A)countUp(app)}
+  if(UI.page==='overview'&&nT){drawEquity(list,A);if(A)countUp(app)}
+}
+function emptyPage(){
+  return `<div class="card empty0"><div class="em-ic">${ICONS.pen}</div><h2>${t('emTitle')}</h2>
+   <ol><li>${t('emS1')}</li><li>${t('emS2')}</li><li>${t('emS3')}</li></ol>
+   <button class="btn primary" id="emNew">${t('newTrade')}</button>
+   <a href="#" class="emimp" id="emImp" onclick="return false">${t('emImport')}</a></div>`;
 }
 function overviewPage(all,list,calAnim){
   const st=stats(list);
@@ -751,7 +817,7 @@ function overviewPage(all,list,calAnim){
     <div class="stat"><div class="k">${t('netPnl')}</div><div class="v ${cls(st.net)}">${cv(st.net,st.r)}</div><div class="s">${S.settings.unit==='R'?money(st.net):rStr(st.r)}</div></div>
     <div class="stat"><div class="k">${t('winRate')}</div><div class="v">${st.wr===null?'—':num(st.wr,'pct')}</div><div class="s">${t('exclBE')} · ${t('inclBE')} ${st.wrAll===null?'—':(st.wrAll*100).toFixed(1)+'%'}</div></div>
     <div class="stat"><div class="k">${t('wbl')}</div><div class="v"><span class="pos">${num(st.w,'int')}</span> / <span class="zero">${num(st.b,'int')}</span> / <span class="neg">${num(st.l,'int')}</span></div><div class="s">${t('trades')}: ${st.n}</div></div>
-    <div class="stat"><div class="k">${t('avgWin')} / ${t('avgLoss')}</div><div class="v" style="font-size:17px"><span class="pos">${st.avgW===null?'—':cv(st.avgW,st.avgWR)}</span> / <span class="neg">${st.avgL===null?'—':cv(st.avgL,st.avgLR)}</span></div><div class="s">${t('pf')}: ${st.pf===null?'—':st.pf===Infinity?'∞':st.pf.toFixed(2)}</div></div>
+    <div class="stat"><div class="k">${t('avgWin')} / ${t('avgLoss')}</div><div class="v" style="font-size:17px"><span class="pos">${st.avgW===null?'—':cv(st.avgW,st.avgWR)}</span> / <span class="neg">${st.avgL===null?'—':cv(st.avgL,st.avgLR)}</span></div><div class="s">${t('pf')}${ib('tipPF')}: ${st.pf===null?'—':st.pf===Infinity?'∞':st.pf.toFixed(2)}</div></div>
     <div class="stat"><div class="k">${t('maxWin')} / ${t('maxLoss')}</div><div class="v" style="font-size:17px"><span class="pos">${st.maxW?cv(st.maxW.c.net,st.maxW.c.r):'—'}</span> / <span class="neg">${st.maxL?cv(st.maxL.c.net,st.maxL.c.r):'—'}</span></div><div class="s">${t('setupQ')} ${st.setupAvg===null?'—':st.setupAvg.toFixed(1)+'★'} · ${t('execQ')} ${st.execAvg===null?'—':st.execAvg.toFixed(1)+'★'}</div></div>
     <div class="stat"><div class="k">${t('streaks')}</div><div class="v"><span class="pos">${num(st.mw,'int')}</span> / <span class="neg">${num(st.ml,'int')}</span></div><div class="s">${t('curStreak')}: ${st.cur?`<span class="${st.cur.t==='W'?'pos':'neg'}">${st.cur.n} ${t(st.cur.t==='W'?'winStreak':'lossStreak')}</span>`:'—'}</div></div>
   </div>
@@ -762,6 +828,7 @@ function overviewPage(all,list,calAnim){
   </div>
   <div class="card"><div class="bar" style="margin-bottom:12px"><h3 style="margin:0;margin-right:auto">${t('recent')}</h3><button class="btn sm" id="viewAll">${t('viewAll')}</button></div>${tradeTable(recent)}</div>`;
 }
+function calShort(net,r){if(S.settings.unit==='R')return (r>0?'+':'')+r.toFixed(1)+'R';const a=Math.abs(net),sg=net>0?'+':net<0?'-':'';return sg+(a>=1000?(a/1000).toFixed(a>=10000?0:1)+'k':Math.round(a))}
 function calendarHTML(all,anim=false){
   const ym=UI.calMonth,first=parseD(ym+'-01').getUTCDay(),n=daysIn(ym),today=nyDate(Date.now());
   const byDay={};all.forEach(x=>{(byDay[x.c.date]=byDay[x.c.date]||[]).push(x)});
@@ -775,7 +842,7 @@ function calendarHTML(all,anim=false){
       const l=byDay[d]||[];wl=wl.concat(l);
       if(!l.length){h+=`<div class="cell ${d===today?'today':''}"${dl()}><div class="dn">${+d.slice(8)}</div></div>`;return}
       const s=stats(l),k=s.net>0&&s.r>S.settings.be?'w':s.net<0&&s.r<-S.settings.be?'l':'b';
-      h+=`<div class="cell has ${k} ${d===today?'today':''}" data-d="${d}"${dl()}><div class="dn">${+d.slice(8)}</div><div class="pv ${cls(s.net)}">${val(s.net,s.r)}</div><div class="wr">${l.length} · ${winPct(l)===null?'BE':+(winPct(l)*100).toFixed(2)+'%'}</div></div>`;
+      h+=`<div class="cell has ${k} ${d===today?'today':''}" data-d="${d}"${dl()}><div class="dn">${+d.slice(8)}</div><div class="pv ${cls(s.net)}"><span class="fv">${val(s.net,s.r)}</span><span class="cvv">${calShort(s.net,s.r)}</span></div><div class="wr">${l.length} · ${winPct(l)===null?'BE':+(winPct(l)*100).toFixed(2)+'%'}</div></div>`;
     });
     const ws=stats(wl),anchor=wk.find(Boolean);
     const wd=dl();h+=wl.length?`<div class="cell wk" data-w="${anchor}"${wd.replace('style="','style="cursor:pointer;')||' style="cursor:pointer"'}><div class="dn muted" style="font-size:11px">${t('weekTotal')}</div><div class="pv ${cls(ws.net)}">${val(ws.net,ws.r)}</div><div class="wr">${ws.n} · ${ws.wr===null?'BE':+(ws.wr*100).toFixed(2)+'%'}</div></div>`:`<div class="cell wk"${wd}></div>`;
@@ -871,7 +938,7 @@ function qualityCard(list){
   const B=[['4.5–5 ★',v=>v>=4.5],['3.5–4 ★',v=>v>=3.5&&v<4.5],['2.5–3 ★',v=>v>=2.5&&v<3.5],['0.5–2 ★',v=>v>0&&v<2.5],[t('unrated'),v=>!v]];
   const row=(label,rows)=>{const s=stats(rows),e=s.n?s.r/s.n:null;
     return `<tr><td class="nowrap">${label}</td><td class="mono">${s.n}${s.n&&s.n<20?` <span class="lown">${t('lowN')}</span>`:''}</td><td class="mono"><span class="pos">${s.w}</span> / <span class="zero">${s.b}</span> / <span class="neg">${s.l}</span></td><td class="mono">${s.wr===null?'—':(s.wr*100).toFixed(1)+'%'}</td><td class="mono ${e===null?'':cls(e)}"><b>${e===null?'—':rStr(e)}</b></td><td class="mono ${cls(s.r)}">${rStr(s.r)}</td></tr>`};
-  const tbl=key=>`<div class="tscroll"><table><thead><tr><th>${t(key)}</th><th>${t('trades')}</th><th>${t('wbl')}</th><th>${t('winRate')}</th><th>${t('expectancy')}</th><th>${t('totalR')}</th></tr></thead><tbody>${
+  const tbl=key=>`<div class="tscroll"><table><thead><tr><th>${t(key)}${ib(key==='setupQ'?'tipSetup':'tipExec')}</th><th>${t('trades')}</th><th>${t('wbl')}</th><th>${t('winRate')}</th><th>${t('expectancy')}${ib('tipExp')}</th><th>${t('totalR')}</th></tr></thead><tbody>${
     B.map(([l,f])=>{const rows=list.filter(x=>f(x.tr[key]||0));return rows.length||l!==t('unrated')?row(l,rows):''}).join('')}</tbody></table></div>`;
   return `<div class="card"><h3>${t('qualTitle')}</h3>
     <div class="qgrid"><div>${tbl('setupQ')}</div><div>${tbl('execQ')}</div></div>
@@ -891,7 +958,7 @@ function analysisPage(list){
   else{
     const groups=ids.map(id=>({id,name:tagName(id),rows:list.filter(x=>(x.tr.tags||[]).includes(id))}));
     const maxAbs=Math.max(1e-9,...groups.map(g=>Math.abs(stats(g.rows).r)));
-    body=`<div class="tscroll"><table><thead><tr><th>${t('tags')}</th><th>${t('trades')}</th><th>${t('wbl')}</th><th>${t('winRate')}</th><th>${t('expectancy')}</th><th>${t('totalR')}</th><th>${t('netPnl')}</th><th style="width:20%"></th><th></th></tr></thead><tbody>`+
+    body=`<div class="tscroll"><table><thead><tr><th>${t('tags')}</th><th>${t('trades')}</th><th>${t('wbl')}</th><th>${t('winRate')}</th><th>${t('expectancy')}${ib('tipExp')}</th><th>${t('totalR')}</th><th>${t('netPnl')}</th><th style="width:20%"></th><th></th></tr></thead><tbody>`+
     groups.map(g=>{const s=stats(g.rows),avgR=s.n?s.r/s.n:null,w=Math.abs(s.r)/maxAbs*100;
       return `<tr class="${s.n?'':'zero-n'}"><td><span class="chip static">${esc(g.name)}</span></td><td class="mono">${s.n}${s.n&&s.n<20?` <span class="lown">${t('lowN')}</span>`:''}</td>
       <td class="mono"><span class="pos">${s.w}</span> / <span class="zero">${s.b}</span> / <span class="neg">${s.l}</span></td>
@@ -1051,8 +1118,8 @@ function openTradeForm(existing){
    </section>
    <section class="tsec"><h4><span class="n">3</span>${t('secReview')}<small>${t('optional')}</small></h4>
     <div class="tg2">
-     <div class="f"><label>${t('setupQ')}</label><div class="tstars"><span class="stars input" id="fStarS"></span><span class="mono" id="fStarSV"></span></div></div>
-     <div class="f"><label>${t('execQ')}</label><div class="tstars"><span class="stars input" id="fStarE"></span><span class="mono" id="fStarEV"></span></div></div>
+     <div class="f"><label>${t('setupQ')}${ib('tipSetup')}</label><div class="tstars"><span class="stars input" id="fStarS"></span><span class="mono" id="fStarSV"></span></div></div>
+     <div class="f"><label>${t('execQ')}${ib('tipExec')}</label><div class="tstars"><span class="stars input" id="fStarE"></span><span class="mono" id="fStarEV"></span></div></div>
     </div>
     <div class="trow" id="fTags"></div>
     <div class="trow f"><label>${t('review')}</label><textarea id="fNotes" placeholder="${t('notesPh')}"></textarea></div>
@@ -1140,16 +1207,21 @@ function openTradeForm(existing){
 }
 /* ---------- accounts ---------- */
 function openAccountForm(existing){
+  const first=!existing&&!S.accounts.length;
   const html=`<h2>${existing?t('editAccount'):(S.accounts.length?t('addAccount').replace('+ ',''):t('welcome'))}<button class="btn x">✕</button></h2>
-   <div class="grid"><div class="f span2"><label>${t('accName')}</label><input id="aN" placeholder="Lucid 50K Eval"></div>
+   <div class="grid"><div class="f span2"><label>${t('accName')}</label><input id="aN" placeholder="${t('accPh')}"></div>
    <div class="f"><label>${t('startBal')} ($)</label><input id="aS" type="number" min="0" placeholder="50000"></div>
-   <div class="f"><label>${t('rValue')} ($)</label><input id="aR" type="number" min="0" placeholder="250"></div></div>
+   <div class="f"><label>${t('rValue')} ($)${ib('tipR')}</label><input id="aR" type="number" min="0" placeholder="500"><small class="fhint">${t('rHint')}</small></div>
+   ${first?`<div class="f span2"><label>${t('commFirst')}${ib('tipComm')}</label><input id="aC" type="number" min="0" step="0.01" value="${S.settings.commission}"><small class="fhint">${t('commFirstHint')}</small></div>`:''}</div>
    <div class="foot"><span class="neg" id="aErr" style="margin-right:auto"></span>${existing?`<button class="btn danger" id="aDel">${t('del')}</button>`:''}<button class="btn x">${t('cancel')}</button><button class="btn primary" id="aSave">${t('save')}</button></div>`;
   const ov=openModal(html),$=s=>ov.querySelector(s);
   if(existing){$('#aN').value=existing.name;$('#aS').value=existing.start;$('#aR').value=existing.rValue}
+  let rTouched=!!existing;$('#aR').oninput=()=>{rTouched=true};
+  $('#aS').oninput=()=>{if(rTouched)return;const v=parseFloat($('#aS').value);$('#aR').value=v>0?+(v*0.01).toFixed(2):''};
   $('#aSave').onclick=async()=>{
     const name=$('#aN').value.trim(),start=parseFloat($('#aS').value),rValue=parseFloat($('#aR').value);
     if(!name||!(start>=0)||!(rValue>0))return $('#aErr').textContent=t('errAcc');
+    if(first)S.settings.commission=Math.max(0,parseFloat($('#aC').value)||0);
     if(existing)Object.assign(existing,{name,start,rValue});
     else{const a={id:uid(),name,start,rValue};S.accounts.push(a);if(S.accounts.length===1)S.settings.account=a.id}
     await save();closeModal(ov);if(document.querySelector('#setList'))refreshSettings();render();
@@ -1164,8 +1236,8 @@ function settingsBody(){
   const custom=S.tags.filter(x=>!x.builtin);
   return `<div class="sec" style="margin-top:0"><h4>${t('accounts')}</h4><div id="setList">${S.accounts.map(a=>`<div class="list-row"><b style="flex:1">${esc(a.name)}</b><span class="mono muted">${money(a.start,false)} · 1R ${money(a.rValue,false)}</span><button class="btn sm" data-acc="${a.id}">${t('edit')}</button></div>`).join('')}</div>
     <button class="btn sm" id="sAdd" style="margin-top:8px">${t('addAccount')}</button></div>
-   <div class="sec grid"><div class="f"><label>${t('beThreshold')}</label><input id="sBe" type="number" step="0.05" min="0" value="${S.settings.be}"></div>
-    <div class="f span2"><label>${t('defComm')}</label><input id="sCom" type="number" step="0.01" min="0" value="${S.settings.commission}"></div></div>
+   <div class="sec grid"><div class="f"><label>${t('beThreshold')}${ib('tipBE')}</label><input id="sBe" type="number" step="0.05" min="0" value="${S.settings.be}"></div>
+    <div class="f span2"><label>${t('defComm')}${ib('tipComm')}</label><input id="sCom" type="number" step="0.01" min="0" value="${S.settings.commission}"></div></div>
    <div class="sec"><h4>${t('customTags')}</h4>${custom.length?custom.map(tg=>`<span class="chip static">${esc(tg.name)} <a href="#" data-tag="${tg.id}" style="color:var(--red);text-decoration:none">✕</a></span>`).join(''):`<span class="muted">${t('noCustomTags')}</span>`}</div>
    <div class="sec"><h4>${t('backup')}</h4><div class="bar"><button class="btn" id="sExp">${t('exportB')}</button><button class="btn" id="sImp">${t('importB')}</button><span class="muted">${t('lastBackup')}: ${S.settings.lastBackup?new Date(S.settings.lastBackup).toLocaleString():t('never')}</span></div>
     <p class="muted" style="font-size:12px">${t('backupWarn')}</p></div>`;
@@ -1185,7 +1257,7 @@ function refreshSettings(){
   b.querySelector('#sImp').onclick=()=>{const f=document.getElementById('file-import');f.value='';f.onchange=()=>importBackup(f.files[0]);f.click()};
 }
 async function exportBackup(){
-  S.settings.lastBackup=Date.now();await save();
+  S.settings.lastBackup=Date.now();S.settings.bkCount=S.trades.length;await save();
   const data={app:'trade-journal',version:1,exportedAt:new Date().toISOString(),state:S,images:await DB.all('images')};
   const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(data)],{type:'application/json'}));
   a.download=`trade-journal-backup-${nyDate(Date.now())}.json`;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000);
@@ -1612,6 +1684,19 @@ function licRender(msg,ok){
 }
 /* ---------- update check ---------- */
 const verNum=v=>String(v).split('.').map(n=>+n||0).reduce((a,n)=>a*1000+n,0);
+function ib(k){return `<i class="ib" tabindex="0" role="button" aria-label="?" data-tip="${esc(t(k))}">i</i>`}
+(()=>{let box=null,cur=null;
+ const hide=()=>{if(box)box.classList.remove('on');if(cur)cur.classList.remove('on');cur=null};
+ const show=el=>{if(!box){box=document.createElement('div');box.id='tipBox';document.body.appendChild(box)}
+  if(cur)cur.classList.remove('on');cur=el;el.classList.add('on');box.textContent=el.dataset.tip;box.style.left='0px';box.style.top='0px';
+  const r=el.getBoundingClientRect(),b=box.getBoundingClientRect(),W=innerWidth,H=innerHeight;
+  let x=Math.min(Math.max(8,r.left+r.width/2-b.width/2),W-b.width-8),y=r.bottom+8;if(y+b.height>H-8)y=r.top-b.height-8;
+  box.style.left=x+'px';box.style.top=y+'px';requestAnimationFrame(()=>box.classList.add('on'))};
+ document.addEventListener('pointerover',e=>{const el=e.target.closest&&e.target.closest('.ib');if(el&&e.pointerType==='mouse')show(el)});
+ document.addEventListener('pointerout',e=>{const el=e.target.closest&&e.target.closest('.ib');if(el&&e.pointerType==='mouse')hide()});
+ document.addEventListener('click',e=>{const el=e.target.closest&&e.target.closest('.ib');if(el){e.preventDefault();e.stopPropagation();if(cur===el&&box.classList.contains('on'))hide();else show(el)}else if(cur)hide()},true);
+ addEventListener('scroll',hide,true);addEventListener('keydown',e=>{if(e.key==='Escape')hide()});
+})();
 function toast(msg){const d=document.createElement('div');d.className='toast';d.textContent=msg;document.body.appendChild(d);setTimeout(()=>d.remove(),2600)}
 async function checkUpdate(manual=false){
   if(manual)toast(t('checking'));
